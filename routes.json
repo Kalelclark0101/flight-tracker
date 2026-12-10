@@ -1,0 +1,43 @@
+{
+  "settings": {
+    "currency": "KRW",
+    "hl": "ko",
+    "gl": "kr",
+    "dates_per_set": 1,
+    "fetch_booking": true,
+    "booking_every_days": 3,
+    "monthly_quota": 250
+  },
+  "sets": [
+    {
+      "id": "icn-kix-mar",
+      "name": "오사카 3월",
+      "origin": "ICN",
+      "destination": "KIX",
+      "depart_from": "2027-03-01",
+      "depart_to": "2027-03-31",
+      "trip_days": 4,
+      "adults": 1
+    },
+    {
+      "id": "icn-nrt-mar",
+      "name": "도쿄 3월",
+      "origin": "ICN",
+      "destination": "NRT",
+      "depart_from": "2027-03-01",
+      "depart_to": "2027-03-31",
+      "trip_days": 4,
+      "adults": 1
+    },
+    {
+      "id": "icn-dad-apr",
+      "name": "다낭 4월",
+      "origin": "ICN",
+      "destination": "DAD",
+      "depart_from": "2027-04-01",
+      "depart_to": "2027-04-30",
+      "trip_days": 5,
+      "adults": 1
+    }
+  ]
+}

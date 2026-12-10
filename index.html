@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3eef2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>항공권 가격 추적</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/icons.js"></script>
+<script src="data/history.js"></script>
+<style>
+:root {
+  --bg:#f3eef2; --surface:#fff; --surface-muted:#f6f3f6; --line:#ece8ec;
+  --ink:#252226; --sidebar:#27252c;
+  --text:#2b2830; --text-muted:#6f6c72; --text-faint:#b9b5ba;
+  --coral-600:#e0655d; --coral-500:#f2695d; --coral-400:#f57167;
+  --coral-200:#fdc8be; --coral-100:#fad2cd; --coral-50:#fdeeeb;
+  --success-bg:#cde6d7; --success-fg:#2e7d5b; --live:#3dbe7a; --danger-fg:#c2453c; --prev:#5a55c9;
+  --grad-coral:linear-gradient(135deg,#f57167 0%,#e0655d 100%);
+  --viz-track:#efeaef;
+  --radius-xs:8px; --radius-md:16px; --radius-lg:24px; --radius-xl:32px; --radius-pill:999px;
+  --shadow-card:0 1px 2px rgba(37,34,38,.04),0 8px 24px rgba(37,34,38,.05);
+  --shadow-hover:0 2px 4px rgba(37,34,38,.06),0 16px 32px rgba(37,34,38,.10);
+  --shadow-coral:0 12px 28px rgba(242,105,93,.35);
+  --ease:cubic-bezier(.22,.61,.36,1); --t-fast:150ms; --t-base:250ms;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font-family:"Outfit Variable","Pretendard Variable",-apple-system,"Segoe UI",sans-serif;
+  font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+button, input, select { font:inherit; color:inherit; }
+button { border:0; background:none; cursor:pointer; padding:0; }
+a { color:inherit; }
+.num { font-variant-numeric:tabular-nums; }
+:focus-visible { outline:2px solid var(--coral-500); outline-offset:2px; }
+.muted { color:var(--text-muted); } .faint { color:var(--text-faint); }
+.ico { width:16px; height:16px; stroke-width:1.5; flex:none; }
+
+/* ---------- 레이아웃 */
+.app { padding:16px 16px calc(100px + env(safe-area-inset-bottom)); max-width:1120px;
+  padding-top:calc(16px + env(safe-area-inset-top)); }
+.view { display:none; } .view.on { display:block; }
+.head { margin:12px 4px 20px; }
+.head h1 { font-size:26px; font-weight:300; margin:0 0 4px; letter-spacing:-.01em; }
+.head h1 em { font-style:normal; color:var(--coral-500); }
+.head p { margin:0; color:var(--text-muted); }
+.stack { display:grid; gap:16px; }
+.grid-cards { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+.split { display:grid; gap:16px; grid-template-columns:1fr; }
+@media (min-width:640px) {
+  .app { margin-left:100px; padding:32px 32px 48px; }
+  .head h1 { font-size:32px; }
+}
+@media (min-width:960px) { .split { grid-template-columns:3fr 2fr; } }
+
+/* ---------- 내비게이션: 폰 = 하단 알약 탭바, 태블릿·PC = 왼쪽 레일 */
+.nav { position:fixed; z-index:20; background:var(--sidebar); display:flex;
+  left:16px; right:16px; bottom:calc(12px + env(safe-area-inset-bottom)); height:64px;
+  border-radius:var(--radius-pill); justify-content:space-around; align-items:center;
+  box-shadow:0 16px 40px rgba(37,34,38,.28); }
+.nav .logo { display:none; }
+.nav button { display:flex; flex-direction:column; align-items:center; gap:2px; color:rgba(255,255,255,.62);
+  font-size:10px; min-width:56px; height:56px; justify-content:center; transition:color var(--t-fast) var(--ease); }
+.nav button:active { transform:scale(.94); }
+.nav .pip { width:36px; height:30px; border-radius:var(--radius-pill); display:grid; place-items:center;
+  transition:background var(--t-base) var(--ease); }
+.nav .pip svg { width:20px; height:20px; }
+.nav button[aria-current="page"] { color:#fff; }
+.nav button[aria-current="page"] .pip { background:var(--coral-200); color:var(--ink); }
+@media (min-width:640px) {
+  .nav { left:20px; top:20px; right:auto; bottom:auto; width:60px; height:auto; flex-direction:column;
+    padding:14px 0; gap:10px; border-radius:30px; }
+  .nav .logo { display:grid; place-items:center; width:40px; height:40px; color:#fff; margin-bottom:8px; }
+  .nav .logo svg { width:22px; height:22px; }
+  .nav button { min-width:0; height:auto; }
+  .nav button .lbl { display:none; }
+  .nav .pip { width:40px; height:40px; border-radius:50%; }
+  .nav button[aria-current="page"] .pip { box-shadow:var(--shadow-coral); }
+}
+
+/* ---------- 카드 */
+.card { background:var(--surface); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); padding:16px;
+  transition:box-shadow var(--t-base) var(--ease), transform var(--t-base) var(--ease); min-width:0; }
+@media (min-width:640px) { .card { padding:20px; } }
+.card h2 { font-size:20px; font-weight:400; margin:0 0 4px; }
+.card h3 { font-size:18px; font-weight:400; margin:0; }
+.card .sub { font-size:12px; color:var(--text-muted); margin:0 0 16px; }
+.card.click { cursor:pointer; } .card.click:hover { box-shadow:var(--shadow-hover); }
+.card-coral { position:relative; overflow:hidden; background:var(--grad-coral); color:#fff; box-shadow:var(--shadow-coral); }
+.card-coral::after { content:""; position:absolute; width:160px; height:160px; right:-40px; top:-60px;
+  border-radius:50%; background:rgba(255,255,255,.12); }
+.card-coral .muted { color:rgba(255,255,255,.85); }
+.hero-num { font-size:48px; font-weight:300; line-height:1.1; letter-spacing:-.02em; margin:6px 0 8px; }
+.big-num { font-size:36px; font-weight:300; line-height:1.15; letter-spacing:-.02em; }
+.box { background:var(--surface-muted); border-radius:var(--radius-md); padding:12px 14px; }
+.kv { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+.kv .k { font-size:11px; color:var(--text-muted); font-weight:500; }
+.kv .v { font-size:14px; }
+.row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.between { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.prev { color:var(--prev); font-size:12px; }
+.up { color:var(--danger-fg); } .down { color:var(--success-fg); }
+
+/* ---------- 태그·칩·탭 */
+.tag { display:inline-flex; align-items:center; height:20px; padding:0 9px; border-radius:var(--radius-pill);
+  font-size:11px; font-weight:500; background:var(--surface-muted); color:var(--text-muted); white-space:nowrap; }
+.tag-ink { background:var(--ink); color:#fff; } .tag-coral { background:var(--coral-50); color:var(--danger-fg); }
+.tag-success { background:var(--success-bg); color:var(--success-fg); }
+.chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+.chip { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 14px; border-radius:var(--radius-pill);
+  background:var(--surface-muted); font-size:12px; transition:all var(--t-fast) var(--ease); }
+.chip:active { transform:scale(.97); }
+.chip[aria-pressed="true"] { background:var(--ink); color:#fff; }
+.chips.focus .chip[aria-pressed="false"] { opacity:.45; }
+.sw { width:8px; height:8px; border-radius:50%; flex:none; }
+.tabs { display:flex; gap:4px; background:var(--surface); padding:4px; border-radius:var(--radius-pill);
+  box-shadow:var(--shadow-card); overflow-x:auto; scrollbar-width:none; max-width:100%; }
+.tabs::-webkit-scrollbar { display:none; }
+.tabs button { height:32px; padding:0 14px; border-radius:var(--radius-pill); font-size:12px; white-space:nowrap;
+  color:var(--text-muted); transition:all var(--t-base) var(--ease); }
+.tabs button[aria-selected="true"] { background:var(--ink); color:#fff; }
+
+/* ---------- 버튼·입력 */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:44px; padding:0 20px;
+  border-radius:var(--radius-pill); font-size:14px; font-weight:500; white-space:nowrap;
+  transition:transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), opacity var(--t-fast); }
+.btn:active { transform:scale(.97); } .btn:disabled { opacity:.5; cursor:default; }
+.btn-primary { background:var(--ink); color:#fff; }
+.btn-brand { background:var(--coral-500); color:#fff; box-shadow:var(--shadow-coral); }
+.btn-secondary { background:var(--surface-muted); color:var(--text); }
+.btn-danger { background:var(--coral-50); color:var(--danger-fg); }
+.btn-sm { height:32px; padding:0 14px; font-size:12px; }
+.field label { display:block; font-size:12px; color:var(--text-muted); margin:0 0 6px 6px; }
+.input { width:100%; height:48px; padding:0 18px; border-radius:var(--radius-pill); background:var(--surface-muted);
+  border:1px solid transparent; font-size:16px; outline:none; transition:all var(--t-fast) var(--ease); min-width:0; }
+.input:focus { background:var(--surface); border-color:var(--coral-500); box-shadow:0 0 0 3px var(--coral-50); }
+.input::placeholder { color:var(--text-faint); }
+.form { display:grid; gap:12px; grid-template-columns:1fr 1fr; }
+.form .wide { grid-column:1 / -1; }
+@media (min-width:760px) { .form { grid-template-columns:repeat(4,1fr); } .form .name { grid-column:span 2; } .form .del { grid-column:auto; } }
+
+/* ---------- 접기·펼치기 */
+.fold > .fold-head { width:100%; display:flex; align-items:center; gap:10px; text-align:left; min-height:40px; }
+.fold .chev { transition:transform var(--t-base) var(--ease); color:var(--text-muted); }
+.fold.closed .chev { transform:rotate(-90deg); }
+.fold .fold-body { margin-top:16px; } .fold.closed .fold-body { display:none; }
+
+/* ---------- 진행 막대 */
+.progress { height:5px; border-radius:var(--radius-pill); overflow:hidden;
+  background:repeating-linear-gradient(135deg,var(--viz-track) 0 3px,#e2dce2 3px 6px); }
+.progress > i { display:block; height:100%; border-radius:inherit; background:var(--coral-500);
+  transform-origin:left; animation:grow 600ms var(--ease) both; }
+.progress.over > i { background:var(--danger-fg); }
+@keyframes grow { from { transform:scaleX(0); } }
+
+/* ---------- 차트·목록 */
+.chart { position:relative; height:280px; }
+@media (min-width:640px) { .chart { height:320px; } }
+.list > div { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 0;
+  border-bottom:1px solid var(--line); min-height:44px; }
+.list > div:last-child { border-bottom:0; }
+table.mini { width:100%; border-collapse:collapse; margin-top:12px; }
+table.mini th { font-size:11px; font-weight:500; color:var(--text-muted); text-align:right; padding:6px 4px; }
+table.mini td { text-align:right; padding:8px 4px; border-top:1px solid var(--line); }
+table.mini th:first-child, table.mini td:first-child { text-align:left; }
+
+/* ---------- 상태 화면 */
+.skeleton { background:linear-gradient(90deg,var(--viz-track) 0%,#f8f5f8 50%,var(--viz-track) 100%);
+  background-size:200% 100%; animation:shine 1.4s linear infinite; border-radius:var(--radius-md); }
+@keyframes shine { from { background-position:200% 0; } to { background-position:-200% 0; } }
+.empty { text-align:center; padding:40px 16px; }
+.empty .em-ico { width:56px; height:56px; border-radius:50%; background:var(--surface-muted); display:grid;
+  place-items:center; margin:0 auto 12px; color:var(--text-muted); }
+.empty h3 { font-size:18px; font-weight:400; margin:0 0 4px; }
+.empty p { color:var(--text-muted); margin:0 0 16px; }
+.warn { background:var(--coral-50); color:var(--danger-fg); border-radius:var(--radius-md); padding:12px 14px; font-size:12px; }
+
+/* ---------- 팝업·알림 */
+.dialog-bg { position:fixed; inset:0; background:rgba(37,34,38,.35); display:grid; place-items:center; z-index:50; padding:16px; }
+.dialog-bg[hidden] { display:none; }
+.dialog { background:var(--surface); border-radius:var(--radius-xl); padding:24px; width:100%; max-width:380px;
+  box-shadow:var(--shadow-hover); animation:rise 250ms var(--ease) both; }
+.dialog h3 { font-size:20px; font-weight:400; margin:0 0 6px; }
+.dialog p { color:var(--text-muted); margin:0 0 20px; white-space:pre-line; }
+.dialog .row { justify-content:flex-end; }
+.toast { position:fixed; left:50%; bottom:calc(92px + env(safe-area-inset-bottom)); transform:translateX(-50%);
+  background:var(--ink); color:#fff; padding:10px 18px; border-radius:var(--radius-pill); font-size:12px; z-index:60;
+  box-shadow:var(--shadow-hover); max-width:calc(100% - 32px); }
+.toast[hidden] { display:none; }
+@media (min-width:640px) { .toast { bottom:32px; } }
+pre.log { background:var(--sidebar); color:#eee; padding:12px 14px; border-radius:var(--radius-md); font-size:12px;
+  max-height:220px; overflow:auto; white-space:pre-wrap; margin:12px 0 0; }
+
+/* ---------- 움직임 */
+.rise { animation:rise 300ms var(--ease) both; }
+@keyframes rise { from { opacity:0; transform:translateY(12px); } }
+
+/* ---------- 오프닝 */
+#splash { position:fixed; inset:0; z-index:100; background:var(--bg); display:grid; place-items:center;
+  transition:opacity 300ms var(--ease); }
+#splash[hidden] { display:none; }
+#splash.out { opacity:0; pointer-events:none; }
+#splash .scene { position:absolute; inset:0; display:grid; place-items:center; text-align:center; opacity:0; }
+#splash .s1 { animation:scene 1.5s var(--ease) 0s both; }
+#splash .s2 { animation:scene 1.5s var(--ease) 1.2s both; }
+#splash .s3 { animation:scene-last 1.5s var(--ease) 2.4s both; }
+@keyframes scene { 0%{opacity:0} 20%{opacity:1} 80%{opacity:1} 100%{opacity:0} }
+@keyframes scene-last { 0%{opacity:0} 20%{opacity:1} 100%{opacity:1} }
+#splash .fly { width:220px; height:90px; }
+#splash .fly path.trail { stroke:var(--coral-500); stroke-width:1.5; fill:none; stroke-dasharray:4 6;
+  stroke-dashoffset:200; animation:dash 1.4s var(--ease) both; }
+#splash .fly g { animation:fly 1.4s var(--ease) both; }
+@keyframes dash { to { stroke-dashoffset:0; } }
+@keyframes fly { from { transform:translate(-150px,40px); opacity:0; } 30% { opacity:1; } }
+#splash .t { font-size:26px; font-weight:300; line-height:1.4; }
+#splash .t em { font-style:normal; color:var(--coral-500); }
+#splash .skip { position:absolute; right:16px; top:calc(16px + env(safe-area-inset-top)); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation:none !important; transition:none !important; }
+  #splash .scene { opacity:0; } #splash .s3 { opacity:1; }
+}
+</style>
+</head>
+<body>
+
+<div id="splash" hidden>
+  <div class="scene s1">
+    <svg class="fly" viewBox="0 0 220 90" aria-hidden="true">
+      <path class="trail" d="M10 80 C 70 78, 120 60, 170 25"/>
+      <g transform="translate(160 6)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#252226" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-ico="plane"></svg></g>
+    </svg>
+  </div>
+  <div class="scene s2"><div class="t">매일 항공권 가격을<br>모아서</div></div>
+  <div class="scene s3"><div class="t">가장 <em>싼 때</em>를<br>알려드려요</div></div>
+  <button class="btn btn-secondary btn-sm skip" id="skip">건너뛰기</button>
+</div>
+
+<nav class="nav" aria-label="메뉴">
+  <span class="logo" data-ico="plane"></span>
+  <button data-view="home"><span class="pip" data-ico="layout-dashboard"></span><span class="lbl">비교</span></button>
+  <button data-view="trend"><span class="pip" data-ico="trending-up"></span><span class="lbl">추이</span></button>
+  <button data-view="depart"><span class="pip" data-ico="calendar-days"></span><span class="lbl">출발일</span></button>
+  <button data-view="settings"><span class="pip" data-ico="settings"></span><span class="lbl">설정</span></button>
+</nav>
+
+<main class="app">
+  <!-- 비교 -->
+  <section class="view" id="v-home">
+    <div class="head">
+      <h1>항공권 <em>최저가</em> 한눈에</h1>
+      <p id="updated">불러오는 중이에요</p>
+    </div>
+    <div id="sampleWarn"></div>
+    <div class="stack" id="homeBody">
+      <div class="skeleton" style="height:180px"></div>
+      <div class="grid-cards"><div class="skeleton" style="height:220px"></div><div class="skeleton" style="height:220px"></div></div>
+    </div>
+  </section>
+
+  <!-- 추이 -->
+  <section class="view" id="v-trend">
+    <div class="head">
+      <h1>가격 <em>추이</em></h1>
+      <p>세트별로 매일 찾은 최저가예요. 세트를 누르면 그 세트만 강조해서 볼 수 있어요.</p>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="chips" id="trendChips"></div>
+        <div class="chart"><canvas id="trendChart" aria-label="세트별 최저가 추이 그래프" role="img"></canvas></div>
+      </div>
+      <div class="card" id="trendTable"></div>
+    </div>
+  </section>
+
+  <!-- 출발일 -->
+  <section class="view" id="v-depart">
+    <div class="head">
+      <h1>어느 날 <em>출발</em>이 쌀까</h1>
+      <p>출발 기간 안에서 날짜별 가격과 사이트별 가격을 비교해요.</p>
+    </div>
+    <div class="tabs" id="departTabs" role="tablist" style="margin-bottom:16px"></div>
+    <div class="split">
+      <div class="card">
+        <h2>출발일별 가격</h2>
+        <p class="sub">날짜마다 가장 최근에 조회한 가격이에요. 매일 다른 날짜를 조회해서 점점 채워져요.</p>
+        <div class="chart"><canvas id="departChart" aria-label="출발일별 가격 막대 그래프" role="img"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>사이트별 가격</h2>
+        <p class="sub" id="siteMeta"></p>
+        <div class="list" id="siteList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 설정 -->
+  <section class="view" id="v-settings">
+    <div class="head">
+      <h1>노선 <em>세트</em> 설정</h1>
+      <p>출발지·도착지·출발 기간을 묶어 세트로 만들고, 여러 세트를 비교해요.</p>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="between"><h2>이번 달 예상 사용량</h2><span class="num" id="quotaText"></span></div>
+        <p class="sub" style="margin-bottom:12px">SerpApi 무료 플랜은 한 달에 250번까지 조회할 수 있어요.</p>
+        <div class="progress" id="quotaBar"><i></i></div>
+      </div>
+      <div class="stack" id="setList"></div>
+      <div class="row">
+        <button class="btn btn-secondary" id="addSet"><span data-ico="plus"></span>세트 추가</button>
+        <button class="btn btn-brand" id="saveSets"><span data-ico="save"></span>저장</button>
+      </div>
+      <div class="card" id="dataCard">
+        <h2>데이터 수집</h2>
+        <p class="sub" id="dataSub"></p>
+        <div class="row" id="dataBtns">
+          <button class="btn btn-secondary" id="runSample"><span data-ico="refresh-cw"></span>샘플로 다시 만들기</button>
+          <button class="btn btn-primary" id="runLive"><span data-ico="cloud-download"></span>지금 실제 수집</button>
+        </div>
+        <pre class="log" id="log" hidden></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dialog-bg" id="dlg" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h3 id="dlgTitle"></h3><p id="dlgText"></p>
+    <div class="row"><button class="btn btn-secondary" id="dlgNo">취소</button><button class="btn" id="dlgYes"></button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+// ================================================================ 공통
+const H = window.FLIGHT_HISTORY || { records: [], sets: [] };
+const VIZ = ["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"];
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = s => document.querySelector(s);
+const won = n => n == null ? "–" : Math.round(n).toLocaleString("ko-KR") + "원";
+const man = v => (Math.round(v / 1000) / 10).toLocaleString("ko-KR") + "만";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const md = d => { const [, m, day] = d.split("-"); return `${+m}월 ${+day}일`; };
+const WD = "일월화수목금토";
+function icon(name, size = 16) {
+  return `<svg class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${(window.ICONS || {})[name] || ""}</svg>`;
+}
+function fillIcons(root = document) {
+  root.querySelectorAll("[data-ico]").forEach(el => {
+    if (el.tagName.toLowerCase() === "svg") el.innerHTML = ICONS[el.dataset.ico] || "";
+    else el.innerHTML = icon(el.dataset.ico, el.classList.contains("pip") || el.classList.contains("logo") ? 20 : 16);
+    el.removeAttribute("data-ico");
+  });
+}
+function countUp(el, to) {
+  if (REDUCED) { el.textContent = won(to); return; }
+  const t0 = performance.now(), dur = 700;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = won(Math.round(to * e / 100) * 100); if (p < 1) requestAnimationFrame(step); else el.textContent = won(to); };
+  requestAnimationFrame(step);
+}
+const rise = (i) => `class="rise" style="animation-delay:${i * 40}ms"`;
+let toastTimer;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.hidden = true, 3000); }
+function ask(title, text, yes, kind = "btn-primary") {
+  return new Promise(res => {
+    $("#dlgTitle").textContent = title; $("#dlgText").textContent = text;
+    const y = $("#dlgYes"); y.textContent = yes; y.className = "btn " + kind;
+    $("#dlg").hidden = false; y.focus();
+    const done = v => { $("#dlg").hidden = true; y.onclick = $("#dlgNo").onclick = null; res(v); };
+    y.onclick = () => done(true); $("#dlgNo").onclick = () => done(false);
+  });
+}
+
+let SETS = H.sets || [], SETTINGS = H.settings || {}, API = false;
+const colorOf = id => VIZ[Math.max(0, SETS.findIndex(s => s.id === id)) % VIZ.length];
+const bySet = id => H.records.filter(r => r.set_id === id);
+function dailyMin(recs) { const m = {}; for (const r of recs) if (!m[r.collected] || r.price < m[r.collected].price) m[r.collected] = r; return m; }
+const latestBooking = recs => [...recs].filter(r => r.booking && r.booking.length).sort((a, b) => a.collected < b.collected ? 1 : -1)[0];
+const tripLabel = s => s.trip_days ? `${s.trip_days}일 왕복` : "편도";
+
+function stats(s) {
+  const recs = bySet(s.id), dm = dailyMin(recs), days = Object.keys(dm).sort();
+  if (!days.length) return null;
+  const last = dm[days.at(-1)], prev = dm[days.at(-8)] || dm[days[0]];
+  const p30 = days.slice(-30).map(d => dm[d].price), avg = p30.reduce((a, b) => a + b, 0) / p30.length;
+  const lowest = recs.reduce((a, r) => r.price < a.price ? r : a);
+  const level = last.price < avg * .95 ? ["tag-success", "싼 편"] : last.price > avg * 1.05 ? ["tag-coral", "비싼 편"] : ["", "보통"];
+  const lb = latestBooking(recs);
+  return { recs, dm, days, last, prev, avg, lowest, level, site: lb && lb.booking[0] };
+}
+function change(cur, prev) {
+  const d = cur - prev, pct = Math.abs(d / prev * 100).toFixed(1);
+  if (!d) return `<span class="muted">변화 없음</span>`;
+  return `<span class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${pct}%</span>`;   // 가격은 오르면 나쁨
+}
+
+// ================================================================ 화면 전환
+let current = "home";
+function go(view) {
+  current = view;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + view));
+  document.querySelectorAll(".nav button").forEach(b => b.dataset.view === view ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  ({ home: renderHome, trend: renderTrend, depart: renderDepart, settings: renderSettings })[view]();
+  scrollTo({ top: 0 });
+  history.replaceState(null, "", "#" + view);
+}
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.view));
+
+// ================================================================ 비교
+function renderHome() {
+  const body = $("#homeBody");
+  $("#updated").textContent = H.updated ? `마지막 수집 ${H.updated.slice(0, 16).replace("T", " ")} · 세트 ${SETS.length}개` : "아직 수집 기록이 없어요";
+  $("#sampleWarn").innerHTML = H.records.some(r => r.sample)
+    ? `<div class="warn" style="margin-bottom:16px">⚠️ 지금 보이는 가격은 화면 확인용 샘플이에요. 실제 수집을 한 번 하면 사라져요.</div>` : "";
+  if (!SETS.length) {
+    body.innerHTML = `<div class="card empty"><div class="em-ico">${icon("plane", 22)}</div><h3>아직 세트가 없어요</h3>
+      <p>출발지·도착지·기간으로 첫 세트를 만들어 보세요.</p><button class="btn btn-primary" onclick="go('settings')">세트 만들기</button></div>`;
+    return;
+  }
+  const all = SETS.map(s => ({ s, st: stats(s) }));
+  const withData = all.filter(x => x.st);
+  if (!withData.length) {
+    body.innerHTML = `<div class="card empty"><div class="em-ico">${icon("inbox", 22)}</div><h3>아직 가격을 모으기 전이에요</h3>
+      <p>첫 수집이 끝나면 여기에 세트별 최저가가 나와요.</p><button class="btn btn-primary" onclick="go('settings')">수집하러 가기</button></div>`;
+    return;
+  }
+  const best = withData.reduce((a, b) => b.st.last.price < a.st.last.price ? b : a);
+  const b = best.st;
+  let h = `<div class="card card-coral rise">
+    <div class="row muted" style="font-size:12px">${icon("plane", 14)} 지금 가장 싼 세트</div>
+    <div style="font-size:18px;margin-top:6px">${esc(best.s.name)} <span class="muted" style="font-size:14px">${best.s.origin} → ${best.s.destination} · ${tripLabel(best.s)}</span></div>
+    <div class="hero-num num" data-count="${b.last.price}">${won(b.last.price)}</div>
+    <div class="muted num">${md(b.last.depart)}(${WD[new Date(b.last.depart).getDay()]}) 출발 · ${esc(b.last.airline)}${b.site ? ` · 최저가 사이트 ${esc(b.site.site)}` : ""}</div>
+  </div><div class="grid-cards">`;
+  all.forEach(({ s, st }, i) => {
+    if (!st) { h += `<div class="card" ${rise(i + 1)}><h3>${esc(s.name)}</h3><p class="faint" style="margin:12px 0 0">입력 없음 — 다음 수집부터 채워져요</p></div>`; return; }
+    h += `<div class="card click" ${rise(i + 1)} data-goto="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)} 출발일별 가격 보기">
+      <div class="between"><div class="row"><span class="sw" style="background:${colorOf(s.id)}"></span><h3>${esc(s.name)}</h3></div>
+        <span class="tag ${st.level[0]}">${st.level[1]}</span></div>
+      <div class="row" style="margin:8px 0 12px"><span class="tag">${s.origin} → ${s.destination}</span><span class="tag">${tripLabel(s)}</span>
+        <span class="tag num">${s.depart_from.slice(5).replace("-", ".")} ~ ${s.depart_to.slice(5).replace("-", ".")}</span></div>
+      <div class="big-num num" data-count="${st.last.price}">${won(st.last.price)}</div>
+      <div class="row" style="font-size:12px;margin-top:4px">${change(st.last.price, st.prev.price)}
+        <span class="prev num">7일 전 ${won(st.prev.price)}</span></div>
+      <div class="kv">
+        <div class="box"><div class="k">30일 평균</div><div class="v num">${man(Math.round(st.avg / 1000) * 1000)}</div></div>
+        <div class="box"><div class="k">추적 중 최저</div><div class="v num">${man(st.lowest.price)}</div></div>
+        <div class="box"><div class="k">최저가 사이트</div><div class="v" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${st.site ? esc(st.site.site) : '<span class="faint">–</span>'}</div></div>
+      </div></div>`;
+  });
+  body.innerHTML = h + "</div>";
+  body.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count));
+  body.querySelectorAll("[data-goto]").forEach(el => {
+    const open = () => { departSet = el.dataset.goto; go("depart"); };
+    el.onclick = open; el.onkeydown = e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), open());
+  });
+}
+
+// ================================================================ 추이
+let focusId = null, trendChart, departChart;
+function chartBase() {
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.color = "#6f6c72";
+  Chart.defaults.borderColor = "#ece8ec";
+  if (REDUCED) Chart.defaults.animation = false;
+}
+// 선이 왼쪽에서 오른쪽으로 그려지는 효과: 그리는 영역을 점점 넓힌다
+const reveal = {
+  id: "reveal",
+  beforeDatasetsDraw(c) { const a = c.chartArea, p = c.$reveal ?? 1; c.ctx.save(); c.ctx.beginPath();
+    c.ctx.rect(a.left - 4, a.top - 8, (a.right - a.left + 8) * p, a.bottom - a.top + 16); c.ctx.clip(); },
+  afterDatasetsDraw(c) { c.ctx.restore(); },
+};
+function playReveal(chart, dur = 900) {
+  if (REDUCED) return;
+  chart.$reveal = 0; const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / dur); chart.$reveal = 1 - Math.pow(1 - k, 3); chart.draw(); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function renderTrend() {
+  const chips = $("#trendChips");
+  chips.classList.toggle("focus", !!focusId);
+  chips.innerHTML = SETS.map(s => `<button class="chip" aria-pressed="${focusId === s.id}" data-id="${s.id}">
+    <span class="sw" style="background:${colorOf(s.id)}"></span>${esc(s.name)}</button>`).join("");
+  chips.querySelectorAll(".chip").forEach(c => c.onclick = () => { focusId = focusId === c.dataset.id ? null : c.dataset.id; renderTrend(); });
+
+  const labels = [...new Set(H.records.map(r => r.collected))].sort();
+  const datasets = SETS.map(s => {
+    const dm = dailyMin(bySet(s.id)), c = colorOf(s.id), on = !focusId || focusId === s.id, solo = focusId === s.id;
+    return {
+      label: s.name, data: labels.map(d => dm[d] ? { x: d, y: dm[d].price, r: dm[d] } : { x: d, y: null }),
+      borderColor: on ? c : c + "33", borderWidth: solo ? 3 : 2, pointRadius: 0, pointHoverRadius: 4, tension: .3, spanGaps: true,
+      fill: solo ? "origin" : false, order: solo ? 0 : 1,
+      backgroundColor: ctx => { const a = ctx.chart.chartArea; if (!a) return c + "22";
+        const g = ctx.chart.ctx.createLinearGradient(0, a.top, 0, a.bottom); g.addColorStop(0, c + "40"); g.addColorStop(1, c + "00"); return g; },
+    };
+  });
+  trendChart?.destroy();
+  trendChart = new Chart($("#trendChart"), {
+    type: "line", data: { labels, datasets }, plugins: [reveal],
+    options: {
+      maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      animation: false,
+      scales: { y: { ticks: { callback: man }, grid: { color: "#f1edf1" }, border: { display: false } },
+                x: { ticks: { maxTicksLimit: 6, callback: function (v) { return md(this.getLabelForValue(v)); } }, grid: { display: false } } },
+      plugins: { legend: { display: false },
+        tooltip: { backgroundColor: "#252226", padding: 10, cornerRadius: 12, boxPadding: 4, usePointStyle: true,
+          filter: i => i.raw.y != null && (!focusId || i.dataset.label === SETS.find(s => s.id === focusId)?.name),
+          callbacks: { title: i => md(i[0].label), label: c => ` ${c.dataset.label} ${won(c.parsed.y)} (${md(c.raw.r.depart)} 출발)` } } } },
+  });
+
+  playReveal(trendChart);
+
+  // 아래 표: 강조한 세트(없으면 첫 세트)의 최근 7일
+  const s = SETS.find(x => x.id === focusId) || SETS[0];
+  if (!s) { $("#trendTable").innerHTML = ""; return; }
+  const st = stats(s);
+  if (!st) { $("#trendTable").innerHTML = `<h2>${esc(s.name)}</h2><p class="faint">입력 없음</p>`; return; }
+  const last7 = st.days.slice(-8);
+  let rows = "";
+  for (let i = last7.length - 1; i >= 1; i--) {
+    const r = st.dm[last7[i]], p = st.dm[last7[i - 1]];
+    rows += `<tr><td>${md(last7[i])}</td><td class="num">${won(r.price)}</td><td class="num">${change(r.price, p.price)}</td><td>${md(r.depart)} 출발</td></tr>`;
+  }
+  $("#trendTable").innerHTML = `<div class="between"><h2>${esc(s.name)} 최근 7일</h2><span class="tag">${focusId ? "선택한 세트" : "세트를 누르면 바뀌어요"}</span></div>
+    <table class="mini num"><tr><th>조회일</th><th>최저가</th><th>전날 대비</th><th>기준 출발일</th></tr>${rows}</table>`;
+}
+
+// ================================================================ 출발일
+let departSet = null;
+function renderDepart() {
+  if (!SETS.find(s => s.id === departSet)) departSet = SETS[0]?.id;
+  $("#departTabs").innerHTML = SETS.map(s => `<button role="tab" aria-selected="${s.id === departSet}" data-id="${s.id}">${esc(s.name)}</button>`).join("");
+  $("#departTabs").querySelectorAll("button").forEach(b => b.onclick = () => { departSet = b.dataset.id; renderDepart(); });
+  const id = departSet, recs = id ? bySet(id) : [], latest = {};
+  for (const r of recs) if (!latest[r.depart] || r.collected > latest[r.depart].collected) latest[r.depart] = r;
+  const ds = Object.keys(latest).sort(), prices = ds.map(d => latest[d].price), min = Math.min(...prices), c = colorOf(id);
+  departChart?.destroy();
+  departChart = new Chart($("#departChart"), {
+    type: "bar",
+    data: { labels: ds, datasets: [{ data: prices, borderRadius: 6, borderSkipped: false, maxBarThickness: 22,
+      backgroundColor: prices.map(p => p === min ? "#1f9d63" : c + "99") }] },
+    options: { maintainAspectRatio: false, animation: REDUCED ? false : { duration: 700, easing: "easeOutCubic" },
+      scales: { y: { beginAtZero: true, ticks: { callback: man }, grid: { color: "#f1edf1" }, border: { display: false } },
+        x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 8, callback: function (v) { const d = this.getLabelForValue(v); return `${+d.slice(8)}(${WD[new Date(d).getDay()]})`; } } } },
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: "#252226", padding: 10, cornerRadius: 12,
+        callbacks: { title: i => `${md(i[0].label)} 출발${i[0].parsed.y === min ? " · 가장 쌈" : ""}`,
+          label: c => ` ${won(c.parsed.y)} · ${latest[ds[c.dataIndex]].airline}`, afterLabel: c => ` ${md(latest[ds[c.dataIndex]].collected)} 조회` } } } } });
+
+  const lb = latestBooking(recs);
+  $("#siteMeta").textContent = lb ? `${md(lb.depart)} 출발${lb.return ? ` · ${md(lb.return)} 귀국` : ""} · ${md(lb.collected)} 조회` : "";
+  $("#siteList").innerHTML = lb ? lb.booking.map((b, i) => `<div ${rise(i)}>
+      <span class="row">${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.site)}</a>` : esc(b.site)}
+        ${b.airline_direct ? '<span class="tag">항공사</span>' : ""}${i === 0 ? '<span class="tag tag-success">최저가</span>' : ""}</span>
+      <span class="num">${won(b.price)}${i > 0 ? ` <span class="faint" style="font-size:12px">+${man(b.price - lb.booking[0].price)}</span>` : ""}</span></div>`).join("")
+    + (lb.google_url ? `<div><a class="row" href="${esc(lb.google_url)}" target="_blank" rel="noopener">Google Flights에서 보기 ${icon("external-link", 14)}</a><span></span></div>` : "")
+    : `<div class="empty" style="display:block;border:0;padding:24px 0"><p>아직 사이트별 가격을 조회하기 전이에요.<br>며칠에 한 번씩 자동으로 조회해요.</p></div>`;
+}
+
+// ================================================================ 설정
+const openSets = new Set();
+function quota() {
+  const per = SETTINGS.dates_per_set || 1, every = SETTINGS.booking_every_days || 1;
+  const booking = SETTINGS.fetch_booking ? SETS.reduce((a, s) => a + (+s.trip_days > 0 ? 2 : 1), 0) / every : 0;
+  return { month: Math.round((SETS.length * per + booking) * 30), q: SETTINGS.monthly_quota || 250 };
+}
+function renderQuota() {
+  const { month, q } = quota();
+  $("#quotaText").innerHTML = `<span class="${month > q ? "up" : ""}">약 ${month}회</span> <span class="muted">/ ${q}회</span>`;
+  const bar = $("#quotaBar"); bar.classList.toggle("over", month > q);
+  bar.innerHTML = `<i style="width:${Math.min(100, month / q * 100)}%"></i>`;
+}
+function renderSettings() {
+  renderQuota();
+  const list = $("#setList");
+  list.innerHTML = SETS.map((s, i) => `<div class="card fold ${openSets.has(s.id) ? "" : "closed"}" ${rise(i)} data-i="${i}">
+    <button class="fold-head" aria-expanded="${openSets.has(s.id)}">
+      <span class="chev">${icon("chevron-down", 18)}</span><span class="sw" style="background:${colorOf(s.id)}"></span>
+      <h3 style="flex:1">${esc(s.name) || '<span class="faint">이름 없음</span>'}</h3>
+      <span class="muted num" style="font-size:12px">${s.origin || "?"} → ${s.destination || "?"} · ${tripLabel(s)}</span>
+    </button>
+    <div class="fold-body">
+      <div class="form">
+        <div class="field wide name"><label>세트 이름</label><input class="input" data-k="name" value="${esc(s.name)}" placeholder="예: 오사카 3월"></div>
+        <div class="field"><label>출발 공항</label><input class="input" data-k="origin" value="${esc(s.origin)}" placeholder="예: ICN" maxlength="3" autocapitalize="characters"></div>
+        <div class="field"><label>도착 공항</label><input class="input" data-k="destination" value="${esc(s.destination)}" placeholder="예: KIX" maxlength="3" autocapitalize="characters"></div>
+        <div class="field"><label>출발 기간 시작</label><input class="input num" data-k="depart_from" type="date" value="${esc(s.depart_from)}"></div>
+        <div class="field"><label>출발 기간 끝</label><input class="input num" data-k="depart_to" type="date" value="${esc(s.depart_to)}"></div>
+        <div class="field"><label>여행 일수 (0 = 편도)</label><input class="input num" data-k="trip_days" type="number" min="0" value="${esc(s.trip_days)}" placeholder="예: 4"></div>
+        <div class="field"><label>인원</label><input class="input num" data-k="adults" type="number" min="1" value="${esc(s.adults)}" placeholder="예: 1"></div>
+        <div class="field wide del"><button class="btn btn-danger" data-del>${icon("trash-2")}삭제</button></div>
+      </div>
+    </div></div>`).join("") || `<div class="card empty"><div class="em-ico">${icon("plane", 22)}</div><h3>아직 세트가 없어요</h3><p>아래 '세트 추가'를 눌러 첫 세트를 만들어 보세요.</p></div>`;
+
+  list.querySelectorAll(".fold").forEach(card => {
+    const s = SETS[card.dataset.i];
+    card.querySelector(".fold-head").onclick = () => { openSets.has(s.id) ? openSets.delete(s.id) : openSets.add(s.id);
+      card.classList.toggle("closed"); card.querySelector(".fold-head").setAttribute("aria-expanded", openSets.has(s.id)); };
+    card.querySelectorAll("input").forEach(el => el.oninput = () => {
+      const k = el.dataset.k;
+      s[k] = el.type === "number" ? Number(el.value) : (k === "origin" || k === "destination") ? (el.value = el.value.toUpperCase().replace(/[^A-Z]/g, "")) : el.value;
+      if (k === "name") card.querySelector("h3").textContent = el.value;
+      if (k !== "name") card.querySelector(".fold-head .muted").textContent = `${s.origin || "?"} → ${s.destination || "?"} · ${tripLabel(s)}`;
+      renderQuota();
+    });
+    card.querySelector("[data-del]").onclick = async () => {
+      if (await ask("세트를 삭제할까요?", `'${s.name}' 세트를 목록에서 빼요.\n지금까지 모은 가격 기록은 남아 있어요.`, "삭제", "btn-danger")) {
+        SETS.splice(card.dataset.i, 1); renderSettings(); toast("삭제했어요. 저장을 눌러야 반영돼요.");
+      }
+    };
+  });
+
+  $("#dataSub").textContent = API
+    ? "보통은 매일 자동으로 모아요. 바로 확인하고 싶을 때만 눌러 주세요."
+    : "지금은 서버 없이 열려 있어서 여기서는 수집할 수 없어요. GitHub Actions가 매일 자동으로 모아요.";
+  $("#dataBtns").hidden = !API;
+}
+$("#addSet").onclick = () => {
+  const d = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const s = { id: "set-" + Date.now().toString(36), name: "", origin: "ICN", destination: "", depart_from: d(60), depart_to: d(90), trip_days: 4, adults: 1 };
+  SETS.push(s); openSets.add(s.id); renderSettings();
+  setTimeout(() => { const el = document.querySelector(`.fold[data-i="${SETS.length - 1}"] input`); el?.focus(); el?.scrollIntoView({ block: "center" }); }, 50);
+};
+function checkSets() {
+  for (const s of SETS) {
+    const n = s.name || "이름 없는 세트";
+    if (!s.name) return "세트 이름을 적어 주세요.";
+    if (!/^[A-Z]{3}$/.test(s.origin) || !/^[A-Z]{3}$/.test(s.destination)) return `${n}: 공항 코드는 영문 3자리로 적어 주세요. 예: ICN, KIX`;
+    if (!s.depart_from || !s.depart_to) return `${n}: 출발 기간을 골라 주세요.`;
+    if (s.depart_from > s.depart_to) return `${n}: 출발 기간 끝이 시작보다 빨라요. 날짜를 바꿔 주세요.`;
+  }
+  return null;
+}
+$("#saveSets").onclick = async () => {
+  const err = checkSets(); if (err) return toast(err);
+  const cfg = { settings: SETTINGS, sets: SETS };
+  if (API) {
+    const r = await fetch("/api/routes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cfg) });
+    const j = await r.json();
+    toast(r.ok ? "저장했어요. 다음 수집부터 반영돼요." : "저장하지 못했어요. " + j.error);
+  } else {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" }));
+    a.download = "routes.json"; a.click();
+    ask("routes.json을 내려받았어요", "GitHub 저장소의 routes.json을 이 파일로 바꿔 올리면\n다음 수집부터 반영돼요.", "알겠어요");
+  }
+};
+async function run(mode) {
+  const log = $("#log"); log.hidden = false; log.textContent = "모으는 중이에요…";
+  document.querySelectorAll("#dataBtns button").forEach(b => b.disabled = true);
+  try {
+    const r = await fetch("/api/collect", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode }) });
+    const j = await r.json(); log.textContent = j.log || j.error;
+    if (j.ok) { toast("다 모았어요. 화면을 새로 고칠게요."); setTimeout(() => location.reload(), 1200); }
+    else toast("수집하지 못했어요. 아래 기록을 확인해 주세요.");
+  } finally { document.querySelectorAll("#dataBtns button").forEach(b => b.disabled = false); }
+}
+$("#runSample").onclick = async () => (await ask("샘플로 다시 만들까요?", "지금 있는 샘플 기록을 지우고 새로 만들어요.\n실제 수집 기록은 그대로예요.", "다시 만들기")) && run("sample");
+$("#runLive").onclick = async () => {
+  const { q } = quota();
+  (await ask("지금 실제로 모을까요?", `SerpApi 조회 횟수가 차감돼요 (한 달 ${q}회 중).\n세트 수에 따라 몇 번 쓰여요.`, "모으기", "btn-brand")) && run("live");
+};
+
+// ================================================================ 오프닝 + 시작
+function splash() {
+  const el = $("#splash");
+  if (sessionStorage.getItem("seenSplash") || REDUCED) return;
+  sessionStorage.setItem("seenSplash", "1");
+  el.hidden = false;
+  const end = () => { el.classList.add("out"); setTimeout(() => el.hidden = true, 300); };
+  $("#skip").onclick = end; setTimeout(end, 3900);
+}
+(async function init() {
+  fillIcons(); chartBase(); splash();
+  try {
+    const r = await fetch("/api/routes");
+    if (r.ok) { const cfg = await r.json(); SETS = cfg.sets; SETTINGS = cfg.settings; API = true; }
+  } catch (e) { /* 서버 없이 파일·GitHub Pages로 연 경우 */ }
+  if (!SETTINGS.monthly_quota) SETTINGS = { currency: "KRW", hl: "ko", gl: "kr", dates_per_set: 1, fetch_booking: true, booking_every_days: 3, monthly_quota: 250, ...SETTINGS };
+  const fromHash = () => { const v = location.hash.slice(1); return ["home", "trend", "depart", "settings"].includes(v) ? v : "home"; };
+  addEventListener("hashchange", () => fromHash() !== current && go(fromHash()));
+  go(fromHash());
+})();
+</script>
+</body>
+</html>
