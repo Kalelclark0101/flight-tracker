@@ -770,6 +770,170 @@ window.FLIGHT_HISTORY = {
    "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
    "depart": "2027-03-06",
    "return": "2027-03-09",
+   "price": 343000,
+   "airline": "제주항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA0tJWBoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA0tJWHIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-06 09:10",
+      "to": "KIX",
+      "to_name": "간사이 국제공항",
+      "arr": "2027-03-06 11:00",
+      "airline": "제주항공",
+      "no": "7C 1303",
+      "dur": 110
+     }
+    ],
+    "total": 110,
+    "layovers": []
+   },
+   "booking": [
+    {
+     "site": "제주항공",
+     "price": 343000,
+     "airline_direct": true,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.google.com/travel/clk/f",
+       "post": "u=ABtZKS7lpMBt387kaZ3Ezq9jPHuMWGphenhjj63YKxYuY-cI3eMUFWrItkFKKIdQ-C8GPCNCDe0amJKb3rproJG5EdIOFOrqfOPd4QnmRRA61dyztB16VVE-Dm583oDoqumbyo31766WxBe2962phqo-1dH5i212F_5Hh49lVGWnl1bpQdyS-sro-dQKfb2S61w23BNVKPuhjUBxFfcKoOISMaNPoJMqpUO_G2bdpvWh0rPXx3Wmlq_D_aEXJu-SThDn6gTOznzvRLLVmrhAuKtgKDn6bfOtcuaNyEyZHllbvnJr7RX0uHXKpB_axDRH71_J3BNtMyuu_XpXkWU9s-ceSpSP6UjakwvLv54RcQwXguk51OBl9gPiAd0JrlcT_tGk9RLqRdzrj7jxkF9ItEGBEfLR2gFBHSzisJ2N8h2LO5FYmJ01FMjysxScjlVjEUZuvydqwa6ZVl2EbVLv9j1OxWjObYw0mr3jZTEz1MVtQhVU7O2va_BLp6qrAGIqqGllAjpd28opqhDysAPhxbo30AbZETUotVCTLMl6QmY9snctBDFek7hHeL7nNn19IIM4TNZW5iqrNvTGjIAIVlSRAAsNSeBgydBtW5etIlpfA8r_McKZPJf2YKQuekmH4Lluhu5xFWLww8VFrn52ei1Vq6VBFrN8gQXDknNk9R_Yis9MsSH_QXZq15XVGWCFMvMY_YyU9cW-usZQ3mNCJ3LWY7iuCDVLhLsofUiyvieF2toJy3ZuwXbo1BPcmnxYEE-tG83ckOwbKRe2h6hkE9yp0Xy3z-Fg-o_iUyWxUxpFsNeZ8M28UMl9mYuG_EsgbJvEEWnoL0PAc501WjHr-QLb0HYXpcZ3gPQ3lACmwaPzWsQleI2_wWzxxrkqt8B4FCLi21gjwZe4H_CO0sJjbUhLeQ35FaQAeXepzabFFPOL4b6-zy_ChpMWtEzxdnc_ch7vd1DCOsvflXGcvqOQ7HN72KpPguWi1U3yfPfsMjt1hxRuPQpEEygEZnOS89vmcvcZ0vl3c0uqx9wWQGL40MY6_o-dNzp467n5AaaxifsbpaeH5wbVIIxgWrtjikBCoVK9nmKKGLQIbLJSilrwZ7M7ov1ziPFlpcA5v3hgRY9o5FaUa0Fa3AvGc9aX4yzdR_kGAylNtwlSWoTAs2aseYbaW2rh2t5R4ZP8EtT3IB_OA-jpJGTvDEXNoYw9KuyuaTE7VbiDDixDwP8HxI3PHvyT14dcVt5wRvc7l0Z8lUvXkfMlB-yy-IjlbL6D2m68WDcuDBz63uCV7uT-LxUdJ51NnlgV1qbSEvlJcPhptIBFQRQE-hSWSz6xYB7Wozon1TsbJfWK490U8D0Jlzu3vFsYqNgCYvM8LY6pPacFOm2auAnlB4YIRmwR1CPnpc3Rk0Wk1Mc_xnd5muLqg_YnevN6bLhOKL26WfUIn5n6_fVE99q96UR9HK1H6Z6OU52paZbStOsQgFkB3Mwof44jyGIfE0gHMkS8DwYlkDUPKf9px6UcJsjMeWR8FObpPT9hCUYu5kkdSBMeyJZI1UGBUlEfo4doRlRBj1ATBhkbJ69paqzbSQAQcsguuKz2FeJUsw-3S1lqxgNkvnKEvJVoKPXQkfa_K7ZW-wvWOyzuWFs-u_2J91cPzkibtfMTg7GqjGFDsMzQFv5DiPuOcL1ZeYXZ20gLswFbxfIA_xDiOA_AD3ABj6gwLVLHelgiGYMq48Ty4ljQl3kK-rFeSSdVP2Y40Q05KbTHBqmv7163e3tHYN-leLmXSnV4Ak7L8EtgDOVptYWgCeapBue_KQr2zYdEr8xS37eNOHO10xdWHGxtQJsKO428imQkvsEwp2blVpZlKpauaKM0ITJ8GzETpoRI_cT9ywkUqgrIHIvhI7Q9w327RX_0GlgkbynO6qGasbUMRx5EWW_5eCMJoqPpHrtO6sfBt5qOsjj-DGPnXcmA8HGw8D_4i2zz0tYGV1OaH_ryqRlFhNWkYTuEhVP3QGXvFDnvoBzMbOPVCAhOwXPBgSLvEbRhMFJNi90DqDFXrwryuvCg_ebmWt__2is45sRjVuUCA0bK9U0VtiNpdXurAT1IL8sSdoNefpaNIbx-R58rgSahrbjVAydRfPl-iORAW9OOsMMss2PIL_soPDW1FpS0ePFI51CbXwO1IKuj0ZuaOa1DMJwh1FaTT7Q2RnMe5dUiMZ9UgGoTjZQBy-Fgha7n8BrMHKzRuv3TjskrpwM6vbGQinmkA_hXVXAiRl_5opsgBTJmed7nuRXulskKPeh96Tw3-rXb3A6_OCKho_ljH89YxN_UJhTBxetNwfGxammPImO-Mx-PEL3CWlWk5AeuXPlJ0mrNwioE5-8BHG6na2wcpn36PfuWSoxTUrgswTKf47O7Z5_ef--4qxmdFqJmbdcOC3OG2YPvTO_o34dGL26nd3x8i7OAloTJEJs2BiCQGFbtecjG4APDvWVhCcwRrEl4kILQj8m_sK-gWgataM-bxGAVpet_kWA48FZs-TbyZZel0RZxRxlI6JKdC2x8-xs4IFqOfa-1emLyT-AyFf1ouLy_iYKhv-783NVBy1HkMVzbfeB7u3ar7bp6rxlr8UrYeP3gmatVuH1Tt_bUjWlCLwLN5KkfatMTwnsJY5xz_6JoW6zZqiog8xq3J-8PmSYObZxiGuFZslcdqKOL4XNEWdFU63a16dZ9ifZtDUFBYNECIwPc5AzyVD3V4A3b"
+      }
+     ]
+    }
+   ],
+   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhpEEgoyMDI3LTAzLTA2IiAKA0lDThIKMjAyNy0wMy0wNhoDS0lYKgI3QzIEMTMwM0AJSAxqBwgBEgNJQ05yBwgBEgNLSVgaRBIKMjAyNy0wMy0wOSIgCgNLSVgSCjIwMjctMDMtMDkaA0lDTioCN0MyBDEzMTZAC0gSagcIARIDS0lYcgcIARIDSUNOQAFIAXABmAEB&tfu=EgIIAQ",
+   "ret": {
+    "legs": [
+     {
+      "from": "KIX",
+      "from_name": "간사이 국제공항",
+      "dep": "2027-03-09 13:05",
+      "to": "ICN",
+      "to_name": "인천국제공항",
+      "arr": "2027-03-09 15:15",
+      "airline": "제주항공",
+      "no": "7C 1316",
+      "dur": 130
+     }
+    ],
+    "total": 130,
+    "layovers": []
+   }
+  },
+  {
+   "collected": "2026-12-11",
+   "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 394200,
+   "airline": "진에어",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA0ZVSxoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-06 12:00",
+      "to": "FUK",
+      "to_name": "후쿠오카 공항",
+      "arr": "2027-03-06 13:30",
+      "airline": "진에어",
+      "no": "LJ 455",
+      "dur": 90
+     }
+    ],
+    "total": 90,
+    "layovers": []
+   },
+   "booking": [
+    {
+     "site": "진에어",
+     "price": 394200,
+     "airline_direct": true,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.google.com/travel/clk/f",
+       "post": "u=ABtZKS6OgCsNCKEhZ5_NuLXnE6tJ8UVa484HBURTMbPfARS-_SC97ZtiotKlH_b_NMeQKKckN4sCH1lDIv8xtNvHvasmoEgDobfGtqxHcT0xljsJmyFyRw-VzwZ2xyFUxrQArnKLymgERqobFGEgA8uk53iJzQtIuXQrwcWwezWTulMxqEz1DxR-l4ao0XdQJBEgRWYRQH8kie46r9tH1ebnnoSGe1i8PQIoyOVUjw9LRu8YeELJg5YAQlmDyaYSg2VdS--rjzadH5OYoVgeUW-SvAzopV04Lriz52g62zaTiLP3va7iSVcv50lkGIBNqEL4hNhQl6cBbZIrkJwQbD__8S_cD24xDON7AFgSh7pSc_urw94liycx8ySgCsaGVL-GpHRC6wvoSed88nMqDnUnZQD6qMt4Yib7_1VulkiXQujubZF4-GPSK9i66tVxuknZpNhPe5ltqLlTu9V-HTmrI83-7BZrymQ6cdZiUDzPWCv2TKTwbl3cNwLEIHm2gge16BL9X2xKQvCmA2TC0hZ_93zMJwzMpr3oxeWEr8JLT_Spq7HRVaOQT5j7TyWP9PvmZL6Br8IPCdHzlgBNUzeETuMb8zvcPFnuu3u25JtJTzao6XMmCDeEDpkRYtMUlFkonV3uP5e-Mea1x-6zPZeOGUkOEakVxEjvwLw2POPH5C5BMrPJpT00I0n4zzBlY86xGq7j4PWlvgUEtjoWMirAQJFn20Nb3CIiKg2ssU09N7tfcMETgQDSRFie5uGSYIhJOdHDtC0FaCIPvt9pBGpiLZ3ooIZheQRlfOGyJoOi7uUadqy6oXQkZ1HKYHD9rH46S1jyksmNgCuN5myKXbTyBWa2IyqeaEpzwI0s1e1pvX_sc0HqaTtx9F7OvUMK3gtyJfM_AVGVhQ-4dNQQxstQeTCu71aqtxvz8bjZX2iYdwx4neeLjHEF9YfE3HXn4IFDkrK9Ud4J7-0CrEqiMtneuYRKN_ao8blurrx7QlcthMq7CHhY5JPOVSB0Y_0U2A_FIkmji35owX0C68kOIKTiZEZmRiGfFzdKV7wsCou7BZiH4PN6_wFHtAGujtoqgk4aAzHqsgNKs0u5fHTzaR442E6IXqXNJpICoA2iO8uoMKmApgb-ez7w-ztjHCtsZgdgqg5bmUfd9oaEcldFw72ybTdmLGsW5c_J9PtPHrf6YE-wFQzUAUMI9ymWyoX84fl_txifZ71fqpayJj4qZv66znP7pSw57LEQA6GJn76UhJlOOAMK5JnLxgcAyMHC_WA4Tcgx4TpYauurAd0mAmK_FGOQcXGcSAySAsbM_a3rDf3An5Wmm71HALThGIVdPO6QO-w6Zw5IU_ngFqO100Tn5fzj9yCfnyIKZJzQWcjIxkbExb3srkIF9f0aQ5oczwsHO99hobtO8AgAuzFJta_MnufG8tFbEwDLGaFWA7frXIV6Y-WbMRo1FsX-VHlukYlh7jC4-WpkCUyqUExnEh0z79YElD6WqxUm69abucvmT3Xa-UU3toTPGsGmmv84hEyQobL325FBVMgxL3DGwgfc2uyp3mmxsS7dwCrOVNe19aqvyWZeedj4YZJfkvx1iJ2ROxp0tyvEJxrbsCUHICXsAUXSbuqorOunUTjQmjuRIAw_T6w41Hpv8e_9GR0pikcp7jqUg2ge2ijVerzDNlUTQlmLSWYSOH9YvkPlucMmvh1wwmwpEW2wYP2IPds-lNRinGp3R3MfQchypI6JVDrvtN1gAQbEuo38T-C0vmFfA2mXH_UpzmUiYj9BXj92MsRtEnLYtsfab3La94H9cUm5m_72KdTkshkU80y1xXi1H8xvcO_QgJab3idELfSM_vxvj1f82mOdOPN7RI6vSWxNXIx7Fq-x5xvTyH4EyNuNKPDJjNsDj6H6IqgUbvlRhd5z-XkgWi2iJA_QNUeLvXDw6HgRg0mfm_EvBm3gAUyQAz1NtfdEblhmX9eGrmnHVCElVs2sYrgNYbjyGeRa9hWgJnVX7CZReUtyLZNAn2aysENyau9eOaS5Doqrl8kFh8eqkW9HRIkXpQKCkdCF7tWJZqppi3yE4OkJ1jC_DHDs_uhBgGJrR84FYE33apRlXwld2a_WN6xu2DX2Q469DVecJsUHoCulBlKZRpMtOgT7goqUJJh1_UJlghvon2WQGTR-9KG0kD45zOCopzOhI_xzdfoupuYLUnEQHOeMntntpoZbdcKDJhuHy_4aNvPysoh5btlZdhiyiWONiCFLaMTNcldK4kGrTSNbUkd8xpBwl_POIfCwSOdG4-iAPCCv_b2qQhiLyrZOowCtiehzr5k1ucP37xdPkqcY6pA1IOy-clxBfNfsWNXY6zJKdAxVR72R09mhMs0TfPXAueeH8BjB1t0s4WJl4yL8H3wp0-hs8HP4mC6uVfps6UVVBC01uAwOHgrhFMecbYTYOmZEcJAMRMTt1noLKGipWKxcnaM_45uL0ejH21Jh1ATv_1qK1MwuQ3nvHRuNnkpFNoMOHMbsonB4P8A6lfK05Nc9NdYGTUhmCvEyaktFqJDOVCTebHR2jX68V_VYxchejKgEzTDh0sOfVkqCWHsV5eQWEETOHhuV3ih8uO8tTTKnnX33jcsnScT1vRKCRlxaj9BtjlcIA-tDeOn9ePkELjt7PIBfk1RENkF2Vpqp-vjXqD18VQk5ci-cRWR047uLLeUBCymq-bsChUcN7UaVUJY1sV4SrnozP3H-qz4J2hp8yuY0SsuqBv7NAmLrV2yxrvtJH5u1UvaDPPgqubm5Ce7aBxTrRSD3KNSIB_USr33f3L4Xg3zUhp6CcfwdarSYC3XRNCrmOGr3Bs-dVSyZemZzxov7yQ2G4FyB37KOhzSi8u5HKiI9qHe85gqV-hD6hURE-AhxRgvrh_kJmCKAYtkOze52GwyLlPX43cUahqcqCSHGVRmlAdtYzMYvYic3He1surU5tnNHqNuRzYmPv-kijcg4YjSgHLAe2Aa6ILLYwDKRhM09rr1tf__a5thYEqViP99WF1EhKIRRx_H8nh7XsKuUc6p4sbGmfzbD0d4HAXGPJLz7h0fc_tJJqELA84aNuhvaLWGVNq3uyVIy6n2qisKOyU0cQ36MfqSVsWPnQVTKbRPvcF1QxjxmH6oiLwEc8QMpZQjCS9QdzLIEWup6sjCS8DFCuk4fWVfxJqGnLb7AkbaxiE6CVA0vrC-DrefvjvQ2fZyrbyD6LhiNM0C--fiWDjNL1T2PQ9QIsOEqQIxqhbajE1VF-tfOUuimkhwoTKjbYh8RJINAXipQKKjMDUWleKL5-EX9cWBSPWU591ACrJsSa946SmJT09j0SHYRQOOafHxJwhvNdYTn2ZBHLu5mBvd0gHl_rJTvrM6sIsZmdT9kN0U8S8zZ9xRFqYSIhAqb0KzdMa1yK5_RbRwm_npOyyWs3HJyactGt-JhzORAiLTBIRlIZu0h6hms6MxAHa95JJd2YXpUeQ8DDEiNSWf95Fl04sRAHCwCzSe6eGbtz1LlRg1Vp-2mLanQs7bDD0rPn2A1t9KeLP78SWwh39gZ18_TjVfnYi5XkTgEocR2kUbUu0Dh3i34w6J_DpSvSE5ubd72BTrEPr9IyU0pM-4UuDQvX0KULjPhMapvz7vocoiDRarwpdNFCbrQWIwRZN4WBRb3XLbCNZmnY-HCMFE3Ixui2Et2IoA9b1hhBMhQUeBn2BLoWwCeTexT_LwtF_ngE0fMP6hMe7uIRg7z_GXqaCVtNMb3b9a7G7A32Uaa2WABtF3JVzErWT11ikqdyLf_2DqhM7UGpxY8M6EDFDHQriApk7g0jT5QFOy5tP4rajcuGAYntDBE4_4KI3dJ9fYkm-h04N5yxOnjFdOS72Efxkz79c2EI_hW2-iJutmc4yZptSdr-xRONjpLGeq9MeZ0_mv1ypdPr8A7UjW0lUa9FsrIkFURyen8oBWndsho83jgqrYeJ8FKL-iccaVqUggvJs4wyYsxqil6vaLGkc92yA2fw-Eb9qfkpDg9T7XKU_K0okL8eolSYYghUWIbGw458VDSf5TIf6NfXwRoHxl8DIkHOUNLuH6byiUa0SgYJ6-n_VoDlakiD-MRwi7XWYl0WO7E30c8VM8TlOmN8cSMPRjfEb-D4uZB7VZd6fzQk4mU2KwhcvAYXvDo4iko1YpUiRF9OAHgXLCm9-e0I0ae836IwJhZw7dIPQwBHMJ4yrHKZPg_WycqtKFPRhVDHSYPDu0Wid0vjCw-Pvyk-hj8SZ6NQ2KoVNx_ooZ8J_9qUAY6oqEKw2gNFf2zaQywhth7uIARxVPJZ9y2U8s6y2vBgUs4EuCrvKfRSxMWwKs0946DrRuHmWTGnZL4MFmqFRo-rL_S-x_0PFyfs_UM3z-l4u0FFpbvWITy4bWx1N5Z-ASwHdywsKGWiZMvdxRAWcwv5R6pj4GALxtVEDMfWc1_xelCcv1BUGqi5RKTRnqG_Zuga02og4fvpC3Q3nwUlcKoA1bwxVUfRvZB7bsOrdzfy9YFcwvFgHPGxr8hrvBbKgKpEKZW5qvneVaUw4l_lqHFfPYmnzCSMZvX1AWNAGjGmneHN8R_-kVg0L7dIxMtpT9R6vkFhJGHpozHLBU6dDZu8JthokhMv6r5VRS9fX41ZuCiQfCZfUMNnMigmla0iLZwxpG-igm9v6lPAQSMREV3vdJnuYV1kKgjx4Sj748QsRqzhShSu1jYydRWtGD81dbizri1XdJfFKcSvQevpWn5MNFrbrWr9YP8cHdzZVWCf48z9ZzeH6Dp-WOn-gGoKQZXCUnzCsLU7-1cIQx7IJRTXl7Ecf4g4SDHN8fBhaQAsQ"
+      }
+     ]
+    },
+    {
+     "site": "대한항공",
+     "price": 501000,
+     "airline_direct": true,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.google.com/travel/clk/f",
+       "post": "u=ABtZKS6t-zw2ia5ZkSy5eWrdboKKkqxdm9KnOTDGdgZKZVSf1PNeFh-CHuZtCRwameIEPZT38-A5luGBOGJN1vfaRNHIDinntfOE_8ItzkkGUqPRYB8-6LdMbHqN9Nlee4yhen6gSdJ3CUjfgD-Bmxjsl0CheO0aezTbFxohzVM5k7XF_wTFjWrYJmekhPOJiqx-DsHjhVtpJYHjyb_MVyVGjIQXEPUntxmGdRaBGSrhlcIEGoNCzwwwyDrEHYwqg59pAf9AieYW_appW-AiG8FjU3ZQjdmaZJMSfOeCLjnY1qjtckmTIQdTzuhFa9B97f_JHxnl4c3bJDefQKgCfgsXg1JErx67PwxRyfFiDxpfJKHlYlhxnRVsFjIkFfj4fhaSzrd9QngUFTjr-Vgz9DgZF5a4Sx4eCT4cpIcZEuzObcR2Q_WjWeNhVKzOK61jagyB5Ae8mTJ99EC9dz5rQIK2-Sx5LmSwKzDkDux-PdldcLCt7lwKR44uboWW0r_TPAoc9gJjPA7dxJ23-nLO7kdwk-kACPN_8z7tjIlhOQDY6yNnUSqtvxcDCk6aVR1VkJts5ae43bUbonXTXCgGReUpC7RUClreCVM_uDO0gyGHNRcIpvHgBJR7z9BUw02ET3Sg4CT6ge6CyHFVxm71f49CPIZH4rHfDaKi98DukBdbR-Yp8yJ20XbFUeylq_zug7ROo04eJkywRq1F-5-fLlCSknk8nx0oGqTQlwunfZ9tgLtVBf2i1VxheZQhXaQmBBzMgzyGTC8CwnEEhHG13jlz-1VSBiqFwVCtBs4S4hUjIBwx-6gD20x1vM15J5Uqq1JyIHkX-f3nHA18lH9za3_sIGSAGYyXWM9plZ6p2nUjMgbHC8hUSZWLjIqtqTdFcypFmPtP2_ZslvG3oN-6RZIve8xA0V_zQsdhUAGzk_iaFf1ikRV9sATGDTmgzI-WAi27Da6fcNSFpd1WLHrVxDhmNq9Id18A_bM0oY82lEb_ZhhhHd8-R-qW6RcKgWE4tASrg_sYbJRufKErddFbRb7DBq6eN9IxZKFMXQd0OVRfwv8-3KuToTNdoE-9N0yA49AmgMBFSHA1ZFdthYe2ctA6l7Wv_djeIPN2zxr7Vrku8ia9KRRj5Zy0Mw3bRwLoULXUITYPBBWRwYfzbeDZ-XE2-Gxdx0HscV9tufOK0f9yg0d_7PQMWajWk6PA5INKLcfGbc4WkDbtm2SOMFk4vxwOVlEylF8PMLTMonQbihwuXSW_zsPTG4g9Cfv_oXd2w5yVgqY9djLxviEuo69cBrtlfLOIc27t6Lmq8MeTwYiYGji9pDLXzwa26nfdCV7aZkiEgmSKwas-WQS7OpoHr4EICJW88UomRCaEv73sVPAFbZ0xTVgXaS9kGZ_l8O-vsStcb9EOERe8WJ_DNSaW060_-zAtLhVvWeiGww6T2AIiZpqDpuPJi6sd7Ptvn91S1bMHJUamEga7kE4ICekdd722h0sXFIdqHF77MrIl4PmoliF6LdLH-yKUXamhTlcuOmhOI_yNh02hoGq5GBGGA-oojpGKsSBeycQPo3K3R7HwMe2JUuApMUudg062REirBrnAFeJaA3Fy1g0Yo9clL0xr366I18Q2PcyOtL7vtHRrE4FRB9qPKOg0u3_YJXX7dhqSvUDr9vzJs7Gza58Ax9h3RbytxC_8QmFT8mhGzs-9s7SGsGBeHDd99eaHL3YEq6z-CN8FifCklTor-KJD6ioN9ImslzVbcekeBGwU6b8xEiGYU9YfrA1AOAyuI3gqACSqrVtCJdfL0e4FV0MdVXE7pTJ7TD-6k8RUVU5GzOvNB5hV7vTfnczWUzzYljCwf_RLtoipzTwJiV6RR1uTBkXpRn1P34RXwwxyEMjkTQLwuGDaPvFRjGPVy4PfMD9-loDtfKrNNMN1vuFeQwYH_iY3HbZneXLvfpOgmiQAGz3QAwUsEGDSr1j5mzhDeYyKI1QPTBjpk0TvT-yNoJGp07vHBX1FUejB6QIW5kyHrzRSHJnXiNUJqSlZR2_HVQRmsDGJXmhS1kIFawb-qMkSIs-Fq75EtgO-PkE28v2J1-VWYxqVHQUgEybV9LV4KYN2sO5SoIKi8sTMRbsB3hembAI7SV3Y11m9VAkAL2geTzopwa1Dxl1QRDlfb4HUiZ05Q50crV5mZJ2K21ky7-2zVeKXoFhHIZXZCF--IgRvFncgYovIE7PDiMuKPCQvcCPEjUahDg3lpgIdfoPIEfKTYvWsCmwuQfYfQNX-tuujzaXEPVlk22SkZ2F5GXq1Gfgoy4ClpvoGkmFHN2hdvt2-dUM9HUNpOJ9cW_PBcq2dskyeEQ5-gu1eFu_Zt5D8D08untXhkkbq-i-OqbJ3Dwp9W4AqobW9Dl0FszTkH8oiWg9DOnDtnjbj9qZ_z_elukGfTxfexFzUO5A3-YQyCs43jQSj-Moz-9kcoVTKJPu9habsZjROeS7hE4fB0GrfrgSDvbDLTLlOEdsn4EPOoMYkoNgjO7Sbh33NueDMnXNSVAunxui6Gy6mhxw8GWQ73yPpbPq4UHHX_s809s8rSTPxFCAgMitcncC0xdxURTWUUXLndEbH_a5gsc7JbvTmgFCQteA6Mg-cjeBrngAuZ6gv285onfmpa5QHa4lhZW-YwWnhJwZrrS59lqkFSL58SeBj4USNFCM0lgAA9VFXKSOHyI6q6DoMvU6QPShdQwHHGIMRPmZq5jjE8Xx9cx2fyO0wpzALqrGgzlNvbYPuZgHFiCGEvJouZEo76jXvYkGZcWGz2WGJQMTwrEsJdH4aU3O-eTwKeVHbtbSry2A-n-MzS3KG03Ys9BDIThG3HgIU_QKTTNgJjy7CSTqhgzYWWuoOFpmPwPEmyImprqxqbwRQkOtvncrnBbodnCQv98T5R3OlY3begNfmygD6pa2kZjZJjlEprZtfnx2X-sD19OOVddL3jaj-d39QY5nofzDqSoqMnMmZp7-vwWe2bwHNktSL6SLJewyQzzlWStOCO1W6ImkW-eRdxAYI8CISrVCiG9MrCH15Su4nk2LrN_o2nGYkW9-EyDmV7TDcykXX-0AV59R4GhhZkbw5LrJd-v46SIpqGd8cP7MM2nEaoEVwMeiahufo3FUncZDiFgJ4dsYmY5rjDZSTAPB7kvS-rmJ1sjMA5iGokt1P9XgcsINiGogo3UhW2AN1ZppHUP65lLkqskehxBA7F0y9uo-6JN5jovVW37WCIx33-hIg6TJfvKYk8xhE1oH4GOvvEUgxfQtGVcsytfCxYQgdDR8vPHNGKUqVyPK4BtUHQSXpjiEIb9QxfhqZezcwDY6qAPMMlanOUyCepJOdchdfwQ71edKY4q--pFz8TkEIbGDcevyPN7nHXtGIksGFgWM1H8LZChsssQaqx9Go8lJNDeHLCa438Wxdk3zdl01bp-7h4A5CP-wQDsKOefo-aJUHU0Y9M2LzU1QzCSlwVMn4n4iifQp4DxzqmngKd-wd-B4utB2be_zlwxRCIfUo0VviD6TuHdxMjW_24lYWRgUpowMr9WVqWUl8LLALPrddFOY1nQzRA9MV2ufDqTz3PKlaZnRMuuJ9LB6duhkyd5q0J827QNc9LW4dP2nHBksOPkQ8ilp7qbrH1Xyfiaypmwjv31UcjppcPxUCKMVoM5nYeqAd8qfzi_AB9Dv6Oj9LoH0b_YQ4NuraogiOEg6FSGhSgzbB_PBpmYiai-8lmY0U3m87GgbsRYhLFH_5XZfuILqP_P0L4gg8i3MrSfLkaoRx9SBhrfzNt1cMP3M2FFoWC9XNnXNWKEPDCjLYPImdtdN8u4Io4AY443R6hZ60pjccLyCsRsc1rTvAVMlX-DbExWqN28p1ure3hfOEa_XkMJ0VMJssiQ7npU5w4Esi8X7Sdo25PaWwR5IY2soBg4kRf_4ocdkJW5rdXUU8W24XXkEfdzactMCDdPcRbLITpaNm5WjG6zcZWak70zRxrZYNw708ldekxsXgxmPiArrSXy1ukIivqV2oH-6C1ITpDcQKdWqNDvl05bDJe-iQHRcypKhExei9kzqOeAT7r5I3UCkvY_7POIO8-J0ZLk6F5ip4kV8cjCzli5sDpehBbbX_c_RukfMEy-1St1RchciyrUB5MS0KbvH4anrM81GHv2ANmzrX6t58X37dGJQK3q9_Km8orJoi956CrYv0CBUS7JVZizKR8oPjs2FvODc-NdNH1wLh-gWSFXkaxgTIwhabeF0LWBH37nb-MbEOmbeRSXgkQcCXCt3OzjCtlR1IA1CNfCk1O0EBTGyCjEFDJi_xqrcY1lYwUzWka_7bhPulWROHzogJxBXvBXc0ksWYlvoIgH7SP_WzEALNzb2G4BgZfDqi7m56HZ-Qpj9B2PdcEUoUAEjs3B8am6Zcf4cgllSGxakP0lq1Sow61439uS1AR4CRpWEdusDN0S1poa3zeWVmkwyhnHbLUq7_-EPKKCIsXmFZGxNJ5R0NgBlWIP5QAMZ4oGgQtPLoW4tLwQnlUZmx2_iEip64_G9dgcReDlzmcM4Ccjee7Mnxuy5Oil0k432yNaFSWov0AlPbSE80UR9i62Vif9N1XJVSIuXbxFDcVlHOw3j6-mrCYOfR6_NWv77UeOHTQHgse6di8Y-DSxcxWjgKYaP5mShIacVX5bAm61laItzP0ZKm4stB6ZvjXqWdEwkoVKrvZuTN0o8uLK0fKyGlZ8H131wOa3M9gEsEuKEdwLd7Zf-vZIfP-xo2jBHuzZfHsmO1oFfOkfdmpyLPikyt7uXCCxz19rFJHFcXR5IjtOES1zdbTPGLNe-lhNPZpHDlwCftkD25RkyxU9b4LvNPvpAPah9m27yhgMhPs2IsjTsGR0RQo_lW6oF8I4S6GzRFm7qMs2a0J1Y1WD9AFGH8bZPXDHOtoRO1YHL4jPke6HmRrxtHp5wdT9HyipEsl5xGN5SriKBtu3nm3esezu_9v8RQog84CmEcS3NwVTr-XqomoqlGENDgcRqdnHgf0_k77_q53xbbx18OhMbBLIXDlwHkOW7z88TwL8zy_3tiAiEcHptCgxtvFuw0XCd5gExVwrM8Goa1_-k8CNPwVDPsCSWy6X6S7GOA9n8B7D90L9YTrZ440dXi_D1eyCgY_18F_XMAuk78NYQ8X1C5EPwkm9YQlLTa0wR96Y2CDiag01qt-q7S_6kLp749MGHqOhSHhpffdMgMmQ84S_d-lAijvDi6l73YvwjAYhPHY9JGXs1_AEHe5arlmkYSqfbi8C2dDWQgPXWf-rutQTnEYjbY1OpEkeSH9uoj4n6vOKOCSV8uU9Nmgj4OkwMC6lWLYJCzZluJ0KHnnEX1PuChPm8Z06EImudRieFjP0UBM3yFhjIgwjvZrTzhiN6teZ1CZLDFKfNf1hW3LZiuWEY8xBvjeWQF-vPCBbo8jce4ZBZHiXW7596BRpXaxdF-d5ulurloBYT23YdHBKGhTiFR9MvpQhCKtQ8-kP54j04QHOWQnJgn2qOWBHjWGJdWGyM2gi0oyvVkP0x_cEAu6hNyYVLqS5jPKG1g_odJzPMXjyujO58_-dzLqJ78iXIAfO5rk3kKzw5RTxauR3rBbLbMHDaZzjjkm9CpsG652bK5iNAmzSboJPCWMxhAUnna86JVPgBAr23fVuF7hlIa0D2dldPCCALD-kCIe5roHDyflxaCJ6YQEaOMdtCQEUCmZJehmBmMUjT6pb-f5SId6M9M6uls-Tch5KankAaD2Ck70FNwmdvxr5dUNdwAl3PqXYtzh2tJgszRQxEVEjWOfVvuv_ILdJ6e5URsSJ--nxAnaWEZXgWo-ca7cvD65ViVZ5ZOzFA9LVLtz_JffU0yCPt1c9PXr9BMvU2D5OK8lyjnKl16Xw-HO0QQo6rOKxypJqkEr8skXUDBH-S47tIdJJm5Y7wTKKfM3NVCPpBA9Nsz6f1QB-ygtwMZDx5FwTPujk2qIfvHne_Qn90yraIlxbNyjgwb18fx4OBJ3jrnZPsYDcmMfrFHUThIcSztgf3bltlQdXf6tTdhRwhT4YNQLfnvX2c59MrU54tFsUA2OrQkuSu5ODF7RsxgXzTzttP1Xt3a2kqQBeLBPoMfeQDFw6SEl1KYDQphv-gSezvDBFfTooiPzTllmQ8kKy--6ibf2kCYVW03bPxEBEXfXSyRBrMNvEk93Z4yzBrA97JgfYLVqvUoJ-T-glb1MOXHJ5jJI8JLOH3uHnjyXuLhJ_yZsD4vxAho4dte9YvIFTjVv1lCWLxnBEt2Z2a-w_H75idZd1GJz8-pdb0w2w5gDYaiGKN1II-128W0dj8lhCWW7yy2ElnScZ-WBcsKFoUytdLDVLHxCILXp6Do0z-nZa2cdx7WzWtpQGZVMLedPlz3UcUJ-kDdla_f--cMxCPe10A8yoQlF9vtfhoYdMoTc8i2GdA3Z8l3UGtQ2Io1x3D5-v8fO5fQ-v9b4oQcTYJeQJnLn_XY_uPq9HL5L_Y0LsUUxnMRaJVz38yg-bFPEo4dpKD18lSWw-6t7MTaDAA3yU4MxdsLatU_7rlk-SDxR0Zke73V1kSXH0hy06RXdYmtJD6kw0xEczueUk0oMw6s7X1v5t8_Lgm4hzJImyCXHgGi59M4G1DjLZaE0udbf1Qh6vVTA3floPLkm6jcIdp9bETjJCPX_pwlPYOxHwKFt34ra0MVDwKzTbitWXDy"
+      }
+     ]
+    }
+   ],
+   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhpDEgoyMDI3LTAzLTA2Ih8KA0lDThIKMjAyNy0wMy0wNhoDRlVLKgJMSjIDNDU1QAlIDGoHCAESA0lDTnIHCAESA0ZVSxpDEgoyMDI3LTAzLTA5Ih8KA0ZVSxIKMjAyNy0wMy0wORoDSUNOKgJMSjIDNDU2QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "ret": {
+    "legs": [
+     {
+      "from": "FUK",
+      "from_name": "후쿠오카 공항",
+      "dep": "2027-03-09 14:40",
+      "to": "ICN",
+      "to_name": "인천국제공항",
+      "arr": "2027-03-09 16:10",
+      "airline": "진에어",
+      "no": "LJ 456",
+      "dur": 90
+     }
+    ],
+    "total": 90,
+    "layovers": []
+   }
+  },
+  {
+   "collected": "2026-12-11",
+   "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 415900,
+   "airline": "진에어",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA09LQRoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA09LQXIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-06 09:20",
+      "to": "OKA",
+      "to_name": "나하 공항",
+      "arr": "2027-03-06 11:40",
+      "airline": "진에어",
+      "no": "LJ 391",
+      "dur": 140
+     }
+    ],
+    "total": 140,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-11",
+   "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
    "price": 288300,
    "airline": "진에어",
    "stops": 0,
@@ -796,42 +960,11 @@ window.FLIGHT_HISTORY = {
     "total": 105,
     "layovers": []
    },
-   "booking": [
-    {
-     "site": "진에어",
-     "price": 288300,
-     "airline_direct": true,
-     "separate": false,
-     "links": [
-      {
-       "url": "https://www.google.com/travel/clk/f",
-       "post": "u=ABtZKS6wnUhK0dnJR0SZ3utU0n63OtwmNIMvF7BnsfdfqjlFYe_hkH_EvbUAJFkqf-ugKKJ9DcEqfNUYUK51B8ejBRu2l7KZKgE77HB7YQB5PbcNOPG2MRpVF1xZzlXsKYRZW1bXiIvyKO0nNfQ1PQYqQLt-LdLfWXiNsVKEIU3Ep55wNArmf2-jmrAd01edrUdYA86b35My5oTNNcnPo_N8Zc-vf-3pNoBDGXQ7E_NC58re_DZQSaHtyULYRaByUBqlhlGRT4dWyT858P3m2mFjooyC2YzBYjkahcj6-2pRT-7JP1fqzWBDVCPyIFladBip7NiZt1zf7T2hwd0D8w4oOojnBaxyVxJmeHpT9O0TNXsm4kDehH0Wi3DYYo8-UqHQsellCUb3jruxBEDUHxtMDZ_1UcED9uN_0iwz7RGn4rso7wh5sRZhELaM6bVxmSi_S3ZWh4zmiW1UdPAFMvkQcRRFSUbKgOeKasB53wvKiQ1Oi9Z35o7T_PHdRsG19Z4tHqK65cUQOslmukVgxiPeaoGEkrwlUWSmDO-WcuyNZtE7pBqJnDbt-0cjjtSjG_Z4DCaiP9KRcL6bjfZE4pIhFJL4pG-M6B0RP-6C_Wggf8odTUPQ643fYCpP8QHwFkTjdPlrig6-hqLGSAo93bshZvB9bjktDZMzeYwNgCDRJ8zVfT335qhkMTPBscSpZ8RIqfYf5BRFa9ObCf5cuh2m4_QM6NOyu12uazmsFCCiY9l2rmpN55xNa_OUz1ou1_gRj_Pl2ec8BVG9jM0cxcEBIcb_x5sj79qGjNkuz6rqKf0A2AQiqWJpVndULgLwAlWKSb1TrOCcIUTHiW7RoT7oXf-rVsKgfV0--o7TUZQ0Qp7oXf_AulF9v2hWZ9PDfYZJAXiG0pPKtEOncYRPpPdmR98PQlwEinXNMV1s_45_56P7KLgqJWLF4JlXL3CwlixMLS8yvgEVlppRhu1yM17K8YruCu0J2ZKn7MYYwSYI699Al15UWt0GB9JOvsugsMZe82erjRvWcRu2S1pjOb_enTdneSNuBVSvvolRp-iofzuKyvv12Fx4CXwShGdNMWFemacrlKocvyABvbVJDy-amVfPYVaYL_L7hwce77rA38wEMNWlyF7QYvomgBITvlC2tidwAqV8d2A_PC7MjqU4y92rq6n4Vq2juskzfp7ShLRt7kVirEKoO2rH0yaqxjGLmJ4eaq5zMOChEtZrrkfEW64ie9SkQ-RhHe71TkVoJvHkCWX8Of7UwvkChyoohjP5BYEt-cxtmxNzH0dkCwC9KW_8wPE6K00xR79ff_kvSknHsNabHcKgR2tfOgMRLKe_PJlASCjJtG855ac1DKKvL4QcR7smD7EYzlgBAEP9c6BYpzFBY9LC10nADFIFSZTcsh5PijiovZBQ110lTCp6XQc4xTj-0p39T6G4TGAtJPU3gkogkEyJvwmdR9cu7QI8090241FHT08X0dcQl_Wc2vPtveKuV7M0fl4fW4x8ezbPbzCOc5PpGPYz88aEKkdGlXSXkntgTS0nRHjP7GRTddg7vpT7lIGs5P4itcAmqR08r1nN8MowrbhCkRq4p5sbWrwEJnrT4HbMardojhRAEPv_7NuKGFiYNPwAow1q29eLYC8BJo8czQUMLpIRgR_lyHPT5YmfYakfW_tJzlQFRZjSpztgUmnZUdHJOz61urWMSECN_go7IGfaikq2qH0SRtzXP5bI4zZ_YnxcoVVvJdZuTxxhhYswy-O3dIuNwAiEQkMBbIRFwk5yk7OH-gvSX2VixNL04AgBz7j4kKeRmrR_RFMJvb2zyRDn4a0QRX0sWmIiYGpdlqoMvdl5VBQpnl1upvk1pBbSO2ljJLbHVpBIfKg9M7My0Uaz2lQPeVp8GjOywZ_LuJKqC5B8W2gYzJLh7ibt9BS6yhxF2b2bc__IKtoZqRGAsXDjkcKIsWTmsonjOwmpWFkPFGQ6AlxblVPhxfot3luIzF0hM80jaE2S6TpF2KdvNGrO4nhrP9m6ASX5WYggQKlsgoXw2EUaQfCD7xqgjbaUGQX5xMjD6z9RXg_zbtLZ87EhxkvygeGqocSPY_BOWqRFoTjkDsp6gJLHqDbljm9QU8A4Im0hC9jcbbuJVs3yUeVXwenKPeGLWfTJSJ6mPqY9zwudOZNGWp8s3P-j5UUBz4bLb9VyCxeELEekRnXKL1my2nBGEVwx3Xc_m3dwjD-HWPwPeDfbWT59ghdRlr2Ial1LiDrUI7hG8T_QUU103nxt8gUAJyth0uXU7c_yFwREM1CIR04LecZoor0UJlBG2N8UO6MiXEn5ssmSy1LSMUlaFlstP53kfnNyj5R4oAeVtuvW3pjDKbqYhtqZK2G69ae_6FulNxPmakXbHYfwic0BOen8OIEccFUpS4BZzL5jJv5-zyTmGz1zynW5EX0188vL8WIPRrp7tkIQPM3TwtaEegXCDqc9kLjGxPWIY0mulzIB0F5TEFQvKa5SpuRSZ5UZNPQpPqX4N5bc5ULaWZF3qzVq7BeL7auvtUoGC6GVw-2BD9HbH2T4Q7I0P5i2EeMHMoJAI8E7yjjtIu0YhMmTQnAiTFsz4M0WEwZ-9ju8X_90dVQpTuXkUlU_y4eBd02tyJ27JW3mPt9bTBA438RYG6YBSfhfiSDskXQpjRf8vcKImHJ8pzYn2OjbI394o8fOCcmfb4SpuzW73pIyHs1uTyvuBnSGrN5H-p2Gg3oFdFkyiZ_QOX2TPSW1DoL8fZNbLxiCeOfTNHKwSmhWVjSOzdkg7ZSSzM-ehUtoas9RcitBSepAcZZ82jYYrsDK44JcN8U0emxIJo1X1W2vm4-GYwmVBp8S-YUqLi0_HL0RlQjAhpD2MlmZRTfEbwwuZmNpyIKLBpCH47q7c1rV0y8XhAq1QkenUL89G4EHqoxJHIz2s313njoQwxbbtvCZIJQpd0eKSkr9Ey8PyZLV9YRBg-HHDB5rXfKjLGrVpEm3NEWzjTCNeRNC5TcNim9UqalKC2dgCpS1ygpgtjVcrgMed3OnPURHRC1mdtsbRdHaZyQfCqNJFoqDGodijQmHB5KECcsPJqE6zp4BCv8ahISQTyv6SaPLqKwGJlBv9gu22-JwUaG7tjC9YuQ3Hrwz0oehE1cpYWFx5ipGG47QsYtwnxHjxoARU1tNTN_7WbAq-BBxTQNYpeqKrUEV9dg_rA1dzJ1h2yXF2Nu23Z-NBIaZd9NDuSlgglGVjUZHAZwHZH9wXMJ6iExePiOHlFFOqtbRXwHHITah8Y-T1F-cNnfn8_HdtiRBL4gmayHT39I26CPaRl5QKLFlWUO9fB9m95T5rg71MvPx8NC32EeYDHQCxmLmBb9Qze1tGF15IHdgKbCQXkx8F8H_xChBd4gdnccnwSEFTXROQ4-gQhQeiJPDvZG_aU957r5N1JJZNFEuafE8sqUDl8l2iZSQsIRx4ok_xcfTfrGuzicjd3NFu0XVyZDs3chbd8JlfRi7Obd0jJGurYRRl3nA-8n9rFwBN1rS0VzJFrgM3n4TnP7eVb0WGd9su5eFkCpQlV65OyZrDaUshMT6DF1v2ua4pxzavigxHsQce9w-r-IAA9m7NFZHNSB_CJD8FnSR-BnpHL4NyPY7HJiU-SpzwSoVviECUy2ayAAzjM0V442wyEzLFNbkSRIqEW9Bdl9SzMCvfH4mR8uJ0qIgCmURww8JI_wjIJQ1OUJh8wd41bxv8rO2f52NW-9jP4j0XE07NTL1cNe-5GPdYEQozTWWCrxGsnnILUjLps2ruQ3TCq7uquml69lCD0DB9kdFKSn0kV-FAv8H7vo9PVsfnYoYViFz2-DBbzgZ8pbdDZEd2SOof9JT9n70EKqDDzUf1CiLQjRkgYadvr5yIv2HBT6FwW7S_OA7W5FVswlPXlJELdYxP0UHYnuDj2sWII0X86vGyGlXvFKR9LiBsvEgsoG0uxbo42CDKQd17fcHWTQyQ9ICaCp3CYK-kVkMzsKM4CtigDNU2jQyoV96GQYz-OPVZ_h6ggMbcX2H821pLmjOikpx9PA1ARhi-JMS1Shc4ySZcPV4Qhn_WGhYntwArRsxFA6BLVs4o4_l9lzrKesgktMFenEsfqM8jFomavlSuqYiwIh8yrTQAk6ll_iQ9nRHKLgFfNKc9IwDFlz9vWDOMg1s_VmK4STtQhTvVwZQdALYznYAhsinxB95nFLtx45M_29yhm45zz-6oG1fsiGaR5SHgef81OSzg8V_ulLlHSx_IZKC8Ph4S5vr1QUYvxi80Y2RBFVUxXAkiq0r8Z8Xivds4j8V_Ks2J0O_uNXokkvkKvePhPE2qC4zySgMH6h7xhCGVNNbCUi-sEB7WmbAVMvJHO5gdjWrRVXxplIqNWwFl631xeGWJ_ks6kma6pPBE3SqWiU6HFVYdlx7TN0Q9FDfzjNgfuhp9E0OZTBpp4Yur0DJYygwS4iVnWgYhJrh0heriCuJdlrQ5aky3WFN6Yt0HAJ-FIznwgOjENZ8MYsf1QXRQYwToL2_vu2LXqdXZAQCliOcdVhApuvY9PS-05oDt4pItYK1pCi8No7DoqCyyPKqp2pTpqJqZ4m5l3Qg2Mn1JH3oIwz-1mXHyV_fi5puQ-MtswttRQgmMQ1h9zhOlkCAWtlz1dLHiuPy-vXa3chV93bfbuiHQUWfgUY8wxWD2LB1TABYyeGy_Netsuq0UnHy-0EKlyOahSWxAi_7WX21kgZTyJvEX5__ZQhhIQGOpMB-3tIdzRCGRzegdOG65nXkV1pWnhRkSqd-Lm0AsU0XOahA14gpo4nnCk7m6iDy4da_aPb5ImFsboq9dgel3_-9YCw6KXpsZjJwSdHWdpZfuZ5I2oo5JFvxg1q_ZCtx3lSQhQPvyC3ogyyDldWF9UguEIHhgsr5Igtv"
-      }
-     ]
-    }
-   ],
-   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAho_EgoyMDI3LTAzLTA2Ih8KA0lDThIKMjAyNy0wMy0wNhoDS0lYKgJMSjIDMzgzagcIARIDSUNOcgcIARIDS0lYGj8SCjIwMjctMDMtMDkiHwoDS0lYEgoyMDI3LTAzLTA5GgNJQ04qAkxKMgMzODRqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
-   "ret": {
-    "legs": [
-     {
-      "from": "KIX",
-      "from_name": "간사이 국제공항",
-      "dep": "2027-03-09 23:25",
-      "to": "ICN",
-      "to_name": "인천국제공항",
-      "arr": "2027-03-10 01:40",
-      "airline": "진에어",
-      "no": "LJ 384",
-      "dur": 135
-     }
-    ],
-    "total": 135,
-    "layovers": []
-   }
+   "booking": []
   },
   {
    "collected": "2026-12-11",
-   "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1",
    "depart": "2027-03-06",
    "return": "2027-03-09",
    "price": 364900,
@@ -860,42 +993,11 @@ window.FLIGHT_HISTORY = {
     "total": 90,
     "layovers": []
    },
-   "booking": [
-    {
-     "site": "제주항공",
-     "price": 364900,
-     "airline_direct": true,
-     "separate": false,
-     "links": [
-      {
-       "url": "https://www.google.com/travel/clk/f",
-       "post": "u=ABtZKS4NT6tA4JBNMavLOFBIBjI6x-OWGDn03ECLZLpkAh-I9r_kwKyHo1JT44vaW1vjDVTke6EOYb8mYJs0ixnmYbk0lLnfzdarG9MbCdCCh0FfdMlAnjq7JkwmZ8hg1ZgDJEUECRUkG6oRcx3eY2gitBwSphn-f49aY3omHZ7NipAhJFDZQbM_EXeUx6iJUaHxfj2WiytaORaNOYN47Kt8en5bAdP8QdcE_hx4kzJc3vyg7Tw1NHgCIYMNr8fRtq0qY8gmQOGVE-aXbjK7WiY8YqY34VoAoQ5ddS6W3x13srGQtzs6O2nrD518IOSfGKBMv1XNK3X49qmjh5xY3a-5HPkLs_Z6nDU9sY2PD94B3SykQeRb3_H_nhq2eoDEH19bgxpRLcPuOwA4GoRcdfapi-IOrMFiAIbSusfIFe12G7pXUIBz8SQ3Y0znvPLgDct_qzDtj5GWfb6nWoa5l_Ji_i-nq1mQC-vx0VD-U-NCN2OG4lmerxSInVtx7V46Bbmoo8wLxwtXO6msQ3M8ErFiVtBI1kK0QiyLR6H1uln8NWRmyDIcW8F0h8jpazgj2btu110-HbRv4uKDCEZdocob3_TIc8YJ_GEhG687PX71s6I5HJLaiXYFMiun9YVZybIS1ZTF84VdaQSjqrzwa7kT1fP1aExOQ8kzeGzcEN5nXU4KhyWzepfexrAimg2ETUitSqsW0GFsp6B9EBlthTg5jzAi4fcE2vOhTJP3-I56QGDu0HsqBcxVEapYqHCPRDe1z-Hnk3yCB_FGqXVVVg2PoxtZS8i3Z_0ovpLMHt3oFNZDugeRhWtlEmIKsAW8ntJAQD1bCk2FF_kYdv5mZTIcZrn8YvXrimop6wKHYE1KrB79EUlyK4hBb8m5nh_B8rNoFUIbAOTJSM6psstk_sZBrcC3hdaCIObq9JamkNrey0_4m5BHF9yZX09rQTDBfAYtvpFz0TypjRHdQ6N5QHCPubd0ED4mzpgIAQkDxHd7W-E1Iw_SuV_OkAsy6BD-6HCOU7TfZgJvLmElX5i7Amuz5DQlgL2tdcQmkwkhhZafUC_QClfM6HF8Wqou2667OHX9i5mkCKPjDakBQHP3cBij1dOuLOh6IAXl1WBdwh-PoXVHmYtlFsBbJ-mOgk4MFC0lr8qmv4lV0Wo5DepJFLoKaMS9bd-0ghWVXr7keKoxl030AF14Gl7hRvXoNoLRljcnrPEFbzKQl4M0jKw6UoPX_xXAMqK7HTFLzqQPQJQZFFofW7qr7sXDJAX28NCCLTYBVvwUTLB2ay_244nzSOWc6v2vwJFWB5i1xP35MFEBSt0keQlpnglY4JTwH-pUpYU2VoKdEBaGcPT5mxgpfGUsZQJGIXEQqaslbUiYW_lzwPHzmpRJnb0K7G8sQlEDqNmtBpXXl2m1HiZctQZZXgVTv5CUfgzmHseL3uQURRmsAVfl7XM5SG8xzA1NOxibWuMsEnOuBtL1UGDnrejqGSdDuUdkXnCEy2I1oVdE--Ogh5ZUOgKLNNpbIZL6sjs26le6b59ln8vZbm5Sbyxoiab2wK-FTwmzffnUjViuQNVN-kM8uhntMa3sxbhUvK9RhvrWuDQF2igeYYb-Y2qYyq8cdKkBk1PnSMdUXJXmuRTUNlruDW4ICGX1mumR1B4B3M4Izo8QO5xcfAGt3NCHNSlB6VVtAHDNTTsDtPPh_O5V9D_iHf6lUnmJt73I56SJ5Mw1bCAO1sSh1LMLkmQZwNNIcxCy3inMRJ20fdJcgjWZupSriznJBKQ7tpC41hr6LmN8TBG7GD7OrygC4l7_0sqzLjO6B1c1AnlshJ3HUoEjVYgLVwNdacjbJ47jl8P2FTY0uaZMGdS5zjuE54DPFi7NPBNd82Z6rE2jCg3AYcgcV0uErlrPk9-qY2yTcZMQuLU-0ppWCVwKe1QerYQkC7pAAFN6yRQQHLfIyeiImeHejVgbOtJJawYTj4_bZuCNAP4JvYC23NytkgnnVJa48yRnX806ht1tKC5nWJdWJ0DmGN77fnMPYTyGzYcZ8JckfjEU87qQwXdMy-9G4WoM6_DDWHSnclxxzQhZk8t5HDlSOKx1KZ6YM8leqeZDIKQVOTz8qfe_mTfc8jOEuECRwr9gi1zKTD4qkiYo14HpCVcBhUUC2OdrtfXeijfmD5Amhrvk8mX0M-qci5AGQKc5BfSFSj2TbK1Kcfkm1Geaq3Zaa9BDucQOS63jN9yeWfsXSUD0vcpAdSHrCbWOKzmxqYtZ9Z5rWh1QOe-1hpIM8WpzxxIa05wEjQC7_xx9vNBC8ddjnf0kFqfi8-7Oeci_a852LGxH7YPPC6VBnhT9YMua4SDehy12ZU3TxjQpPrdG3yTdKHpPjGuMsHZTD2-83iM1WB1XgZqT2KTBQxSxUB88RfK7rohz5Rw00VLIlciLahYzyCK0RJ6m2ylfArEPcx__pBUTs1q77c8CFg8-g3-KrtcbQw9jzPG0swWwUCei_RrdnLTc9F6jR3QPU07t8nqRuxAsmBqaLYe5GBh_tZu8vx7otoOT3E-tToXBKYnCDGs2mc4ctuzYLPXY5XHRtbj8fuzqpNP_9vfMBHHcmpT6d7yYyS-ftRUYfivXC3B5_cprLyfkMInUryJi_UtQY_tYHbPFK0TL5gju4T46VOT8uPsOXv0rQ9XqD-hJAqoIew"
-      }
-     ]
-    }
-   ],
-   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhpAEgoyMDI3LTAzLTA2IiAKA0lDThIKMjAyNy0wMy0wNhoDRlVLKgI3QzIEMTQwNWoHCAESA0lDTnIHCAESA0ZVSxpAEgoyMDI3LTAzLTA5IiAKA0ZVSxIKMjAyNy0wMy0wORoDSUNOKgI3QzIEMTQwMmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
-   "ret": {
-    "legs": [
-     {
-      "from": "FUK",
-      "from_name": "후쿠오카 공항",
-      "dep": "2027-03-09 08:55",
-      "to": "ICN",
-      "to_name": "인천국제공항",
-      "arr": "2027-03-09 10:30",
-      "airline": "제주항공",
-      "no": "7C 1402",
-      "dur": 95
-     }
-    ],
-    "total": 95,
-    "layovers": []
-   }
+   "booking": []
   },
   {
    "collected": "2026-12-11",
-   "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1",
    "depart": "2027-03-06",
    "return": "2027-03-09",
    "price": 364674,
@@ -924,37 +1026,11 @@ window.FLIGHT_HISTORY = {
     "total": 150,
     "layovers": []
    },
-   "booking": [
-    {
-     "site": "제주항공, 진에어",
-     "price": 364674,
-     "airline_direct": true,
-     "separate": false,
-     "links": []
-    }
-   ],
-   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhpAEgoyMDI3LTAzLTA2IiAKA0lDThIKMjAyNy0wMy0wNhoDT0tBKgI3QzIEMTgwMWoHCAESA0lDTnIHCAESA09LQRo_EgoyMDI3LTAzLTA5Ih8KA09LQRIKMjAyNy0wMy0wORoDSUNOKgJMSjIDMzkyagcIARIDT0tBcgcIARIDSUNOQAFIAXABmAEB&tfu=EgIIAQ",
-   "ret": {
-    "legs": [
-     {
-      "from": "OKA",
-      "from_name": "나하 공항",
-      "dep": "2027-03-09 12:40",
-      "to": "ICN",
-      "to_name": "인천국제공항",
-      "arr": "2027-03-09 14:55",
-      "airline": "진에어",
-      "no": "LJ 392",
-      "dur": 135
-     }
-    ],
-    "total": 135,
-    "layovers": []
-   }
+   "booking": []
   }
  ],
  "usage": {
-  "2026-12": 27
+  "2026-12": 37
  },
  "sets": [
   {
@@ -1024,7 +1100,7 @@ window.FLIGHT_HISTORY = {
    "key": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19"
   }
  ],
- "updated": "2026-12-11T07:54:28",
+ "updated": "2026-12-11T08:07:05",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
@@ -1528,6 +1604,744 @@ window.FLIGHT_HISTORY = {
    ]
   ],
   "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19|2027-03-06": [
+   [
+    1791730800,
+    459600
+   ],
+   [
+    1791817200,
+    459600
+   ],
+   [
+    1791903600,
+    459200
+   ],
+   [
+    1791990000,
+    459800
+   ],
+   [
+    1792076400,
+    459600
+   ],
+   [
+    1792162800,
+    459600
+   ],
+   [
+    1792249200,
+    460900
+   ],
+   [
+    1792335600,
+    453314
+   ],
+   [
+    1792422000,
+    452394
+   ],
+   [
+    1792508400,
+    451863
+   ],
+   [
+    1792594800,
+    458300
+   ],
+   [
+    1792681200,
+    458000
+   ],
+   [
+    1792767600,
+    458400
+   ],
+   [
+    1792854000,
+    458400
+   ],
+   [
+    1792940400,
+    458400
+   ],
+   [
+    1793026800,
+    458000
+   ],
+   [
+    1793113200,
+    431800
+   ],
+   [
+    1793199600,
+    432000
+   ],
+   [
+    1793286000,
+    433400
+   ],
+   [
+    1793372400,
+    433200
+   ],
+   [
+    1793458800,
+    454600
+   ],
+   [
+    1793545200,
+    454600
+   ],
+   [
+    1793631600,
+    454200
+   ],
+   [
+    1793718000,
+    455400
+   ],
+   [
+    1793804400,
+    455200
+   ],
+   [
+    1793890800,
+    438825
+   ],
+   [
+    1793977200,
+    440397
+   ],
+   [
+    1794063600,
+    440710
+   ],
+   [
+    1794150000,
+    411110
+   ],
+   [
+    1794236400,
+    411233
+   ],
+   [
+    1794322800,
+    421813
+   ],
+   [
+    1794409200,
+    404520
+   ],
+   [
+    1794495600,
+    404696
+   ],
+   [
+    1794582000,
+    404924
+   ],
+   [
+    1794668400,
+    404911
+   ],
+   [
+    1794754800,
+    404897
+   ],
+   [
+    1794841200,
+    392237
+   ],
+   [
+    1794927600,
+    392172
+   ],
+   [
+    1795014000,
+    406904
+   ],
+   [
+    1795100400,
+    426153
+   ],
+   [
+    1795186800,
+    409639
+   ],
+   [
+    1795273200,
+    409736
+   ],
+   [
+    1795359600,
+    408625
+   ],
+   [
+    1795446000,
+    408131
+   ],
+   [
+    1795532400,
+    408386
+   ],
+   [
+    1795618800,
+    381535
+   ],
+   [
+    1795705200,
+    381420
+   ],
+   [
+    1795791600,
+    392164
+   ],
+   [
+    1795878000,
+    392164
+   ],
+   [
+    1795964400,
+    390830
+   ],
+   [
+    1796050800,
+    386680
+   ],
+   [
+    1796137200,
+    372044
+   ],
+   [
+    1796223600,
+    364337
+   ],
+   [
+    1796310000,
+    363330
+   ],
+   [
+    1796396400,
+    358130
+   ],
+   [
+    1796482800,
+    358198
+   ],
+   [
+    1796569200,
+    357467
+   ],
+   [
+    1796655600,
+    357703
+   ],
+   [
+    1796742000,
+    398113
+   ],
+   [
+    1796828400,
+    363500
+   ],
+   [
+    1796914800,
+    364674
+   ]
+  ],
+  "ICN-KIX-2027-03-04-2027-03-06-3-1-1|2027-03-06": [
+   [
+    1791730800,
+    262459
+   ],
+   [
+    1791817200,
+    262585
+   ],
+   [
+    1791903600,
+    262862
+   ],
+   [
+    1791990000,
+    263281
+   ],
+   [
+    1792076400,
+    262825
+   ],
+   [
+    1792162800,
+    263123
+   ],
+   [
+    1792249200,
+    263170
+   ],
+   [
+    1792335600,
+    262368
+   ],
+   [
+    1792422000,
+    261988
+   ],
+   [
+    1792508400,
+    261915
+   ],
+   [
+    1792594800,
+    254900
+   ],
+   [
+    1792681200,
+    254700
+   ],
+   [
+    1792767600,
+    255000
+   ],
+   [
+    1792854000,
+    255000
+   ],
+   [
+    1792940400,
+    255000
+   ],
+   [
+    1793026800,
+    255200
+   ],
+   [
+    1793113200,
+    254700
+   ],
+   [
+    1793199600,
+    264900
+   ],
+   [
+    1793286000,
+    266500
+   ],
+   [
+    1793372400,
+    266200
+   ],
+   [
+    1793458800,
+    276800
+   ],
+   [
+    1793545200,
+    276800
+   ],
+   [
+    1793631600,
+    276600
+   ],
+   [
+    1793718000,
+    267400
+   ],
+   [
+    1793804400,
+    267300
+   ],
+   [
+    1793890800,
+    267000
+   ],
+   [
+    1793977200,
+    268000
+   ],
+   [
+    1794063600,
+    268000
+   ],
+   [
+    1794150000,
+    268000
+   ],
+   [
+    1794236400,
+    269700
+   ],
+   [
+    1794322800,
+    278000
+   ],
+   [
+    1794409200,
+    277200
+   ],
+   [
+    1794495600,
+    276100
+   ],
+   [
+    1794582000,
+    275700
+   ],
+   [
+    1794668400,
+    275700
+   ],
+   [
+    1794754800,
+    275700
+   ],
+   [
+    1794841200,
+    276100
+   ],
+   [
+    1794927600,
+    275900
+   ],
+   [
+    1795014000,
+    276100
+   ],
+   [
+    1795100400,
+    275600
+   ],
+   [
+    1795186800,
+    275500
+   ],
+   [
+    1795273200,
+    275500
+   ],
+   [
+    1795359600,
+    275500
+   ],
+   [
+    1795446000,
+    277700
+   ],
+   [
+    1795532400,
+    287200
+   ],
+   [
+    1795618800,
+    287000
+   ],
+   [
+    1795705200,
+    287200
+   ],
+   [
+    1795791600,
+    297000
+   ],
+   [
+    1795878000,
+    307000
+   ],
+   [
+    1795964400,
+    287000
+   ],
+   [
+    1796050800,
+    280300
+   ],
+   [
+    1796137200,
+    289900
+   ],
+   [
+    1796223600,
+    289500
+   ],
+   [
+    1796310000,
+    279300
+   ],
+   [
+    1796396400,
+    276554
+   ],
+   [
+    1796482800,
+    288700
+   ],
+   [
+    1796569200,
+    288700
+   ],
+   [
+    1796655600,
+    293430
+   ],
+   [
+    1796742000,
+    297800
+   ],
+   [
+    1796828400,
+    286340
+   ],
+   [
+    1796914800,
+    288300
+   ]
+  ],
+  "ICN-FUK-2027-03-04-2027-03-06-3-1-1|2027-03-06": [
+   [
+    1791730800,
+    345000
+   ],
+   [
+    1791817200,
+    344800
+   ],
+   [
+    1791903600,
+    344400
+   ],
+   [
+    1791990000,
+    344400
+   ],
+   [
+    1792076400,
+    344800
+   ],
+   [
+    1792162800,
+    344800
+   ],
+   [
+    1792249200,
+    345200
+   ],
+   [
+    1792335600,
+    345200
+   ],
+   [
+    1792422000,
+    344800
+   ],
+   [
+    1792508400,
+    344100
+   ],
+   [
+    1792594800,
+    343600
+   ],
+   [
+    1792681200,
+    343300
+   ],
+   [
+    1792767600,
+    343300
+   ],
+   [
+    1792854000,
+    343800
+   ],
+   [
+    1792940400,
+    343800
+   ],
+   [
+    1793026800,
+    343600
+   ],
+   [
+    1793113200,
+    343200
+   ],
+   [
+    1793199600,
+    343200
+   ],
+   [
+    1793286000,
+    343300
+   ],
+   [
+    1793372400,
+    344600
+   ],
+   [
+    1793458800,
+    308890
+   ],
+   [
+    1793545200,
+    308726
+   ],
+   [
+    1793631600,
+    316911
+   ],
+   [
+    1793718000,
+    316681
+   ],
+   [
+    1793804400,
+    316758
+   ],
+   [
+    1793890800,
+    317337
+   ],
+   [
+    1793977200,
+    319083
+   ],
+   [
+    1794063600,
+    319420
+   ],
+   [
+    1794150000,
+    318015
+   ],
+   [
+    1794236400,
+    317529
+   ],
+   [
+    1794322800,
+    315767
+   ],
+   [
+    1794409200,
+    314568
+   ],
+   [
+    1794495600,
+    316400
+   ],
+   [
+    1794582000,
+    316400
+   ],
+   [
+    1794668400,
+    316500
+   ],
+   [
+    1794754800,
+    315029
+   ],
+   [
+    1794841200,
+    316500
+   ],
+   [
+    1794927600,
+    368700
+   ],
+   [
+    1795014000,
+    369100
+   ],
+   [
+    1795100400,
+    368600
+   ],
+   [
+    1795186800,
+    350500
+   ],
+   [
+    1795273200,
+    350500
+   ],
+   [
+    1795359600,
+    350500
+   ],
+   [
+    1795446000,
+    347900
+   ],
+   [
+    1795532400,
+    347600
+   ],
+   [
+    1795618800,
+    347600
+   ],
+   [
+    1795705200,
+    343300
+   ],
+   [
+    1795791600,
+    343000
+   ],
+   [
+    1795878000,
+    347600
+   ],
+   [
+    1795964400,
+    343000
+   ],
+   [
+    1796050800,
+    334700
+   ],
+   [
+    1796137200,
+    333800
+   ],
+   [
+    1796223600,
+    324720
+   ],
+   [
+    1796310000,
+    340351
+   ],
+   [
+    1796396400,
+    341000
+   ],
+   [
+    1796482800,
+    341000
+   ],
+   [
+    1796569200,
+    354978
+   ],
+   [
+    1796655600,
+    351142
+   ],
+   [
+    1796742000,
+    351418
+   ],
+   [
+    1796828400,
+    364500
+   ],
+   [
+    1796914800,
+    364900
+   ]
+  ],
+  "ICN-OKA-2027-03-04-2027-03-06-3-1-1|2027-03-06": [
    [
     1791730800,
     459600
