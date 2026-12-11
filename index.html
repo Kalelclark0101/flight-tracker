@@ -349,7 +349,8 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
     <div class="split">
       <div class="card">
         <h2>출발일별 가격</h2>
-        <p class="sub">날짜마다 가장 최근에 조회한 가격이에요. 매일 다른 날짜를 조회해서 점점 채워져요.</p>
+        <p class="sub">날짜마다 가장 최근에 조회한 가격이에요. 하루에 한 날짜씩 조회해서 점점 채워져요.</p>
+        <div class="info" id="departHint" hidden style="margin-bottom:12px"></div>
         <div class="chart"><canvas id="departChart" aria-label="출발일별 가격 막대 그래프" role="img"></canvas></div>
       </div>
       <div class="card">
@@ -812,6 +813,17 @@ function renderDepart() {
   $("#departTabs").innerHTML = SHOWN.map(s => `<button role="tab" aria-selected="${s.id === departSet}" data-id="${s.id}">${esc(s.name)}</button>`).join("");
   $("#departTabs").querySelectorAll("button").forEach(b => b.onclick = () => { departSet = b.dataset.id; renderDepart(); });
   const id = departSet, recs = id ? bySet(id) : [], latest = {};
+  const cur = SHOWN.find(x => x.id === id), hint = $("#departHint");
+  hint.hidden = !cur;
+  if (cur) {
+    const from = cur.depart_from, to = cur.depart_to || from, span = dayDiff(from, to) + 1;
+    const have = new Set(recs.map(r => r.depart).filter(d => d >= from && d <= to)).size;
+    hint.innerHTML = span <= 1
+      ? `${icon("calendar-days", 14)} 이 세트는 가는 날이 하루(${md(from)})라 막대가 하나예요. <a href="#settings">설정</a>에서 '가는 날 넓혀 보기'로 기간을 넓히면 날짜별로 어느 날이 싼지 비교할 수 있어요.`
+      : have >= span
+        ? `${icon("calendar-days", 14)} ${md(from)}~${md(to)} ${span}일이 다 채워졌어요. 날짜마다 ${span}일에 한 번씩 새 가격으로 바뀌어요.`
+        : `${icon("calendar-days", 14)} ${md(from)}~${md(to)} ${span}일 중 ${have}일 채워졌어요. 하루에 한 날짜씩 조회해서 ${span - have}일쯤 뒤면 다 채워져요.`;
+  }
   for (const r of recs) if (!latest[r.depart] || r.collected > latest[r.depart].collected) latest[r.depart] = r;
   const ds = Object.keys(latest).sort(), prices = ds.map(d => latest[d].price), min = Math.min(...prices), c = colorOf(id);
   departChart?.destroy();
