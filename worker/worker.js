@@ -56,6 +56,13 @@ async function route(req, env) {
       if (endpoint) await env.KV.delete("ep:" + await sha(endpoint));
       return json({ ok: true });
     }
+    if (p[2] === "diag" && m === "POST") {   // 알림 켜기가 안 될 때 원인을 찾으려고 기기 상태를 잠깐 남긴다 (7일 뒤 삭제)
+      const text = (await req.text()).slice(0, 2000);
+      const box = JSON.parse((await env.KV.get("diag:" + id)) || "[]");
+      box.unshift({ at: new Date().toISOString(), text });
+      await env.KV.put("diag:" + id, JSON.stringify(box.slice(0, 10)), { expirationTtl: 7 * 86400 });
+      return json({ ok: true });
+    }
     if (p[2] === "test" && m === "POST") {
       const prof = await getProfile(env, id);
       if (!prof || !(prof.subs || []).length) throw err(400, "먼저 '알림 받기'를 켜 주세요.");
