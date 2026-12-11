@@ -918,9 +918,9 @@ function openFlight(rec, idx = 0) {
   if (rec.return) h += `<div class="leg-dir"><span style="display:inline-flex;transform:scaleX(-1)">${icon("plane", 14)}</span> 오는 편</div>` + (legsHTML(rec.ret) || `<div class="lay">오는 편 시간은 다음번 사이트별 가격을 조회할 때 함께 받아와요.</div>`);
   const page = rec.booking_page || rec.google_url;
   h += `<div class="row" style="margin-top:20px">` + (page
-    ? `<a class="btn btn-brand" href="${esc(page)}" target="_blank" rel="noopener" style="flex:1">${rec.booking_page ? `${esc(b.site)} 예약하러 가기` : "Google 항공권에서 보기"} ${icon("external-link", 14)}</a>` : "") + `</div>`;
+    ? `<a class="btn btn-brand" href="${esc(page)}" target="_blank" rel="noopener" style="flex:1">${rec.booking_page ? "예약하러 가기" : "Google 항공권에서 보기"} ${icon("external-link", 14)}</a>` : "") + `</div>`;
   h += `<p class="hint" style="margin-top:10px">${rec.booking_page
-      ? `이 항공편을 골라 둔 Google 항공권 화면이 열려요. 거기서 ${esc(b.site)} 옆의 <b style="font-weight:500">'계속'</b>을 누르면 ${esc(b.site)} 예약 화면으로 넘어가요.`
+      ? `이 항공편을 골라 둔 Google 항공권 화면이 열려요. 아래쪽 <b style="font-weight:500">예약 옵션</b>에서 원하는 사이트를 골라 예약하면 돼요.`
       : "Google 항공권에서 같은 날짜의 항공편 목록이 열려요. 위 시간의 항공편을 골라 예약하세요."}
     ${b.separate ? " 가는 편·오는 편을 따로 사는 표라 두 번 예약해야 해요." : ""} 가격은 ${md(rec.collected)} 조회 기준이라 조금 다를 수 있어요.</p>`;
   if (rec.booking.length > 1) h += `<div class="leg-dir">다른 사이트</div>` + rec.booking.map((o, i) => i === idx ? "" :
@@ -1176,7 +1176,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v15" };
+    sw: !!navigator.serviceWorker?.controller, v: "v16" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
