@@ -156,6 +156,9 @@ a { color:inherit; }
 
 /* ---------- 접기·펼치기 */
 .fold > .fold-head { width:100%; display:flex; align-items:center; gap:10px; text-align:left; min-height:40px; }
+.fold-head h3 { white-space:nowrap; min-width:0; }
+.fold-head .summary { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; }
+@media (max-width:520px) { .fold > .fold-head { flex-wrap:wrap; row-gap:2px; } .fold-head .summary { flex-basis:100%; text-align:left; padding-left:46px; } }
 .fold .chev { transition:transform var(--t-base) var(--ease); color:var(--text-muted); }
 .fold.closed .chev { transform:rotate(-90deg); }
 .fold .fold-body { margin-top:16px; } .fold.closed .fold-body { display:none; }
@@ -387,9 +390,11 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
     </div>
     <div class="stack">
       <div class="card">
-        <div class="between"><h2>이번 달 예상 사용량</h2><span class="num" id="quotaText"></span></div>
-        <p class="sub" style="margin-bottom:12px" id="quotaSub">내 세트로 쓰는 조회 횟수예요. SerpApi 무료 플랜(한 달 250번)을 친구들과 나눠 써요.</p>
+        <div class="between"><h2>이번 달 조회 사용량</h2><span class="num" id="quotaText"></span></div>
+        <p class="sub" style="margin-bottom:12px">SerpApi 무료 플랜(한 달 250번)을 친구들과 나눠 써요. 매일 아침 수집이 끝나면 바뀌어요.</p>
         <div class="progress" id="quotaBar"><i></i></div>
+        <div class="kv" id="quotaKv" style="grid-template-columns:1fr 1fr"></div>
+        <p class="hint" id="quotaNote" style="margin-top:10px"></p>
       </div>
       <div class="stack" id="setList"></div>
       <div class="row">
@@ -964,10 +969,24 @@ function quota() {
   return { month: Math.round((SETS.length * per + booking) * 30), q: SETTINGS.monthly_quota || 250 };
 }
 function renderQuota() {
-  const { month, q } = quota();
-  $("#quotaText").innerHTML = `<span class="${month > q ? "up" : ""}">약 ${month}회</span> <span class="muted">/ ${q}회</span>`;
-  const bar = $("#quotaBar"); bar.classList.toggle("over", month > q);
-  bar.innerHTML = `<i style="width:${Math.min(100, month / q * 100)}%"></i>`;
+  const q = SETTINGS.monthly_quota || 250, plan = H.plan || {};
+  const month = (H.updated || new Date().toISOString()).slice(0, 7), used = (H.usage || {})[month] || 0;
+  $("#quotaText").innerHTML = `<span class="${used > q ? "up" : ""}">${used}회</span> <span class="muted">/ ${q}회</span>`;
+  $("#quotaBar").classList.toggle("over", used > q);
+  $("#quotaBar").innerHTML = `<i style="width:${Math.min(100, used / q * 100)}%"></i>`;
+  const all = plan.month, mine = quota().month;
+  $("#quotaKv").innerHTML = `
+    <div class="box"><div class="k">모두의 세트 기준 한 달 예상</div>
+      <div class="v num ${all > q ? "up" : ""}">${all != null ? `약 ${all}회` : '<span class="faint">내일 수집 후</span>'}</div>
+      <div class="k" style="margin-top:2px;font-weight:400">${all != null ? `세트 ${plan.sets}개${plan.devices != null ? ` · 기기 ${plan.devices}대` : ""}` : ""}</div></div>
+    <div class="box"><div class="k">내 세트 몫</div>
+      <div class="v num">약 ${mine}회</div>
+      <div class="k" style="margin-top:2px;font-weight:400">내 세트 ${SETS.length}개 · 바꾸면 바로 반영</div></div>`;
+  $("#quotaNote").textContent = [
+    "다른 사람과 노선·날짜·시간대·좌석·인원이 똑같은 세트는 한 번만 조회해서, 내 세트 몫이 모두의 예상에 그대로 더해지지는 않아요.",
+    all > q ? `모두의 예상이 ${q}회를 넘어서, 날마다 오래 안 모은 세트부터 돌아가며 모아요.` : "",
+    plan.idle ? `30일 넘게 앱을 열지 않은 기기 ${plan.idle}대의 세트는 빼고 계산했어요.` : "",
+  ].filter(Boolean).join(" ");
 }
 // ---------- 공항 검색 (도시 이름·공항 이름·나라·영문·코드로 찾기)
 const POPULAR = ["ICN", "GMP", "PUS", "CJU", "NRT", "KIX", "FUK", "OKA", "CTS", "TPE", "DAD", "BKK"];
@@ -1209,7 +1228,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v17" };
+    sw: !!navigator.serviceWorker?.controller, v: "v18" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);

@@ -76,6 +76,18 @@ def worker(method, path, body=None):
         return json.loads(r.read())
 
 
+DEVICES = {}
+
+
+def month_plan(sets, settings):
+    """모두의 세트(중복 없이) 기준 한 달 예상 조회 횟수. 앱의 '이번 달 사용량' 칸에 보여 준다."""
+    per = max(1, int(settings.get("dates_per_set", 1)))
+    every = max(1, int(settings.get("booking_every_days", 1)))
+    booking = sum(2 if int(s.get("trip_days") or 0) > 0 else 1 for s in sets) / every if settings.get("fetch_booking") else 0
+    return {"sets": len(sets), "month": round((len(sets) * per + booking) * 30),
+            "devices": DEVICES.get("devices"), "idle": DEVICES.get("idle", 0)}
+
+
 def all_sets(cfg):
     """기본 세트(routes.json) + 모든 사람의 세트를 합쳐 중복 없이."""
     out = {}
@@ -83,6 +95,7 @@ def all_sets(cfg):
         out[set_key(s)] = dict(s, key=set_key(s))
     try:
         res = worker("GET", "/internal/sets")
+        DEVICES.update(devices=res.get("devices"), idle=res.get("idle", 0))
         for s in res["sets"]:
             out.setdefault(s["key"], dict(s, name=s["key"]))
         print(f"세트 {len(out)}개 (친구들 세트 포함) · 기기 {res.get('devices', '?')}대"
@@ -502,7 +515,9 @@ def main():
         # 샘플 기록과 오늘 이미 수집한 기록은 지우고 다시 수집 (중복 방지)
         hist["records"] = [r for r in hist["records"]
                            if not r.get("sample") and r["collected"] != today.isoformat()]
-        collect_live(cfg, hist, today, key, all_sets(cfg))
+        sets = all_sets(cfg)
+        hist["plan"] = month_plan(sets, cfg["settings"])
+        collect_live(cfg, hist, today, key, sets)
         send_prices(hist, today)
 
     hist["sets"] = [dict(s, key=set_key(s)) for s in cfg["sets"]]

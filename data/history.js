@@ -1751,5 +1751,11 @@ window.FLIGHT_HISTORY = {
    ]
   ]
  },
- "alerts": {}
+ "alerts": {},
+ "plan": {
+  "sets": 3,
+  "month": 150,
+  "devices": 9,
+  "idle": 0
+ }
 };
