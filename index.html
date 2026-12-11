@@ -179,7 +179,7 @@ a { color:inherit; }
 .list > div:last-child { border-bottom:0; }
 table.mini { width:100%; border-collapse:collapse; margin-top:12px; }
 table.mini th { font-size:11px; font-weight:500; color:var(--text-muted); text-align:right; padding:6px 4px; }
-table.mini td { text-align:right; padding:8px 4px; border-top:1px solid var(--line); }
+table.mini td { text-align:right; padding:8px 4px; border-top:1px solid var(--line); white-space:nowrap; font-size:13px; }
 table.mini th:first-child, table.mini td:first-child { text-align:left; }
 
 /* ---------- 상태 화면 */
@@ -258,6 +258,17 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
 .insight { display:flex; gap:10px; align-items:flex-start; background:var(--surface-muted); border-radius:var(--radius-md);
   padding:12px 14px; margin-bottom:14px; }
 .insight b { font-weight:500; }
+.tsum { margin-top:14px; border-top:1px solid var(--line); padding-top:10px; }
+.tsum .tr { display:flex; align-items:center; gap:8px; padding:7px 0; font-size:13px; }
+.tsum .tr .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.tsum .tr .pr { white-space:nowrap; }
+.tsum .tr .df { white-space:nowrap; min-width:92px; text-align:right; }
+.tsum .foot { font-size:11px; color:var(--text-muted); margin:6px 0 0; line-height:1.5; }
+.ana { list-style:none; padding:0; margin:12px 0 0; }
+.ana li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--line); font-size:13px; }
+.ana li .k { color:var(--text-muted); white-space:nowrap; }
+.ana li .v { text-align:right; }
+.ana li .v small { display:block; font-size:11px; color:var(--text-muted); }
 
 /* ---------- 움직임 */
 .rise { animation:rise 300ms var(--ease) both; }
@@ -341,7 +352,9 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
       <div class="card">
         <div class="chips" id="trendChips"></div>
         <div class="chart"><canvas id="trendChart" aria-label="세트별 최저가 추이 그래프" role="img"></canvas></div>
+        <div id="trendSum" class="tsum"></div>
       </div>
+      <div class="card" id="trendDetail"></div>
       <div class="card">
         <div class="between" style="align-items:flex-start;flex-wrap:wrap">
           <div><h2>출발일까지 가격 예상</h2>
@@ -356,7 +369,6 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
           지금 가격에 맞춰 그린 추정이에요. 실제 가격은 다를 수 있어요. 항공편별 예약률(좌석이 얼마나 찼는지)은
           항공사가 공개하지 않아서 보여드릴 수 없어요.</p>
       </div>
-      <div class="card" id="trendTable"></div>
     </div>
   </section>
 
@@ -601,9 +613,9 @@ function stats(s) {
   return { recs, dm, days, last, prev: days.length > 1 ? prev : null, avg, lowest, level, site: lb && lb.booking[0] };
 }
 function change(cur, prev) {
-  const d = cur - prev, pct = Math.abs(d / prev * 100).toFixed(1);
+  const d = cur - prev, v = Math.abs(d / prev * 100), pct = v < .1 ? "0.1% 미만" : v.toFixed(1) + "%";
   if (!d) return `<span class="muted">변화 없음</span>`;
-  return `<span class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${pct}%</span>`;   // 가격은 오르면 나쁨
+  return `<span class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${pct}</span>`;   // 가격은 오르면 나쁨
 }
 
 // ================================================================ 화면 전환
@@ -695,7 +707,7 @@ const reveal = {
 function playReveal(chart, dur = 900) {
   if (REDUCED) return;
   chart.$reveal = 0; const t0 = performance.now();
-  const step = t => { const k = Math.min(1, (t - t0) / dur); chart.$reveal = 1 - Math.pow(1 - k, 3); chart.draw(); if (k < 1) requestAnimationFrame(step); };
+  const step = t => { if (!chart.ctx) return; const k = Math.min(1, (t - t0) / dur); chart.$reveal = 1 - Math.pow(1 - k, 3); chart.draw(); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
 function renderTrend() {
@@ -731,21 +743,113 @@ function renderTrend() {
   });
 
   playReveal(trendChart);
+  renderTrendSum();
+  renderTrendDetail();
   renderForecast();
+}
 
-  // 아래 표: 강조한 세트(없으면 첫 세트)의 최근 7일
-  const s = SHOWN.find(x => x.id === focusId) || SHOWN[0];
-  if (!s) { $("#trendTable").innerHTML = ""; return; }
+// ================================================================ 추이 요약 · 상세 분석
+const TW_START = "2026-12-11";   // 이날부터 세트별 출발 시간대 안에서만 최저가를 찾음
+function wonDiff(d) {   // 가격 차이: 오르면 빨강 ▲, 내리면 초록 ▼
+  if (!d) return `<span class="muted">변화 없음</span>`;
+  return `<span class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${Math.abs(d).toLocaleString("ko-KR")}원</span>`;
+}
+const pct = (cur, prev) => { if (!prev) return ""; const v = Math.abs(cur - prev) / prev * 100; return v < .1 ? "0.1% 미만" : `${v.toFixed(1)}%`; };
+const dayName = (d, today) => dayDiff(d, today) === 1 ? "어제" : md(d);
+function renderTrendSum() {
+  const el = $("#trendSum"); if (!el) return;
+  const rows = SHOWN.map(s => {
+    const st = stats(s);
+    if (!st) return `<div class="tr"><span class="sw" style="background:${colorOf(s.id)}"></span><span class="nm">${esc(s.name)}</span><span class="faint">아직 없음</span></div>`;
+    const t = st.days.at(-1), y = st.days.at(-2), cur = st.dm[t].price;
+    const df = y ? st.dm[y].price : null;
+    return `<div class="tr" data-sum="${esc(s.id)}"><span class="sw" style="background:${colorOf(s.id)}"></span>
+      <span class="nm">${esc(s.name)}</span><span class="pr num">${won(cur)}</span>
+      <span class="df num">${y ? `${wonDiff(cur - df)}${cur !== df ? ` <span class="muted" style="font-size:11px">${pct(cur, df)}</span>` : ""}` : `<span class="muted">첫 수집</span>`}</span></div>`;
+  });
+  const today = SHOWN.map(s => stats(s)?.days.at(-1)).filter(Boolean).sort().at(-1);
+  const ups = SHOWN.map(s => { const st = stats(s); if (!st || st.days.length < 2) return 0; return Math.sign(st.dm[st.days.at(-1)].price - st.dm[st.days.at(-2)].price); });
+  const up = ups.filter(x => x > 0).length, dn = ups.filter(x => x < 0).length;
+  const head = !today ? "" : up && !dn ? "어제보다 모두 올랐어요" : dn && !up ? "어제보다 모두 내렸어요"
+    : up || dn ? `어제보다 ${dn ? `${dn}개 내림` : ""}${up && dn ? " · " : ""}${up ? `${up}개 오름` : ""}` : "어제와 같아요";
+  el.innerHTML = `<div class="between" style="margin-bottom:2px"><h3 style="font-size:14px">오늘 요약${today ? ` <span class="muted num" style="font-size:12px;font-weight:400">${md(today)}</span>` : ""}</h3>
+      <span class="muted" style="font-size:12px">${head}</span></div>${rows.join("")}
+    <p class="foot">어제 대비는 그날 찾은 가장 싼 가격끼리 비교해요. 세트를 누르면 아래에 상세 분석이 나와요.</p>`;
+  el.querySelectorAll("[data-sum]").forEach(r => { r.style.cursor = "pointer"; r.onclick = () => { focusId = r.dataset.sum; renderTrend(); $("#trendDetail").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); }; });
+}
+function streak(st) {   // 최근 연속 상승/하락 일수
+  let n = 0, dir = 0;
+  for (let i = st.days.length - 1; i >= 1; i--) {
+    const d = Math.sign(st.dm[st.days[i]].price - st.dm[st.days[i - 1]].price);
+    if (!d || (dir && d !== dir)) break;
+    dir = d; n++;
+  }
+  return { n, dir };
+}
+function renderTrendDetail() {
+  const el = $("#trendDetail"), s = SHOWN.find(x => x.id === focusId);
+  if (!s) {
+    el.innerHTML = `<div class="insight" style="margin:0">${icon("trending-up", 18)}<div>그래프 위의 세트를 누르면 그 세트의 <b>상세 추이 분석</b>이 여기에 나와요.</div></div>`;
+    return;
+  }
   const st = stats(s);
-  if (!st) { $("#trendTable").innerHTML = `<h2>${esc(s.name)}</h2><p class="faint">입력 없음</p>`; return; }
-  const last7 = st.days.slice(-8);
+  if (!st) { el.innerHTML = `<h2>${esc(s.name)} 분석</h2><p class="faint" style="margin:8px 0 0">아직 모은 가격이 없어요. 다음 수집부터 채워져요.</p>`; return; }
+  const D = st.days, today = D.at(-1), cur = st.dm[today];
+  const prices = D.map(d => st.dm[d].price);
+  const hiDay = D.reduce((a, d) => st.dm[d].price > st.dm[a].price ? d : a, D[0]);
+  const loDay = D.reduce((a, d) => st.dm[d].price < st.dm[a].price ? d : a, D[0]);
+  const hi = st.dm[hiDay].price, lo = st.dm[loDay].price;
+  const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
+  const y = D.at(-2), w = D.find(d => dayDiff(d, today) === 7) || null;
+  const sk = streak(st);
+  const moves = D.slice(1).map((d, i) => Math.abs(st.dm[d].price - st.dm[D[i]].price));
+  const vol = moves.length ? moves.reduce((a, b) => a + b, 0) / moves.length : 0;
+  const posPct = hi > lo ? Math.round((cur.price - lo) / (hi - lo) * 100) : 0;
+  const pos = hi === lo ? "지금까지 가격이 같았어요" : posPct <= 20 ? "지금까지 본 가격 중 <b>싼 쪽</b>이에요"
+    : posPct >= 80 ? "지금까지 본 가격 중 <b>비싼 쪽</b>이에요" : "지금까지 본 가격의 <b>중간쯤</b>이에요";
+
+  // 한 줄 해석
+  const parts = [];
+  if (y) { const d = cur.price - st.dm[y].price;
+    parts.push(d ? `${dayName(y, today)}보다 <b>${Math.abs(d).toLocaleString("ko-KR")}원 ${d > 0 ? "올랐어요" : "내렸어요"}</b>` : `${dayName(y, today)}와 <b>같아요</b>`); }
+  if (sk.n >= 2) parts.push(`${sk.n}일 연속 ${sk.dir > 0 ? "오르는" : "내리는"} 중이에요`);
+  parts.push(pos);
+  const avgTxt = cur.price < avg * .97 ? "평균보다 싸요" : cur.price > avg * 1.03 ? "평균보다 비싸요" : "평균과 비슷해요";
+
+  // 출발일별 최근 가격 (넓혀 보기 기간)
+  const byDep = {};
+  for (const r of st.recs) if (!byDep[r.depart] || r.collected > byDep[r.depart].collected || (r.collected === byDep[r.depart].collected && r.price < byDep[r.depart].price)) byDep[r.depart] = r;
+  const inRange = Object.values(byDep).filter(r => r.depart >= s.depart_from && r.depart <= (s.depart_to || s.depart_from)).sort((a, b) => a.price - b.price);
+  const bestDep = inRange.length > 1 ? inRange[0] : null;
+
+  const g = cur.price_level && { low: "싼 편", typical: "보통", high: "비싼 편" }[cur.price_level];
+  const tr = cur.typical_range;
+  const li = (k, v, sub) => `<li><span class="k">${k}</span><span class="v num">${v}${sub ? `<small>${sub}</small>` : ""}</span></li>`;
+  let list = li("오늘 최저가", won(cur.price), `${md(cur.depart)}(${WD[new Date(cur.depart).getDay()]}) 출발 · ${esc(cur.airline || "")}`);
+  if (y) list += li(`${dayName(y, today)} 대비`, wonDiff(cur.price - st.dm[y].price), cur.price !== st.dm[y].price ? pct(cur.price, st.dm[y].price) : "");
+  if (w) list += li("7일 전 대비", wonDiff(cur.price - st.dm[w].price), `${md(w)} ${won(st.dm[w].price)}`);
+  if (D.length > 2) list += li("처음 대비", wonDiff(cur.price - st.dm[D[0]].price), `${md(D[0])} ${won(st.dm[D[0]].price)}`);
+  list += li("추적 중 최저", won(lo), `${md(loDay)} 조회`);
+  list += li("추적 중 최고", won(hi), `${md(hiDay)} 조회`);
+  list += li(`${D.length}일 평균`, won(Math.round(avg / 100) * 100), avgTxt);
+  if (moves.length) list += li("하루 평균 변동", `${Math.round(vol / 100) * 100 ? (Math.round(vol / 100) * 100).toLocaleString("ko-KR") + "원" : "거의 없음"}`, `${moves.length}번 비교`);
+  if (bestDep) list += li("기간 중 가장 싼 출발일", `${md(bestDep.depart)}(${WD[new Date(bestDep.depart).getDay()]})`, `${won(bestDep.price)} · ${md(bestDep.collected)} 조회`);
+  if (g) list += li("Google 판단", g, tr && tr.length === 2 ? `보통 ${man(tr[0])}~${man(tr[1])}` : "");
+  if (s.target_price) list += li("목표가", won(s.target_price), cur.price <= s.target_price ? "👍 도달했어요" : `${(cur.price - s.target_price).toLocaleString("ko-KR")}원 남았어요`);
+
+  const last7 = D.slice(-8);
   let rows = "";
   for (let i = last7.length - 1; i >= 1; i--) {
     const r = st.dm[last7[i]], p = st.dm[last7[i - 1]];
-    rows += `<tr><td>${md(last7[i])}</td><td class="num">${won(r.price)}</td><td class="num">${change(r.price, p.price)}</td><td>${md(r.depart)} 출발</td></tr>`;
+    rows += `<tr><td>${short(last7[i])}</td><td class="num">${won(r.price)}</td><td class="num">${change(r.price, p.price)}</td><td>${short(r.depart)} 출발</td></tr>`;
   }
-  $("#trendTable").innerHTML = `<div class="between"><h2>${esc(s.name)} 최근 7일</h2><span class="tag">${focusId ? "선택한 세트" : "세트를 누르면 바뀌어요"}</span></div>
-    <table class="mini num"><tr><th>조회일</th><th>최저가</th><th>전날 대비</th><th>기준 출발일</th></tr>${rows}</table>`;
+  const twNote = timeLabel(s) && D[0] < TW_START
+    ? `<p class="note muted" style="font-size:12px;margin:12px 0 0;line-height:1.6">${md(TW_START)}부터는 설정한 시간대(${timeLabel(s)}) 안에서만 최저가를 찾아요. 그 전 가격은 모든 시간대 기준이라 조금 더 쌀 수 있어요.</p>` : "";
+  el.innerHTML = `<div class="between"><div class="row"><span class="sw" style="background:${colorOf(s.id)}"></span><h2>${esc(s.name)} 상세 분석</h2></div><span class="tag ${st.level[0]}">${st.level[1]}</span></div>
+    <div class="insight" style="margin:12px 0 0">${icon("trending-up", 18)}<div>${parts.join(". ")}. ${avgTxt}.</div></div>
+    <ul class="ana">${list}</ul>
+    ${rows ? `<h3 style="font-size:14px;margin-top:18px">최근 7일</h3><table class="mini num"><tr><th>조회일</th><th>최저가</th><th>전날 대비</th><th>기준 출발일</th></tr>${rows}</table>` : ""}
+    ${twNote}`;
 }
 
 // ================================================================ 출발일까지 가격 예상
@@ -1228,7 +1332,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v18" };
+    sw: !!navigator.serviceWorker?.controller, v: "v20" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
