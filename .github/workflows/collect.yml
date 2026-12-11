@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write        # 목표가 알림을 이슈로 올리기 위해
 
 jobs:
   collect:
@@ -19,6 +20,7 @@ jobs:
       - name: 가격 수집
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python collector.py
       - name: 결과 커밋
         run: |
@@ -27,3 +29,11 @@ jobs:
           git add data/
           git diff --cached --quiet || git commit -m "가격 수집 $(date +%F)"
           git push
+      - name: 목표가 알림 보내기
+        if: hashFiles('alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '\n@%s 확인해 보세요.\n' "${{ github.repository_owner }}" >> alert.md
+          gh issue create --repo "${{ github.repository }}" \
+            --title "🔔 목표가 도달 $(TZ=Asia/Seoul date +%m/%d)" --body-file alert.md

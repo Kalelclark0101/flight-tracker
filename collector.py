@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parent
 ROUTES = ROOT / "routes.json"
 HISTORY = ROOT / "data" / "history.json"
 HISTORY_JS = ROOT / "data" / "history.js"
+ALERT = ROOT / "alert.md"          # 목표가 알림 내용 (GitHub Actions가 이슈로 올림, 저장소에는 커밋하지 않음)
+CLASSES = {1: "이코노미", 2: "프리미엄 이코노미", 3: "비즈니스", 4: "퍼스트"}
 API = "https://serpapi.com/search.json"
 
 
@@ -101,6 +103,7 @@ def base_params(s, settings, depart):
         "hl": settings.get("hl", "ko"),
         "gl": settings.get("gl", "kr"),
         "adults": s.get("adults", 1),
+        "travel_class": int(s.get("travel_class") or 1),
         "type": 1 if ret else 2,
     }
     if ret:
@@ -191,6 +194,8 @@ def collect_live(cfg, hist, today, key):
                 "booking": [],
             }
             hist["records"].append(rec)
+            if pi.get("price_history"):   # Google이 알려주는 이 일정의 과거 가격 흐름
+                hist.setdefault("google_history", {})[f"{s['id']}|{depart.isoformat()}"] = pi["price_history"]
             print(f"  + {s['name']} {depart}: {f['price']:,} ({rec['airline']})")
             if best_rec is None or rec["price"] < best_rec["price"]:
                 best_rec, best_params, best_flight = rec, params, f
@@ -206,6 +211,42 @@ def collect_live(cfg, hist, today, key):
                 calls += 1
     usage[month] = usage.get(month, 0) + calls
     print(f"API 호출 {calls}회 (이번 달 누적 {usage[month]}/{quota})")
+
+
+# ---------------------------------------------------------------- 목표가 알림
+
+def check_alerts(cfg, hist, today, app_url=""):
+    """오늘 최저가가 목표가 이하로 내려간 세트를 찾아 alert.md 로 남긴다.
+    같은 알림이 매일 반복되지 않도록, 목표가 위에서 아래로 내려온 날이나
+    지난 알림보다 3% 이상 더 싸졌을 때만 알린다."""
+    state = hist.setdefault("alerts", {})
+    lines = []
+    for s in cfg["sets"]:
+        target = int(s.get("target_price") or 0)
+        recs = [r for r in hist["records"] if r["set_id"] == s["id"] and r["collected"] == today.isoformat()]
+        if not target or not recs:
+            continue
+        best = min(recs, key=lambda r: r["price"])
+        prev = state.get(s["id"]) or {}
+        if best["price"] > target:
+            state[s["id"]] = {**prev, "below": False}
+            continue
+        if prev.get("below") and best["price"] > prev.get("price", 0) * 0.97:
+            continue
+        state[s["id"]] = {"below": True, "price": best["price"], "date": today.isoformat()}
+        ret = f" ~ {best['return']}" if best.get("return") else " (편도)"
+        lines.append(
+            f"### ✈️ {s['name']} — {best['price']:,}원\n"
+            f"- 목표가 {target:,}원보다 **{target - best['price']:,}원** 싸요\n"
+            f"- {s['origin']} → {s['destination']} · {best['depart']}{ret} · "
+            f"{CLASSES.get(int(s.get('travel_class') or 1), '')} · {s.get('adults', 1)}명 · {best['airline']}\n"
+            + (f"- [Google Flights에서 보기]({best['google_url']})\n" if best.get("google_url") else ""))
+    if lines:
+        body = "목표가 아래로 내려간 항공권이 있어요.\n\n" + "\n".join(lines)
+        if app_url:
+            body += f"\n[앱에서 자세히 보기]({app_url})\n"
+        ALERT.write_text(body, encoding="utf-8")
+        print(f"🔔 목표가 알림 {len(lines)}건")
 
 
 # ---------------------------------------------------------------- 샘플 데이터
@@ -257,6 +298,7 @@ def main():
     if not cfg:
         sys.exit("routes.json 이 없습니다.")
     hist = load_json(HISTORY, {"records": [], "usage": {}})
+    ALERT.unlink(missing_ok=True)
     today = dt.date.today()
 
     if args.dry_run:
@@ -277,6 +319,7 @@ def main():
         hist["records"] = [r for r in hist["records"]
                            if not r.get("sample") and r["collected"] != today.isoformat()]
         collect_live(cfg, hist, today, key)
+        check_alerts(cfg, hist, today, os.environ.get("APP_URL", ""))
 
     hist["sets"] = cfg["sets"]
     hist["settings"] = cfg["settings"]

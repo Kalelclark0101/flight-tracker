@@ -36,6 +36,10 @@ def validate(cfg):
         ids.add(s["id"])
         s["trip_days"] = int(s.get("trip_days") or 0)
         s["adults"] = max(1, int(s.get("adults") or 1))
+        s["travel_class"] = int(s.get("travel_class") or 1)
+        if s["travel_class"] not in (1, 2, 3, 4):
+            raise ValueError("좌석 등급이 올바르지 않습니다")
+        s["target_price"] = max(0, int(s.get("target_price") or 0))
     return cfg
 
 

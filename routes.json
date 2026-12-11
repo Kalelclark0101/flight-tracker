@@ -10,34 +10,40 @@
   },
   "sets": [
     {
-      "id": "icn-kix-mar",
-      "name": "오사카 3월",
+      "id": "icn-kix-0306",
+      "name": "오사카",
       "origin": "ICN",
       "destination": "KIX",
-      "depart_from": "2027-03-01",
-      "depart_to": "2027-03-31",
-      "trip_days": 4,
-      "adults": 1
+      "depart_from": "2027-03-06",
+      "depart_to": "2027-03-06",
+      "trip_days": 3,
+      "travel_class": 1,
+      "adults": 1,
+      "target_price": 0
     },
     {
-      "id": "icn-nrt-mar",
-      "name": "도쿄 3월",
+      "id": "icn-fuk-0306",
+      "name": "후쿠오카",
       "origin": "ICN",
-      "destination": "NRT",
-      "depart_from": "2027-03-01",
-      "depart_to": "2027-03-31",
-      "trip_days": 4,
-      "adults": 1
+      "destination": "FUK",
+      "depart_from": "2027-03-06",
+      "depart_to": "2027-03-06",
+      "trip_days": 3,
+      "travel_class": 1,
+      "adults": 1,
+      "target_price": 0
     },
     {
-      "id": "icn-dad-apr",
-      "name": "다낭 4월",
+      "id": "icn-oka-0306",
+      "name": "오키나와",
       "origin": "ICN",
-      "destination": "DAD",
-      "depart_from": "2027-04-01",
-      "depart_to": "2027-04-30",
-      "trip_days": 5,
-      "adults": 1
+      "destination": "OKA",
+      "depart_from": "2027-03-06",
+      "depart_to": "2027-03-06",
+      "trip_days": 3,
+      "travel_class": 1,
+      "adults": 1,
+      "target_price": 0
     }
   ]
 }
