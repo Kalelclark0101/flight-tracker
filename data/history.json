@@ -767,22 +767,6 @@
   },
   {
    "collected": "2026-12-11",
-   "set_id": "ICN-FUK-2027-03-06-2027-03-06-3-1-1",
-   "depart": "2027-03-06",
-   "return": "2027-03-09",
-   "price": 364900,
-   "airline": "제주항공",
-   "stops": 0,
-   "price_level": "typical",
-   "typical_range": [
-    250000,
-    375000
-   ],
-   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
-   "booking": []
-  },
-  {
-   "collected": "2026-12-11",
    "set_id": "ICN-KIX-2027-03-06-2027-03-06-3-1-1",
    "depart": "2027-03-06",
    "return": "2027-03-09",
@@ -795,6 +779,19 @@
     400000
    ],
    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": []
+  },
+  {
+   "collected": "2026-12-11",
+   "set_id": "ICN-FUK-2027-03-06-2027-03-06-3-1-1",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 317468,
+   "airline": "이스타항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
    "booking": []
   },
   {
@@ -815,7 +812,7 @@
   }
  ],
  "usage": {
-  "2026-12": 6
+  "2026-12": 9
  },
  "sets": [
   {
@@ -858,7 +855,7 @@
    "key": "ICN-OKA-2027-03-06-2027-03-06-3-1-1"
   }
  ],
- "updated": "2026-12-11T01:29:00",
+ "updated": "2026-12-11T02:48:38",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
