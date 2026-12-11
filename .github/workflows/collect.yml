@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "13 21 * * *"   # 매일 한국시간 오전 6:13
   workflow_dispatch:         # Actions 탭에서 수동 실행
+    inputs:
+      booking:
+        description: "사이트별 가격·항공편 시간도 지금 조회 (조회 횟수 더 씀)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -20,6 +25,7 @@ jobs:
       - name: 가격 수집
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          FORCE_BOOKING: ${{ inputs.booking && '1' || '' }}
         run: python collector.py
       - name: 결과 커밋
         run: |

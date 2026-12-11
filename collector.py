@@ -136,6 +136,8 @@ def return_date(s, depart):
 def booking_today(settings, today):
     """사이트별 가격 조회는 호출이 많이 들어서 N일에 한 번만 한다."""
     every = max(1, int(settings.get("booking_every_days", 1)))
+    if os.environ.get("FORCE_BOOKING") == "1":   # 직접 실행할 때 '사이트별 가격도 조회' 선택
+        return True
     return bool(settings.get("fetch_booking")) and today.toordinal() % every == 0
 
 
@@ -195,30 +197,72 @@ def airline_of(f):
     return ", ".join(names)
 
 
+def itinerary(f):
+    """한 방향 여정: 구간마다 출발·도착 공항과 시간, 항공사, 편명."""
+    if not f:
+        return None
+    legs = [{
+        "from": (l.get("departure_airport") or {}).get("id", ""),
+        "from_name": (l.get("departure_airport") or {}).get("name", ""),
+        "dep": (l.get("departure_airport") or {}).get("time", ""),
+        "to": (l.get("arrival_airport") or {}).get("id", ""),
+        "to_name": (l.get("arrival_airport") or {}).get("name", ""),
+        "arr": (l.get("arrival_airport") or {}).get("time", ""),
+        "airline": l.get("airline", ""),
+        "no": l.get("flight_number", ""),
+        "dur": l.get("duration"),
+    } for l in f.get("flights") or []]
+    if not legs:
+        return None
+    return {"legs": legs, "total": f.get("total_duration"),
+            "layovers": [{"name": x.get("name", ""), "id": x.get("id", ""), "dur": x.get("duration")}
+                         for x in f.get("layovers") or []]}
+
+
+def booking_link(t):
+    """구매 사이트로 넘어가는 주소. Google이 POST로만 넘겨 주므로 보낼 값(post)도 같이 저장."""
+    req = t.get("booking_request") or {}
+    return {"url": req.get("url", ""), "post": req.get("post_data", "")} if req.get("url") else None
+
+
 def fetch_booking(params, best, key):
-    """최저가 일정의 사이트별 가격(booking_options)을 가져온다."""
-    token = best.get("booking_token")
+    """최저가 일정의 사이트별 가격과 가는 편·오는 편 시간을 가져온다. (옵션 목록, 가는 편, 오는 편)"""
+    token, rbest = best.get("booking_token"), None
     if not token and best.get("departure_token"):
         ret = serp(dict(params, departure_token=best["departure_token"]), key)
         rbest = cheapest(ret)
         token = rbest and rbest.get("booking_token")
     if not token:
-        return []
+        return [], None, None
     data = serp(dict(params, booking_token=token), key)
+    sel = data.get("selected_flights") or []
+    out_it = itinerary(sel[0]) if sel else itinerary(best)
+    ret_it = itinerary(sel[1]) if len(sel) > 1 else itinerary(rbest)
     out = []
     for opt in data.get("booking_options") or []:
-        t = opt.get("together") or opt.get("departing") or {}
-        if not t.get("price"):
-            continue
-        req = t.get("booking_request") or {}
+        if opt.get("together"):
+            t = opt["together"]
+            if not t.get("price"):
+                continue
+            links = [booking_link(t)]
+            price = t["price"]
+        else:   # 가는 편·오는 편을 따로 사는 경우
+            parts = [opt.get("departing") or {}, opt.get("returning") or {}]
+            parts = [x for x in parts if x.get("price")]
+            if not parts:
+                continue
+            t = parts[0]
+            price = sum(x["price"] for x in parts)
+            links = [booking_link(x) for x in parts]
         out.append({
             "site": t.get("book_with") or "?",
-            "price": t["price"],
+            "price": price,
             "airline_direct": bool(t.get("airline")),
-            "url": req.get("url", ""),
+            "separate": not opt.get("together"),
+            "links": [l for l in links if l],
         })
     out.sort(key=lambda x: x["price"])
-    return out
+    return out, out_it, ret_it
 
 
 def collect_live(cfg, hist, today, key, sets):
@@ -256,6 +300,7 @@ def collect_live(cfg, hist, today, key, sets):
                 "price_level": pi.get("price_level"),
                 "typical_range": pi.get("typical_price_range"),
                 "google_url": (data.get("search_metadata") or {}).get("google_flights_url", ""),
+                "out": itinerary(f),
                 "booking": [],
             }
             hist["records"].append(rec)
@@ -268,7 +313,11 @@ def collect_live(cfg, hist, today, key, sets):
         if booking_today(settings, today) and best_rec and spare >= need_booking:
             spare -= need_booking
             try:
-                best_rec["booking"] = fetch_booking(best_params, best_flight, key)
+                best_rec["booking"], out_it, ret_it = fetch_booking(best_params, best_flight, key)
+                if out_it:
+                    best_rec["out"] = out_it
+                if ret_it:
+                    best_rec["ret"] = ret_it
                 calls += 2 if best_flight.get("departure_token") else 1
                 if best_rec["booking"]:
                     b = best_rec["booking"][0]
