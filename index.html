@@ -1066,15 +1066,16 @@ async function renderPush() {
 const SAMSUNG = /SamsungBrowser/i.test(navigator.userAgent);
 function permHelp() {   // 허용 창이 안 뜰 때: 브라우저가 알림을 막고 있거나 '조용한 알림 요청'으로 숨긴 경우
   if (IOS) return "허용 창이 안 보이나요? 설정 → 알림 → '항공권'에서 알림 허용을 켠 뒤 앱을 다시 열어 주세요.";
+  if (SAMSUNG && STANDALONE()) return "삼성 인터넷으로 설치한 앱에서는 허용 창이 안 뜰 수 있어요. 이 앱을 닫고 '삼성 인터넷' 브라우저를 열어 주소창에 kalelclark0101.github.io/flight-tracker 를 입력한 뒤, 설정 탭에서 '알림 받기'를 눌러 아래쪽에 뜨는 창에서 '허용'을 눌러 주세요. 한 번 허용하면 이 앱에서도 알림이 와요.";
   return SAMSUNG
-    ? "허용 창이 안 보이나요? ① 휴대폰 설정 → 애플리케이션 → 삼성 인터넷 → 알림 → 허용 ② 삼성 인터넷 → 메뉴(≡) → 설정 → 사이트 및 다운로드 → 알림 → '알림 허용 요청' 켜기. 그다음 앱을 껐다 켜고 다시 눌러 주세요."
+    ? "허용 창이 안 보이나요? ① 휴대폰 설정 → 애플리케이션 → 삼성 인터넷 → 알림 → 허용 ② 삼성 인터넷 → 메뉴(≡) → 설정 → 사이트 및 다운로드 → 알림 → '알림 허용 요청' 켜기. 그다음 다시 눌러 주세요."
     : "허용 창이 안 보이나요? ① 휴대폰 설정 → 애플리케이션 → Chrome → 알림 → 허용 ② Chrome → 메뉴(⋮) → 설정 → 사이트 설정 → 알림 → '조용한 메시지 사용' 끄기. 그다음 앱을 껐다 켜고 다시 눌러 주세요.";
 }
 let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v10" };
+    sw: !!navigator.serviceWorker?.controller, v: "v11" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
