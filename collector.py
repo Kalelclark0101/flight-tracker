@@ -233,8 +233,10 @@ def fetch_booking(params, best, key):
         rbest = cheapest(ret)
         token = rbest and rbest.get("booking_token")
     if not token:
-        return [], None, None
+        return [], None, None, ""
     data = serp(dict(params, booking_token=token), key)
+    # 이 항공편(가는 편+오는 편)만 골라 둔 Google 항공권 예약 화면. 여기서 '계속'을 누르면 사이트로 넘어간다
+    page = (data.get("search_metadata") or {}).get("google_flights_url", "")
     sel = data.get("selected_flights") or []
     out_it = itinerary(sel[0]) if sel else itinerary(best)
     ret_it = itinerary(sel[1]) if len(sel) > 1 else itinerary(rbest)
@@ -262,7 +264,7 @@ def fetch_booking(params, best, key):
             "links": [l for l in links if l],
         })
     out.sort(key=lambda x: x["price"])
-    return out, out_it, ret_it
+    return out, out_it, ret_it, page
 
 
 def collect_live(cfg, hist, today, key, sets):
@@ -313,7 +315,9 @@ def collect_live(cfg, hist, today, key, sets):
         if booking_today(settings, today) and best_rec and spare >= need_booking:
             spare -= need_booking
             try:
-                best_rec["booking"], out_it, ret_it = fetch_booking(best_params, best_flight, key)
+                best_rec["booking"], out_it, ret_it, page = fetch_booking(best_params, best_flight, key)
+                if page:
+                    best_rec["booking_page"] = page
                 if out_it:
                     best_rec["out"] = out_it
                 if ret_it:

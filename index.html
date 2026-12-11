@@ -910,31 +910,24 @@ function legsHTML(it) {
       <div class="meta">${esc(l.airline)}${l.no ? ` · ${esc(l.no)}` : ""}</div></div>${lay}`;
   }).join("");
 }
-function goBooking(link) {   // Google 예약 이동은 POST로만 되므로 숨은 양식으로 보낸다
-  const f = document.createElement("form");
-  f.method = "POST"; f.action = link.url; f.target = "_blank"; f.rel = "noopener";
-  for (const [k, v] of new URLSearchParams(link.post || "")) {
-    const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i);
-  }
-  document.body.appendChild(f); f.submit(); f.remove();
-}
 function openFlight(rec, idx = 0) {
   const b = rec.booking[idx] || rec.booking[0], s = SETS.find(x => x.id === rec.set_id);
   $("#shTitle").innerHTML = `${esc(b.site)} <span class="num" style="font-weight:400">${won(b.price)}</span>`;
   $("#shMeta").textContent = `${s ? s.name + " · " : ""}${md(rec.depart)} 출발${rec.return ? ` · ${md(rec.return)} 귀국` : ""} · ${md(rec.collected)} 조회`;
-  const links = b.links || (b.url ? [] : []);
   let h = `<div class="leg-dir">${icon("plane", 14)} 가는 편</div>` + (legsHTML(rec.out) || `<div class="lay">시간 정보가 아직 없어요.</div>`);
   if (rec.return) h += `<div class="leg-dir"><span style="display:inline-flex;transform:scaleX(-1)">${icon("plane", 14)}</span> 오는 편</div>` + (legsHTML(rec.ret) || `<div class="lay">오는 편 시간은 다음번 사이트별 가격을 조회할 때 함께 받아와요.</div>`);
-  h += `<div class="row" style="margin-top:20px">` + (links.length
-    ? links.map((l, i) => `<button class="btn btn-brand" data-go="${i}" style="flex:1">${links.length > 1 ? (i ? "오는 편 " : "가는 편 ") : ""}${esc(b.site)}에서 예약하기 ${icon("external-link", 14)}</button>`).join("")
-    : (rec.google_url ? `<a class="btn btn-brand" href="${esc(rec.google_url)}" target="_blank" rel="noopener" style="flex:1">Google 항공권에서 보기 ${icon("external-link", 14)}</a>` : "")) + `</div>`;
-  h += `<p class="hint" style="margin-top:10px">${b.separate ? "가는 편·오는 편을 따로 사는 표예요. 두 번 예약해야 해요. " : ""}가격은 ${md(rec.collected)} 조회 기준이라 사이트에서 조금 다를 수 있어요. 버튼을 누르면 Google을 거쳐 ${esc(b.site)} 예약 화면으로 넘어가요.</p>`;
+  const page = rec.booking_page || rec.google_url;
+  h += `<div class="row" style="margin-top:20px">` + (page
+    ? `<a class="btn btn-brand" href="${esc(page)}" target="_blank" rel="noopener" style="flex:1">${rec.booking_page ? `${esc(b.site)} 예약하러 가기` : "Google 항공권에서 보기"} ${icon("external-link", 14)}</a>` : "") + `</div>`;
+  h += `<p class="hint" style="margin-top:10px">${rec.booking_page
+      ? `이 항공편을 골라 둔 Google 항공권 화면이 열려요. 거기서 ${esc(b.site)} 옆의 <b style="font-weight:500">'계속'</b>을 누르면 ${esc(b.site)} 예약 화면으로 넘어가요.`
+      : "Google 항공권에서 같은 날짜의 항공편 목록이 열려요. 위 시간의 항공편을 골라 예약하세요."}
+    ${b.separate ? " 가는 편·오는 편을 따로 사는 표라 두 번 예약해야 해요." : ""} 가격은 ${md(rec.collected)} 조회 기준이라 조금 다를 수 있어요.</p>`;
   if (rec.booking.length > 1) h += `<div class="leg-dir">다른 사이트</div>` + rec.booking.map((o, i) => i === idx ? "" :
     `<button class="site-row" data-other="${i}"><span>${esc(o.site)}${o.airline_direct ? ' <span class="tag">항공사</span>' : ""}</span>
       <span class="num">${won(o.price)} <span class="faint" style="font-size:12px">${o.price > b.price ? "+" + won(o.price - b.price) : o.price < b.price ? "-" + won(b.price - o.price) : ""}</span> ›</span></button>`).join("");
-  if (links.length && rec.google_url) h += `<p style="margin-top:12px"><a href="${esc(rec.google_url)}" target="_blank" rel="noopener" class="row" style="font-size:13px">Google 항공권에서 전체 일정 보기 ${icon("external-link", 14)}</a></p>`;
+  if (rec.booking_page && rec.google_url) h += `<p style="margin-top:12px"><a href="${esc(rec.google_url)}" target="_blank" rel="noopener" class="row" style="font-size:13px">같은 날 다른 항공편도 보기 ${icon("external-link", 14)}</a></p>`;
   $("#shBody").innerHTML = h;
-  $("#shBody").querySelectorAll("[data-go]").forEach(el => el.onclick = () => goBooking(links[+el.dataset.go]));
   $("#shBody").querySelectorAll("[data-other]").forEach(el => el.onclick = () => openFlight(rec, +el.dataset.other));
   const sh = $("#sheet"); sh.hidden = false; $("#shClose").focus();
   sh.querySelector(".sheet").scrollTop = 0;
@@ -1183,7 +1176,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v14" };
+    sw: !!navigator.serviceWorker?.controller, v: "v15" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
