@@ -31,6 +31,14 @@ python3 server.py               # http://localhost:8000 접속
 
 무료 250회 기준으로 세트 3개, dates_per_set 1, booking_every_days 3이면 월 약 150회를 씁니다. 화면에 예상 사용량이 표시됩니다.
 
+## 친구들과 함께 쓰기
+- 친구들에게는 앱 주소(`https://<계정>.github.io/flight-tracker/`)만 보내면 됩니다. 처음 열면 `routes.json`의 세트와 목표가가 기본으로 보입니다.
+- **목표가**와 **내 화면에 보기**는 각자 기기에 저장되는 개인 설정입니다. 저장만 누르면 바로 반영됩니다.
+- **노선 추가·변경**은 다 같이 쓰는 공유 설정이라 관리자만 할 수 있습니다. 관리자는 설정 화면의 '관리자 연결'에 GitHub 토큰을 한 번 넣어 두면, 그다음부터는 저장만 눌러도 저장소에 바로 반영됩니다.
+  - 토큰 만들기: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
+    → Repository access: Only select repositories → `flight-tracker` → Permissions: Contents **Read and write** → Generate
+- SerpApi 무료 플랜(월 250회)으로는 세트 5개 정도까지 매일 모을 수 있습니다.
+
 ## 목표가 알림
 설정에서 세트마다 **목표가**를 적어 두면, 그날 최저가가 목표가 아래로 내려갔을 때 저장소에 이슈가 하나 생깁니다.
 휴대폰 GitHub 앱에서 알림을 켜 두면 바로 알림이 옵니다.

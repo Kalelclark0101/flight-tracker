@@ -19,7 +19,7 @@
       "trip_days": 3,
       "travel_class": 1,
       "adults": 1,
-      "target_price": 0
+      "target_price": 250000
     },
     {
       "id": "icn-fuk-0306",
@@ -31,7 +31,7 @@
       "trip_days": 3,
       "travel_class": 1,
       "adults": 1,
-      "target_price": 0
+      "target_price": 300000
     },
     {
       "id": "icn-oka-0306",
@@ -43,7 +43,7 @@
       "trip_days": 3,
       "travel_class": 1,
       "adults": 1,
-      "target_price": 0
+      "target_price": 300000
     }
   ]
 }

@@ -1,20 +1,769 @@
 window.FLIGHT_HISTORY = {
  "records": [
   {
-   "collected": "2026-12-11",
+   "collected": "2026-11-26",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 343300,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-26",
    "set_id": "icn-kix-0306",
    "depart": "2027-03-06",
    "return": "2027-03-09",
-   "price": 288300,
-   "airline": "진에어",
-   "stops": 0,
-   "price_level": "typical",
+   "price": 287200,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
    "typical_range": [
     245000,
     400000
    ],
    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
-   "booking": []
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-26",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 381420,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-27",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 343000,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-27",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 297000,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-27",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 392164,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-28",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 347600,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-28",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 307000,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-28",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 392164,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-29",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 343000,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-29",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 287000,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-29",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 390830,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-30",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 334700,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-30",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 280300,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-11-30",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 386680,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-01",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 333800,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-01",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 289900,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-01",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 372044,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-02",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 324720,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-02",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 289500,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-02",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 364337,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-03",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 340351,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-03",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 279300,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-03",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 363330,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-04",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 341000,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-04",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 276554,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-04",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 358130,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-05",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 341000,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-05",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 288700,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-05",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 358198,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-06",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 354978,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-06",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 288700,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-06",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 357467,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-07",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 351142,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-07",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 293430,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-07",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 357703,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-08",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 351418,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-08",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 297800,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-08",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 398113,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-09",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 364500,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-09",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 286340,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-09",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 363500,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-10",
+   "set_id": "icn-fuk-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 364900,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    250000,
+    375000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-10",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 288300,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
+  },
+  {
+   "collected": "2026-12-10",
+   "set_id": "icn-oka-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 364876,
+   "airline": "Google 기록",
+   "stops": null,
+   "price_level": null,
+   "typical_range": [
+    315000,
+    490000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDT0tBGh4SCjIwMjctMDMtMDlqBwgBEgNPS0FyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": [],
+   "source": "google"
   },
   {
    "collected": "2026-12-11",
@@ -30,6 +779,22 @@ window.FLIGHT_HISTORY = {
     375000
    ],
    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDRlVLGh4SCjIwMjctMDMtMDlqBwgBEgNGVUtyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "booking": []
+  },
+  {
+   "collected": "2026-12-11",
+   "set_id": "icn-kix-0306",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 288300,
+   "airline": "진에어",
+   "stops": 0,
+   "price_level": "typical",
+   "typical_range": [
+    245000,
+    400000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDSUNOcgcIARIDS0lYGh4SCjIwMjctMDMtMDlqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
    "booking": []
   },
   {
@@ -63,7 +828,7 @@ window.FLIGHT_HISTORY = {
    "trip_days": 3,
    "travel_class": 1,
    "adults": 1,
-   "target_price": 0
+   "target_price": 250000
   },
   {
    "id": "icn-fuk-0306",
@@ -75,7 +840,7 @@ window.FLIGHT_HISTORY = {
    "trip_days": 3,
    "travel_class": 1,
    "adults": 1,
-   "target_price": 0
+   "target_price": 300000
   },
   {
    "id": "icn-oka-0306",
@@ -87,7 +852,7 @@ window.FLIGHT_HISTORY = {
    "trip_days": 3,
    "travel_class": 1,
    "adults": 1,
-   "target_price": 0
+   "target_price": 300000
   }
  ],
  "updated": "2026-12-11T01:29:00",

@@ -28,6 +28,7 @@ jobs:
           git config user.email "price-bot@users.noreply.github.com"
           git add data/
           git diff --cached --quiet || git commit -m "가격 수집 $(date +%F)"
+          git pull --rebase   # 그사이 앱에서 설정을 바꿨을 수도 있어서
           git push
       - name: 목표가 알림 보내기
         if: hashFiles('alert.md') != ''

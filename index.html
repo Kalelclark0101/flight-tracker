@@ -33,6 +33,7 @@
   --ease:cubic-bezier(.22,.61,.36,1); --t-fast:150ms; --t-base:250ms;
 }
 * { box-sizing:border-box; }
+[hidden] { display:none !important; }
 html { -webkit-text-size-adjust:100%; }
 body { margin:0; background:var(--bg); color:var(--text);
   font-family:"Outfit Variable","Pretendard Variable",-apple-system,"Segoe UI",sans-serif;
@@ -202,6 +203,15 @@ table.mini th:first-child, table.mini td:first-child { text-align:left; }
 pre.log { background:var(--sidebar); color:#eee; padding:12px 14px; border-radius:var(--radius-md); font-size:12px;
   max-height:220px; overflow:auto; white-space:pre-wrap; margin:12px 0 0; }
 
+/* ---------- 스위치 */
+.switch { position:relative; width:40px; height:24px; border-radius:var(--radius-pill); background:var(--line); flex:none;
+  transition:background var(--t-base) var(--ease); }
+.switch::after { content:""; position:absolute; top:4px; left:4px; width:16px; height:16px; border-radius:50%; background:#fff;
+  box-shadow:0 1px 2px rgba(37,34,38,.2); transition:transform var(--t-base) var(--ease); }
+.switch[aria-checked="true"] { background:var(--ink); } .switch[aria-checked="true"]::after { transform:translateX(16px); }
+.input:disabled, .seg button:disabled, select.input:disabled { opacity:.6; cursor:default; }
+.info { background:var(--surface-muted); border-radius:var(--radius-md); padding:12px 14px; font-size:12px; color:var(--text-muted); }
+
 /* ---------- 공항 검색 (콤보박스) */
 .combo { position:relative; }
 .combo-list { position:absolute; z-index:30; left:0; right:0; top:calc(100% + 6px); background:var(--surface);
@@ -351,6 +361,7 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
       <p>출발 도시·도착 도시·날짜를 묶어 세트로 만들고, 여러 세트를 비교해요.</p>
     </div>
     <div class="stack">
+      <div class="info" id="editNote" hidden></div>
       <div class="card">
         <div class="between"><h2>이번 달 예상 사용량</h2><span class="num" id="quotaText"></span></div>
         <p class="sub" style="margin-bottom:12px">SerpApi 무료 플랜은 한 달에 250번까지 조회할 수 있어요.</p>
@@ -360,6 +371,11 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
       <div class="row">
         <button class="btn btn-secondary" id="addSet"><span data-ico="plus"></span>세트 추가</button>
         <button class="btn btn-brand" id="saveSets"><span data-ico="save"></span>저장</button>
+      </div>
+      <div class="card" id="adminCard" hidden>
+        <h2>관리자 연결</h2>
+        <p class="sub" id="adminSub"></p>
+        <div id="adminBody"></div>
       </div>
       <div class="card" id="installCard">
         <div class="row" style="gap:14px;align-items:center">
@@ -431,6 +447,37 @@ function ask(title, text, yes, kind = "btn-primary") {
 }
 
 let SETS = H.sets || [], SETTINGS = H.settings || {}, API = false;
+// ---------- 개인 설정: 목표가와 보이는 세트는 각자 기기에 저장 (친구마다 따로)
+const PREF_KEY = "ft_prefs_v1";
+let PREF = (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY)) || {}; } catch (e) { return {}; } })();
+PREF.targets ||= {}; PREF.hidden ||= [];
+let ORIG = [];            // 공유 설정 원본 (routes.json)
+let SHOWN = [];           // 내 화면에 보이는 세트 (개인 목표가 반영)
+function applyPrefs(shared) {
+  ORIG = JSON.parse(JSON.stringify(shared));
+  SETS = shared.map(s => ({ ...s, target_price: PREF.targets[s.id] ?? s.target_price }));
+  refreshShown();
+}
+function refreshShown() { SHOWN = SETS.filter(s => !PREF.hidden.includes(s.id)); }
+const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(PREF));
+
+// ---------- 관리자 연결: GitHub 토큰을 한 번 넣어 두면 저장 버튼으로 바로 저장소에 반영
+const GH = location.hostname.endsWith(".github.io")
+  ? { owner: location.hostname.split(".")[0], repo: location.pathname.split("/")[1] || "" } : null;
+const TOKEN_KEY = "ft_admin_token";
+let ADMIN = !!(GH && localStorage.getItem(TOKEN_KEY));
+const canEdit = () => API || ADMIN;
+function ghHeaders() { return { Authorization: "Bearer " + localStorage.getItem(TOKEN_KEY), Accept: "application/vnd.github+json" }; }
+async function ghSaveRoutes(json) {
+  const url = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/routes.json`;
+  const cur = await fetch(url + "?ref=main", { headers: ghHeaders(), cache: "no-store" });
+  if (!cur.ok) throw new Error(cur.status === 401 ? "토큰이 만료됐거나 잘못됐어요. 관리자 연결을 다시 해 주세요." : "GitHub에서 설정 파일을 읽지 못했어요.");
+  const { sha } = await cur.json();
+  const bytes = new TextEncoder().encode(json); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+  const r = await fetch(url, { method: "PUT", headers: ghHeaders(),
+    body: JSON.stringify({ message: "앱에서 세트 설정 변경", content: btoa(bin), sha, branch: "main" }) });
+  if (!r.ok) throw new Error(r.status === 403 || r.status === 404 ? "토큰에 이 저장소 쓰기 권한이 없어요." : "GitHub에 저장하지 못했어요. 잠시 뒤 다시 해 주세요.");
+}
 const colorOf = id => VIZ[Math.max(0, SETS.findIndex(s => s.id === id)) % VIZ.length];
 const bySet = id => H.records.filter(r => r.set_id === id);
 function dailyMin(recs) { const m = {}; for (const r of recs) if (!m[r.collected] || r.price < m[r.collected].price) m[r.collected] = r; return m; }
@@ -485,15 +532,15 @@ document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dat
 // ================================================================ 비교
 function renderHome() {
   const body = $("#homeBody");
-  $("#updated").textContent = H.updated ? `마지막 수집 ${H.updated.slice(0, 16).replace("T", " ")} · 세트 ${SETS.length}개` : "아직 수집 기록이 없어요";
+  $("#updated").textContent = H.updated ? `마지막 수집 ${H.updated.slice(0, 16).replace("T", " ")} · 세트 ${SHOWN.length}개` : "아직 수집 기록이 없어요";
   $("#sampleWarn").innerHTML = H.records.some(r => r.sample)
     ? `<div class="warn" style="margin-bottom:16px">⚠️ 지금 보이는 가격은 화면 확인용 샘플이에요. 실제 수집을 한 번 하면 사라져요.</div>` : "";
-  if (!SETS.length) {
+  if (!SHOWN.length) {
     body.innerHTML = `<div class="card empty"><div class="em-ico">${icon("plane", 22)}</div><h3>아직 세트가 없어요</h3>
       <p>출발 도시·도착 도시·날짜로 첫 세트를 만들어 보세요.</p><button class="btn btn-primary" onclick="go('settings')">세트 만들기</button></div>`;
     return;
   }
-  const all = SETS.map(s => ({ s, st: stats(s) }));
+  const all = SHOWN.map(s => ({ s, st: stats(s) }));
   const withData = all.filter(x => x.st);
   if (!withData.length) {
     body.innerHTML = `<div class="card empty"><div class="em-ico">${icon("inbox", 22)}</div><h3>아직 가격을 모으기 전이에요</h3>
@@ -560,12 +607,12 @@ function playReveal(chart, dur = 900) {
 function renderTrend() {
   const chips = $("#trendChips");
   chips.classList.toggle("focus", !!focusId);
-  chips.innerHTML = SETS.map(s => `<button class="chip" aria-pressed="${focusId === s.id}" data-id="${s.id}">
+  chips.innerHTML = SHOWN.map(s => `<button class="chip" aria-pressed="${focusId === s.id}" data-id="${s.id}">
     <span class="sw" style="background:${colorOf(s.id)}"></span>${esc(s.name)}</button>`).join("");
   chips.querySelectorAll(".chip").forEach(c => c.onclick = () => { focusId = focusId === c.dataset.id ? null : c.dataset.id; renderTrend(); });
 
   const labels = [...new Set(H.records.map(r => r.collected))].sort();
-  const datasets = SETS.map(s => {
+  const datasets = SHOWN.map(s => {
     const dm = dailyMin(bySet(s.id)), c = colorOf(s.id), on = !focusId || focusId === s.id, solo = focusId === s.id;
     return {
       label: s.name, data: labels.map(d => dm[d] ? { x: d, y: dm[d].price, r: dm[d] } : { x: d, y: null }),
@@ -585,7 +632,7 @@ function renderTrend() {
                 x: { ticks: { maxTicksLimit: 6, callback: function (v) { return md(this.getLabelForValue(v)); } }, grid: { display: false } } },
       plugins: { legend: { display: false },
         tooltip: { backgroundColor: "#252226", padding: 10, cornerRadius: 12, boxPadding: 4, usePointStyle: true,
-          filter: i => i.raw.y != null && (!focusId || i.dataset.label === SETS.find(s => s.id === focusId)?.name),
+          filter: i => i.raw.y != null && (!focusId || i.dataset.label === SHOWN.find(s => s.id === focusId)?.name),
           callbacks: { title: i => md(i[0].label), label: c => ` ${c.dataset.label} ${won(c.parsed.y)} (${md(c.raw.r.depart)} 출발)` } } } },
   });
 
@@ -593,7 +640,7 @@ function renderTrend() {
   renderForecast();
 
   // 아래 표: 강조한 세트(없으면 첫 세트)의 최근 7일
-  const s = SETS.find(x => x.id === focusId) || SETS[0];
+  const s = SHOWN.find(x => x.id === focusId) || SHOWN[0];
   if (!s) { $("#trendTable").innerHTML = ""; return; }
   const st = stats(s);
   if (!st) { $("#trendTable").innerHTML = `<h2>${esc(s.name)}</h2><p class="faint">입력 없음</p>`; return; }
@@ -652,10 +699,10 @@ const marks = {   // 오늘 선, 예약하기 좋은 때, Google 보통 가격�
 };
 let fcSet = null, fcChart;
 function renderForecast() {
-  if (!SETS.find(s => s.id === fcSet)) fcSet = focusId || SETS[0]?.id;
-  $("#fcTabs").innerHTML = SETS.map(s => `<button role="tab" aria-selected="${s.id === fcSet}" data-id="${s.id}">${esc(s.name)}</button>`).join("");
+  if (!SHOWN.find(s => s.id === fcSet)) fcSet = focusId || SHOWN[0]?.id;
+  $("#fcTabs").innerHTML = SHOWN.map(s => `<button role="tab" aria-selected="${s.id === fcSet}" data-id="${s.id}">${esc(s.name)}</button>`).join("");
   $("#fcTabs").querySelectorAll("button").forEach(b => b.onclick = () => { fcSet = b.dataset.id; renderForecast(); });
-  const s = SETS.find(x => x.id === fcSet);
+  const s = SHOWN.find(x => x.id === fcSet);
   fcChart?.destroy(); fcChart = null;
   if (!s) { $("#fcInsight").innerHTML = ""; $("#fcLegend").innerHTML = ""; return; }
   const D = targetDepart(s), c = colorOf(s.id);
@@ -736,8 +783,8 @@ function renderForecast() {
 // ================================================================ 출발일
 let departSet = null;
 function renderDepart() {
-  if (!SETS.find(s => s.id === departSet)) departSet = SETS[0]?.id;
-  $("#departTabs").innerHTML = SETS.map(s => `<button role="tab" aria-selected="${s.id === departSet}" data-id="${s.id}">${esc(s.name)}</button>`).join("");
+  if (!SHOWN.find(s => s.id === departSet)) departSet = SHOWN[0]?.id;
+  $("#departTabs").innerHTML = SHOWN.map(s => `<button role="tab" aria-selected="${s.id === departSet}" data-id="${s.id}">${esc(s.name)}</button>`).join("");
   $("#departTabs").querySelectorAll("button").forEach(b => b.onclick = () => { departSet = b.dataset.id; renderDepart(); });
   const id = departSet, recs = id ? bySet(id) : [], latest = {};
   for (const r of recs) if (!latest[r.depart] || r.collected > latest[r.depart].collected) latest[r.depart] = r;
@@ -798,10 +845,10 @@ function searchAirports(q) {
   return scored.sort((x, y) => y[0] - x[0]).slice(0, 8).map(x => x[1]);
 }
 let comboSeq = 0;
-function comboHTML(k, code, ph) {
+function comboHTML(k, code, ph, dis = "") {
   const id = "cb" + (++comboSeq);
   return `<div class="combo"><input class="input" data-combo="${k}" value="${esc(apLabel(code))}" placeholder="${ph}"
-    role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}" autocomplete="off">
+    role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}" autocomplete="off" ${dis}>
     <ul class="combo-list" id="${id}" role="listbox" hidden></ul></div>`;
 }
 function wireCombo(input, getCode, setCode) {
@@ -837,30 +884,38 @@ function wireCombo(input, getCode, setCode) {
 
 function renderSettings() {
   renderQuota();
+  const edit = canEdit(), dis = edit ? "" : "disabled";
+  const note = $("#editNote");
+  note.hidden = edit;
+  note.innerHTML = `${icon("settings", 14)} 노선은 다 같이 쓰는 공유 설정이라 관리자만 바꿀 수 있어요. <b style="font-weight:500;color:var(--text)">목표가</b>와 <b style="font-weight:500;color:var(--text)">내 화면에 보기</b>는 나만의 설정이라 저장하면 이 기기에 바로 반영돼요.`;
+  $("#addSet").hidden = !edit;
   const list = $("#setList");
   list.innerHTML = SETS.map((s, i) => `<div class="card fold ${openSets.has(s.id) ? "" : "closed"}" ${rise(i)} data-i="${i}">
     <button class="fold-head" aria-expanded="${openSets.has(s.id)}">
       <span class="chev">${icon("chevron-down", 18)}</span><span class="sw" style="background:${colorOf(s.id)}"></span>
-      <h3 style="flex:1">${esc(s.name) || '<span class="faint">이름 없음</span>'}</h3>
+      <h3 style="flex:1">${esc(s.name) || '<span class="faint">이름 없음</span>'}${PREF.hidden.includes(s.id) ? ' <span class="tag">숨김</span>' : ""}</h3>
       <span class="muted num summary" style="font-size:12px">${routeLabel(s)} · ${dateLabel(s)}</span>
     </button>
     <div class="fold-body">
       <div class="form">
-        <div class="field wide name"><label>세트 이름</label><input class="input" data-k="name" value="${esc(s.name)}" placeholder="예: 오사카 3월"></div>
-        <div class="field wide-m"><label>출발 도시</label>${comboHTML("origin", s.origin, "예: 인천, 서울, 부산")}</div>
-        <div class="field wide-m"><label>도착 도시</label>${comboHTML("destination", s.destination, "예: 오사카, 다낭")}</div>
+        <div class="field wide name"><label>세트 이름</label><input class="input" data-k="name" value="${esc(s.name)}" ${dis} placeholder="예: 오사카 3월"></div>
+        <div class="field wide-m"><label>출발 도시</label>${comboHTML("origin", s.origin, "예: 인천, 서울, 부산", dis)}</div>
+        <div class="field wide-m"><label>도착 도시</label>${comboHTML("destination", s.destination, "예: 오사카, 다낭", dis)}</div>
         <div class="field"><label>여정</label><div class="seg" role="group" aria-label="왕복 또는 편도">
-          <button type="button" data-trip="round" aria-pressed="${!!s.trip_days}">왕복</button><button type="button" data-trip="oneway" aria-pressed="${!s.trip_days}">편도</button></div></div>
-        <div class="field"><label>좌석</label><select class="input" data-k="travel_class">
+          <button type="button" data-trip="round" aria-pressed="${!!s.trip_days}" ${dis}>왕복</button><button type="button" data-trip="oneway" aria-pressed="${!s.trip_days}" ${dis}>편도</button></div></div>
+        <div class="field"><label>좌석</label><select class="input" data-k="travel_class" ${dis}>
           ${Object.entries(CLASSES).map(([v, t]) => `<option value="${v}" ${+v === (s.travel_class || 1) ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-        <div class="field"><label>가는 날</label><input class="input num" data-k="depart_from" type="date" value="${esc(s.depart_from)}"></div>
-        <div class="field ret" ${s.trip_days ? "" : "hidden"}><label>오는 날</label><input class="input num" data-k="return" type="date" value="${s.trip_days ? addDays(s.depart_from, s.trip_days) : ""}"></div>
-        <div class="field"><label>인원</label><input class="input num" data-k="adults" type="number" min="1" max="9" value="${esc(s.adults || 1)}" placeholder="예: 1"></div>
+        <div class="field"><label>가는 날</label><input class="input num" data-k="depart_from" type="date" ${dis} value="${esc(s.depart_from)}"></div>
+        <div class="field ret" ${s.trip_days ? "" : "hidden"}><label>오는 날</label><input class="input num" data-k="return" type="date" ${dis} value="${s.trip_days ? addDays(s.depart_from, s.trip_days) : ""}"></div>
+        <div class="field"><label>인원</label><input class="input num" data-k="adults" type="number" ${dis} min="1" max="9" value="${esc(s.adults || 1)}" placeholder="예: 1"></div>
         <div class="field"><label>목표가 (원)</label><input class="input num" data-k="target_price" inputmode="numeric" value="${s.target_price ? (+s.target_price).toLocaleString("ko-KR") : ""}" placeholder="예: 250,000">
-          <p class="hint">이 가격 아래로 내려가면 알려드려요</p></div>
-        <div class="field wide-m"><label>가는 날 넓혀 보기 (선택)</label><input class="input num" data-k="depart_to" type="date" value="${s.depart_to && s.depart_to !== s.depart_from ? esc(s.depart_to) : ""}">
+          <p class="hint">${edit ? "이 가격 아래로 내려가면 알려드려요" : "나만의 목표가예요"}${!edit && ORIG.find(o => o.id === s.id)?.target_price ? ` · 기본 ${won(ORIG.find(o => o.id === s.id).target_price)}` : ""}</p></div>
+        <div class="field"><label>내 화면에 보기</label>
+          <button type="button" class="input" data-show style="display:flex;align-items:center;justify-content:space-between;cursor:pointer">
+            <span class="show-txt">${PREF.hidden.includes(s.id) ? "숨김" : "보기"}</span><span class="switch" role="switch" aria-checked="${!PREF.hidden.includes(s.id)}" aria-label="${esc(s.name)} 내 화면에 보기"></span></button></div>
+        <div class="field wide-m"><label>가는 날 넓혀 보기 (선택)</label><input class="input num" data-k="depart_to" type="date" ${dis} value="${s.depart_to && s.depart_to !== s.depart_from ? esc(s.depart_to) : ""}">
           <p class="hint">비워 두면 가는 날 하루만 봐요. 날짜를 고르면 그 사이에서 매일 하루씩 바꿔 가며 봐요.</p></div>
-        <div class="field wide-m del" style="align-self:end"><button class="btn btn-danger" data-del style="width:100%">${icon("trash-2")}삭제</button></div>
+        ${edit ? `<div class="field wide-m del" style="align-self:end"><button class="btn btn-danger" data-del style="width:100%">${icon("trash-2")}삭제</button></div>` : ""}
       </div>
     </div></div>`).join("") || `<div class="card empty"><div class="em-ico">${icon("plane", 22)}</div><h3>아직 세트가 없어요</h3><p>아래 '세트 추가'를 눌러 첫 세트를 만들어 보세요.</p></div>`;
 
@@ -893,7 +948,14 @@ function renderSettings() {
       else if (k === "depart_to") s.depart_to = v || s.depart_from;
       summary();
     });
-    card.querySelector("[data-del]").onclick = async () => {
+    const show = card.querySelector("[data-show]");
+    show.onclick = () => {
+      const sw = show.querySelector(".switch"), on = sw.getAttribute("aria-checked") !== "true";
+      sw.setAttribute("aria-checked", on); show.querySelector(".show-txt").textContent = on ? "보기" : "숨김";
+      s._hidden = !on;
+    };
+    const del = card.querySelector("[data-del]");
+    if (del) del.onclick = async () => {
       if (await ask("세트를 삭제할까요?", `'${s.name}' 세트를 목록에서 빼요.\n지금까지 모은 가격 기록은 남아 있어요.`, "삭제", "btn-danger")) {
         SETS.splice(card.dataset.i, 1); renderSettings(); toast("삭제했어요. 저장을 눌러야 반영돼요.");
       }
@@ -904,7 +966,7 @@ function renderSettings() {
     ? "보통은 매일 자동으로 모아요. 바로 확인하고 싶을 때만 눌러 주세요."
     : "가격은 GitHub Actions가 매일 아침 6시쯤 자동으로 모아요.";
   $("#dataBtns").hidden = !API;
-  renderInstall();
+  renderInstall(); renderAdmin();
 }
 $("#addSet").onclick = () => {
   const d = addDays(new Date().toISOString().slice(0, 10), 60);
@@ -929,32 +991,71 @@ function checkSets() {
   }
   return null;
 }
-const cleanSets = () => SETS.map(({ _lastTrip, ...s }) => ({ ...s, depart_to: s.depart_to || s.depart_from }));
+const cleanSets = () => SETS.map(({ _lastTrip, _hidden, ...s }) => ({ ...s, depart_to: s.depart_to || s.depart_from }));
+function savePersonal() {
+  for (const s of SETS) {
+    const o = ORIG.find(x => x.id === s.id);
+    if (o && (+s.target_price || 0) !== (+o.target_price || 0) && !canEdit()) PREF.targets[s.id] = +s.target_price || 0;
+    else delete PREF.targets[s.id];
+    if (s._hidden !== undefined) {
+      PREF.hidden = PREF.hidden.filter(id => id !== s.id);
+      if (s._hidden) PREF.hidden.push(s.id);
+      delete s._hidden;
+    }
+  }
+  PREF.hidden = PREF.hidden.filter(id => SETS.some(s => s.id === id));
+  savePrefs(); refreshShown();
+}
 $("#saveSets").onclick = async () => {
+  const btn = $("#saveSets");
+  if (!canEdit()) { savePersonal(); renderSettings(); return toast("저장했어요. 이 기기에 바로 반영됐어요."); }
   const err = checkSets(); if (err) return toast(err);
-  const cfg = { settings: SETTINGS, sets: cleanSets() };
-  const json = JSON.stringify(cfg, null, 2) + "\n";
-  if (API) {
-    const r = await fetch("/api/routes", { method: "POST", headers: { "Content-Type": "application/json" }, body: json });
-    const j = await r.json();
-    toast(r.ok ? "저장했어요. 다음 수집부터 반영돼요." : "저장하지 못했어요. " + j.error);
-    return;
-  }
-  // GitHub Pages: 내용을 복사해 두고 GitHub 편집 화면을 연다
-  const gh = location.hostname.endsWith(".github.io")
-    ? `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}/edit/main/routes.json` : null;
-  let copied = false;
-  try { await navigator.clipboard.writeText(json); copied = true; } catch (e) { /* 복사 권한이 없으면 파일로 */ }
-  if (!copied) {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([json], { type: "application/json" })); a.download = "routes.json"; a.click();
-  }
-  const go2 = await ask(copied ? "설정을 복사했어요" : "routes.json을 내려받았어요",
-    (copied ? "GitHub 편집 화면에서 내용을 모두 지우고 붙여넣은 뒤\n'Commit changes'를 눌러 주세요."
-            : "GitHub 저장소의 routes.json을 이 파일로 바꿔 올려 주세요.") + "\n다음 수집부터 반영돼요.",
-    gh ? "GitHub 열기" : "알겠어요");
-  if (go2 && gh) window.open(gh, "_blank", "noopener");
+  const json = JSON.stringify({ settings: SETTINGS, sets: cleanSets() }, null, 2) + "\n";
+  btn.disabled = true;
+  try {
+    if (API) {
+      const r = await fetch("/api/routes", { method: "POST", headers: { "Content-Type": "application/json" }, body: json });
+      if (!r.ok) throw new Error((await r.json()).error);
+    } else await ghSaveRoutes(json);
+    savePersonal(); ORIG = JSON.parse(JSON.stringify(cleanSets()));
+    renderSettings();
+    toast("저장했어요. 친구들 앱에도 반영되고, 다음 수집부터 적용돼요.");
+  } catch (e) { toast(e.message || "저장하지 못했어요."); }
+  finally { btn.disabled = false; }
 };
+
+// ---------- 관리자 연결 화면
+function renderAdmin() {
+  const card = $("#adminCard");
+  card.hidden = !GH || API;
+  if (card.hidden) return;
+  if (ADMIN) {
+    $("#adminSub").textContent = `관리자로 연결돼 있어요. 노선을 바꾸고 저장하면 ${GH.owner}/${GH.repo} 저장소에 바로 반영돼요.`;
+    $("#adminBody").innerHTML = `<button class="btn btn-secondary" id="adminOff">연결 해제</button>`;
+    $("#adminOff").onclick = async () => {
+      if (!(await ask("관리자 연결을 해제할까요?", "이 기기에 저장된 토큰을 지워요.\n개인 설정은 그대로예요.", "해제", "btn-danger"))) return;
+      localStorage.removeItem(TOKEN_KEY); ADMIN = false; renderSettings(); toast("연결을 해제했어요.");
+    };
+  } else {
+    $("#adminSub").textContent = "앱을 만든 사람만 필요해요. 친구들은 이 칸을 그냥 두면 돼요.";
+    $("#adminBody").innerHTML = `<div class="field"><label>GitHub 토큰</label>
+      <input class="input" id="tokenIn" type="password" autocomplete="off" placeholder="예: github_pat_…"></div>
+      <p class="hint" style="margin-bottom:12px">토큰은 이 기기 브라우저에만 저장되고, GitHub 말고는 어디에도 보내지 않아요.</p>
+      <button class="btn btn-primary" id="tokenBtn">연결</button>`;
+    $("#tokenBtn").onclick = async () => {
+      const t = $("#tokenIn").value.trim(); if (!t) return toast("토큰을 붙여넣어 주세요.");
+      $("#tokenBtn").disabled = true;
+      try {
+        const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`, { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json" } });
+        const j = r.ok ? await r.json() : null;
+        if (!j || !j.permissions || !j.permissions.push) throw new Error("이 토큰으로는 저장소에 쓸 수 없어요. 권한(Contents: Read and write)을 확인해 주세요.");
+        localStorage.setItem(TOKEN_KEY, t); ADMIN = true;
+        PREF.targets = {}; savePrefs(); applyPrefs(ORIG);   // 관리자는 공유 목표가를 직접 바꾼다
+        renderSettings(); toast("관리자로 연결했어요. 이제 저장만 누르면 반영돼요.");
+      } catch (e) { toast(e.message); $("#tokenBtn").disabled = false; }
+    };
+  }
+}
 
 // ---------- 앱 설치 (PWA)
 let installEvt = null;
@@ -1007,6 +1108,7 @@ function splash() {
     const r = await fetch("routes.json", { cache: "no-store" });
     if (r.ok) { const cfg = await r.json(); SETS = cfg.sets; SETTINGS = cfg.settings; }
   } catch (e) { /* file:// 로 연 경우에는 수집 기록에 저장된 세트를 쓴다 */ }
+  applyPrefs(SETS);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
   if (!SETTINGS.monthly_quota) SETTINGS = { currency: "KRW", hl: "ko", gl: "kr", dates_per_set: 1, fetch_booking: true, booking_every_days: 3, monthly_quota: 250, ...SETTINGS };
   const fromHash = () => { const v = location.hash.slice(1); return ["home", "trend", "depart", "settings"].includes(v) ? v : "home"; };

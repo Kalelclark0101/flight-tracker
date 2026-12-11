@@ -1,5 +1,5 @@
 // 앱 설치용 서비스 워커: 화면 파일은 저장해 두고, 가격 데이터는 항상 새로 받아온다.
-const CACHE = "flight-tracker-v2";
+const CACHE = "flight-tracker-v3";
 const SHELL = ["./", "index.html", "manifest.json", "vendor/chart.umd.js", "vendor/icons.js", "vendor/airports.js",
   "vendor/fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png"];
 const FRESH = ["data/history.js", "routes.json"];
