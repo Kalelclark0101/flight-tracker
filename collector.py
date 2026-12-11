@@ -35,7 +35,22 @@ def set_key(s):
     s = dict(s, depart_to=s.get("depart_to") or s["depart_from"],
              trip_days=int(s.get("trip_days") or 0), travel_class=int(s.get("travel_class") or 1),
              adults=int(s.get("adults") or 1))
-    return "-".join(str(s[f]) for f in FIELDS)
+    return "-".join(str(s[f]) for f in FIELDS) + time_suffix(s)
+
+
+def window(w):
+    """[시작시, 끝시] (예: [9, 13] = 9시~13시 출발). 없거나 잘못되면 None."""
+    try:
+        a, b = int(w[0]), int(w[1])
+    except (TypeError, ValueError, IndexError, KeyError):
+        return None
+    return (a, b) if 0 <= a < b <= 24 and (a, b) != (0, 24) else None
+
+
+def time_suffix(s):
+    """출발 시간대가 있으면 세트 구분에 넣는다 (같은 노선이라도 시간대가 다르면 다른 세트)."""
+    o, r = window(s.get("out_time")), window(s.get("ret_time")) if int(s.get("trip_days") or 0) else None
+    return (f"-o{o[0]}.{o[1]}" if o else "") + (f"-r{r[0]}.{r[1]}" if r else "")
 
 
 # ---------------------------------------------------------------- 서버(Cloudflare Worker)와 주고받기
@@ -178,12 +193,31 @@ def base_params(s, settings, depart):
     }
     if ret:
         p["return_date"] = ret.isoformat()
+    # 출발 시간대: SerpApi는 "시작,끝" 시각(끝 시각의 59분까지 포함)이라 13시까지면 12로 보낸다
+    o = window(s.get("out_time"))
+    if o:
+        p["outbound_times"] = f"{o[0]},{o[1] - 1}"
+    r = window(s.get("ret_time")) if ret else None
+    if r:
+        p["return_times"] = f"{r[0]},{r[1] - 1}"
     return p
 
 
-def cheapest(data):
+def in_window(f, w):
+    """항공편 첫 구간 출발 시각이 시간대 안인지 (조회 필터가 빠졌을 때를 대비한 이중 확인)."""
+    if not w:
+        return True
+    legs = f.get("flights") or []
+    tm = ((legs[0].get("departure_airport") or {}).get("time", "") if legs else "")[11:16]
+    if not tm:
+        return True
+    h, m = int(tm[:2]), int(tm[3:])
+    return w[0] <= h and (h < w[1] or (h == w[1] and m == 0))
+
+
+def cheapest(data, w=None):
     flights = (data.get("best_flights") or []) + (data.get("other_flights") or [])
-    flights = [f for f in flights if f.get("price")]
+    flights = [f for f in flights if f.get("price") and in_window(f, w)]
     return min(flights, key=lambda f: f["price"]) if flights else None
 
 
@@ -225,12 +259,12 @@ def booking_link(t):
     return {"url": req.get("url", ""), "post": req.get("post_data", "")} if req.get("url") else None
 
 
-def fetch_booking(params, best, key):
+def fetch_booking(params, best, key, ret_w=None):
     """최저가 일정의 사이트별 가격과 가는 편·오는 편 시간을 가져온다. (옵션 목록, 가는 편, 오는 편)"""
     token, rbest = best.get("booking_token"), None
     if not token and best.get("departure_token"):
         ret = serp(dict(params, departure_token=best["departure_token"]), key)
-        rbest = cheapest(ret)
+        rbest = cheapest(ret, ret_w)
         token = rbest and rbest.get("booking_token")
     if not token:
         return [], None, None, ""
@@ -285,7 +319,7 @@ def collect_live(cfg, hist, today, key, sets):
                 calls += 1
                 continue
             calls += 1
-            f = cheapest(data)
+            f = cheapest(data, window(s.get("out_time")))
             pi = data.get("price_insights") or {}
             if not f:
                 print(f"  - {s['name']} {depart}: 결과 없음")
@@ -315,7 +349,7 @@ def collect_live(cfg, hist, today, key, sets):
         if booking_today(settings, today) and best_rec and spare >= need_booking:
             spare -= need_booking
             try:
-                best_rec["booking"], out_it, ret_it, page = fetch_booking(best_params, best_flight, key)
+                best_rec["booking"], out_it, ret_it, page = fetch_booking(best_params, best_flight, key, window(s.get("ret_time")))
                 if page:
                     best_rec["booking_page"] = page
                 if out_it:

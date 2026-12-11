@@ -132,9 +132,14 @@ async function allProfiles(env) {
 }
 const publicProfile = prof => ({ sets: prof.sets || [], devices: (prof.subs || []).length, updated: prof.updated });
 const FIELDS = ["origin", "destination", "depart_from", "depart_to", "trip_days", "travel_class", "adults"];
-const pick = s => Object.fromEntries(FIELDS.map(f => [f, s[f]]));
+// 출발 시간대 [시작시, 끝시] — 없으면 하루 종일
+const win = w => Array.isArray(w) && Number.isInteger(+w[0]) && Number.isInteger(+w[1]) && +w[0] >= 0 && +w[0] < +w[1] && +w[1] <= 24
+  && !(+w[0] === 0 && +w[1] === 24) ? [+w[0], +w[1]] : null;
+const timeSuffix = s => { const o = win(s.out_time), r = +s.trip_days ? win(s.ret_time) : null;
+  return (o ? `-o${o[0]}.${o[1]}` : "") + (r ? `-r${r[0]}.${r[1]}` : ""); };
+const pick = s => ({ ...Object.fromEntries(FIELDS.map(f => [f, s[f]])), out_time: win(s.out_time), ret_time: +s.trip_days ? win(s.ret_time) : null });
 // 같은 노선·날짜·좌석·인원이면 같은 세트 (수집은 한 번만)
-const setKey = s => FIELDS.map(f => s[f]).join("-");
+const setKey = s => FIELDS.map(f => s[f]).join("-") + timeSuffix(s);
 function cleanSets(sets) {
   if (!Array.isArray(sets)) throw err(400, "세트 정보가 올바르지 않아요.");
   if (sets.length > MAX_SETS) throw err(400, `세트는 한 사람당 ${MAX_SETS}개까지 만들 수 있어요.`);
@@ -148,6 +153,8 @@ function cleanSets(sets) {
       adults: Math.max(1, Math.min(9, parseInt(s.adults) || 1)),
       target_price: Math.max(0, parseInt(s.target_price) || 0),
     };
+    c.out_time = win(s.out_time);
+    c.ret_time = c.trip_days ? win(s.ret_time) : null;
     // 입력한 '가는 날'은 그대로 둔다 (비교 기간 안이어야 함)
     c.go = /^\d{4}-\d{2}-\d{2}$/.test(s.go || "") && s.go >= c.depart_from && s.go <= c.depart_to ? s.go : c.depart_from;
     if (!c.name || !/^[A-Z]{3}$/.test(c.origin) || !/^[A-Z]{3}$/.test(c.destination) || c.origin === c.destination)

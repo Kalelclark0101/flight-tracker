@@ -151,6 +151,8 @@ a { color:inherit; }
 .form .wide-m { grid-column:1 / -1; }
 @media (min-width:760px) { .form { grid-template-columns:repeat(4,minmax(0,1fr)); } .form .name { grid-column:span 2; } .form .wide-m { grid-column:auto; } }
 .field[hidden] { display:none; }
+.input[type=date] { padding:0 10px 0 14px; letter-spacing:-.02em; }
+.input[type=date]::-webkit-calendar-picker-indicator { margin-left:2px; }
 
 /* ---------- 접기·펼치기 */
 .fold > .fold-head { width:100%; display:flex; align-items:center; gap:10px; text-align:left; min-height:40px; }
@@ -496,7 +498,15 @@ let SETS = [], SHOWN = [], SETTINGS = H.settings || {}, API = false;
 const WORKER = "https://flight-tracker.kalel-flights.workers.dev";
 const VAPID_PUBLIC = "BN2DEfwnNWFvJ-DvwV_65RDe123JW7tsPWsTSw74jFtGjY3x11pM3vmHNTSFe6YjreyfnRE_w0NWFfZj4wZ1raA";
 const MAX_SETS = 5;
-const setKey = s => [s.origin, s.destination, s.depart_from, s.depart_to || s.depart_from, +s.trip_days || 0, +s.travel_class || 1, +s.adults || 1].join("-");
+// 출발 시간대 [시작시, 끝시] (예: [9, 13] = 9시~13시 출발). 없으면 하루 종일
+const win = w => Array.isArray(w) && +w[0] >= 0 && +w[0] < +w[1] && +w[1] <= 24 && !(+w[0] === 0 && +w[1] === 24) ? [+w[0], +w[1]] : null;
+const timeSuffix = s => { const o = win(s.out_time), r = +s.trip_days ? win(s.ret_time) : null;
+  return (o ? `-o${o[0]}.${o[1]}` : "") + (r ? `-r${r[0]}.${r[1]}` : ""); };
+const setKey = s => [s.origin, s.destination, s.depart_from, s.depart_to || s.depart_from, +s.trip_days || 0, +s.travel_class || 1, +s.adults || 1].join("-") + timeSuffix(s);
+function timeLabel(s) {
+  const o = win(s.out_time), r = +s.trip_days ? win(s.ret_time) : null;
+  return [o && `가는 편 ${o[0]}~${o[1]}시`, r && `오는 편 ${r[0]}~${r[1]}시`].filter(Boolean).join(" · ");
+}
 let MY_ID = localStorage.getItem("ft_id");
 if (!/^[0-9a-f]{32}$/.test(MY_ID || "")) {
   MY_ID = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -548,6 +558,16 @@ function setRange(s, go, wide) {   // 넓혀 보기가 가는 날보다 앞이�
   s.go = go;
   s.depart_from = wide && wide < go ? wide : go;
   s.depart_to = wide && wide > go ? wide : go;
+}
+function twHTML(k, w) {
+  w = win(w);
+  const opt = (from, to, sel) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
+    .map(h => `<option value="${h}" ${h === sel ? "selected" : ""}>${h}시</option>`).join("");
+  return `<div class="tw row" data-tw="${k}" style="flex-wrap:nowrap;gap:6px">
+    <select class="input" aria-label="${k === "out_time" ? "가는 편" : "오는 편"} 출발 시간대 시작"><option value="" ${w ? "" : "selected"}>상관없음</option>${opt(0, 23, w ? w[0] : -1)}</select>
+    <span class="muted">~</span>
+    <select class="input" aria-label="${k === "out_time" ? "가는 편" : "오는 편"} 출발 시간대 끝" ${w ? "" : "disabled"}>${opt(1, 24, w ? w[1] : 24)}</select></div>
+    <p class="hint">이 시간에 출발하는 항공편 중에서만 최저가를 찾아요.</p>`;
 }
 function rangeHint(s) {
   const span = s.depart_from && s.depart_to ? dayDiff(s.depart_from, s.depart_to) + 1 : 1;
@@ -625,7 +645,7 @@ function renderHome() {
       <div class="between"><div class="row"><span class="sw" style="background:${colorOf(s.id)}"></span><h3>${esc(s.name)}</h3></div>
         <span class="tag ${st.level[0]}">${st.level[1]}</span></div>
       <div class="row" style="margin:8px 0 12px"><span class="tag">${routeLabel(s)}</span><span class="tag num">${dateLabel(s)}</span>
-        <span class="tag">${CLASSES[s.travel_class || 1]}${(s.adults || 1) > 1 ? ` · ${s.adults}명` : ""}</span></div>
+        <span class="tag">${CLASSES[s.travel_class || 1]}${(s.adults || 1) > 1 ? ` · ${s.adults}명` : ""}</span>${timeLabel(s) ? `<span class="tag num">${icon("clock", 12)} ${timeLabel(s)}</span>` : ""}</div>
       <div class="big-num num" data-count="${st.last.price}">${won(st.last.price)}</div>
       <div class="row" style="font-size:12px;margin-top:4px">${st.prev
         ? `${change(st.last.price, st.prev.price)} <span class="prev num">${st.days.length > 7 ? "7일 전" : md(st.prev.collected)} ${won(st.prev.price)}</span>`
@@ -1028,6 +1048,8 @@ function renderSettings() {
           ${Object.entries(CLASSES).map(([v, t]) => `<option value="${v}" ${+v === (s.travel_class || 1) ? "selected" : ""}>${t}</option>`).join("")}</select></div>
         <div class="field"><label>가는 날</label><input class="input num" data-k="go" type="date" value="${esc(goOf(s))}"></div>
         <div class="field ret" ${s.trip_days ? "" : "hidden"}><label>오는 날</label><input class="input num" data-k="return" type="date" value="${s.trip_days ? addDays(goOf(s), s.trip_days) : ""}"></div>
+        <div class="field wide-m"><label>가는 편 출발 시간대</label>${twHTML("out_time", s.out_time)}</div>
+        <div class="field wide-m ret-t" ${s.trip_days ? "" : "hidden"}><label>오는 편 출발 시간대</label>${twHTML("ret_time", s.ret_time)}</div>
         <div class="field"><label>인원</label><input class="input num" data-k="adults" type="number" min="1" max="9" value="${esc(s.adults || 1)}" placeholder="예: 1"></div>
         <div class="field"><label>목표가 (원)</label><input class="input num" data-k="target_price" inputmode="numeric" value="${s.target_price ? (+s.target_price).toLocaleString("ko-KR") : ""}" placeholder="예: 250,000">
           <p class="hint">이 가격 아래로 내려가면 알려드려요</p></div>
@@ -1044,11 +1066,22 @@ function renderSettings() {
       card.classList.toggle("closed"); card.querySelector(".fold-head").setAttribute("aria-expanded", openSets.has(s.uid)); };
     card.querySelectorAll("[data-combo]").forEach(el => wireCombo(el, () => s[el.dataset.combo], c => { s[el.dataset.combo] = c; summary(); }));
     const ret = card.querySelector('[data-k="return"]');
+    card.querySelectorAll(".tw").forEach(box => {   // 출발 시간대: 시작을 '상관없음'으로 두면 하루 종일
+      const [a, b] = box.querySelectorAll("select"), k = box.dataset.tw;
+      const sync = () => {
+        b.disabled = a.value === "";
+        if (a.value !== "" && +b.value <= +a.value) b.value = String(Math.min(24, +a.value + 4));
+        s[k] = a.value === "" ? null : [+a.value, +b.value];
+        summary();
+      };
+      a.onchange = sync; b.onchange = sync;
+    });
     card.querySelectorAll("[data-trip]").forEach(b => b.onclick = () => {
       const round = b.dataset.trip === "round";
       card.querySelectorAll("[data-trip]").forEach(x => x.setAttribute("aria-pressed", x === b));
       s.trip_days = round ? (s._lastTrip || 3) : 0; if (!round && s.trip_days) s._lastTrip = s.trip_days;
       card.querySelector(".field.ret").hidden = !round;
+      card.querySelector(".field.ret-t").hidden = !round;
       if (round) ret.value = addDays(goOf(s), s.trip_days);
       summary();
     });
@@ -1176,7 +1209,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v16" };
+    sw: !!navigator.serviceWorker?.controller, v: "v17" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
