@@ -356,12 +356,12 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
       </div>
       <div class="card" id="trendDetail"></div>
       <div class="card">
-        <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+        <div class="between" style="align-items:flex-start;flex-wrap:wrap;gap:12px">
           <div><h2>출발일까지 가격 예상</h2>
           <p class="sub">여행 날짜가 다가올수록 가격이 어떻게 움직일지 예상해 봤어요.</p></div>
           <div class="tabs" id="fcTabs" role="tablist" style="box-shadow:none;background:var(--surface-muted)"></div>
         </div>
-        <div id="fcInsight"></div>
+        <div id="fcInsight" style="margin-top:16px"></div>
         <div class="chart"><canvas id="fcChart" aria-label="출발일까지 가격 예상 그래프" role="img"></canvas></div>
         <div class="legend" id="fcLegend"></div>
         <p class="note muted" style="font-size:12px;margin:12px 0 0;line-height:1.6">
@@ -1332,7 +1332,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v20" };
+    sw: !!navigator.serviceWorker?.controller, v: "v21" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
