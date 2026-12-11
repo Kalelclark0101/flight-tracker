@@ -390,9 +390,12 @@ function stats(s) {
   const last = dm[days.at(-1)], prev = dm[days.at(-8)] || dm[days[0]];
   const p30 = days.slice(-30).map(d => dm[d].price), avg = p30.reduce((a, b) => a + b, 0) / p30.length;
   const lowest = recs.reduce((a, r) => r.price < a.price ? r : a);
-  const level = last.price < avg * .95 ? ["tag-success", "싼 편"] : last.price > avg * 1.05 ? ["tag-coral", "비싼 편"] : ["", "보통"];
+  // 기록이 2주 넘게 쌓이기 전에는 Google이 알려주는 이 노선의 '보통 가격대'로 판단
+  const g = { low: ["tag-success", "싼 편"], typical: ["", "보통"], high: ["tag-coral", "비싼 편"] }[last.price_level];
+  const level = days.length < 14 && g ? g
+    : last.price < avg * .95 ? ["tag-success", "싼 편"] : last.price > avg * 1.05 ? ["tag-coral", "비싼 편"] : ["", "보통"];
   const lb = latestBooking(recs);
-  return { recs, dm, days, last, prev, avg, lowest, level, site: lb && lb.booking[0] };
+  return { recs, dm, days, last, prev: days.length > 1 ? prev : null, avg, lowest, level, site: lb && lb.booking[0] };
 }
 function change(cur, prev) {
   const d = cur - prev, pct = Math.abs(d / prev * 100).toFixed(1);
@@ -446,10 +449,11 @@ function renderHome() {
       <div class="row" style="margin:8px 0 12px"><span class="tag">${s.origin} → ${s.destination}</span><span class="tag">${tripLabel(s)}</span>
         <span class="tag num">${s.depart_from.slice(5).replace("-", ".")} ~ ${s.depart_to.slice(5).replace("-", ".")}</span></div>
       <div class="big-num num" data-count="${st.last.price}">${won(st.last.price)}</div>
-      <div class="row" style="font-size:12px;margin-top:4px">${change(st.last.price, st.prev.price)}
-        <span class="prev num">7일 전 ${won(st.prev.price)}</span></div>
+      <div class="row" style="font-size:12px;margin-top:4px">${st.prev
+        ? `${change(st.last.price, st.prev.price)} <span class="prev num">${st.days.length > 7 ? "7일 전" : md(st.prev.collected)} ${won(st.prev.price)}</span>`
+        : `<span class="muted">첫 수집이에요. 내일부터 변화가 보여요.</span>`}</div>
       <div class="kv">
-        <div class="box"><div class="k">30일 평균</div><div class="v num">${man(Math.round(st.avg / 1000) * 1000)}</div></div>
+        <div class="box"><div class="k">${st.days.length >= 30 ? "30일 평균" : `${st.days.length}일 평균`}</div><div class="v num">${man(Math.round(st.avg / 1000) * 1000)}</div></div>
         <div class="box"><div class="k">추적 중 최저</div><div class="v num">${man(st.lowest.price)}</div></div>
         <div class="box"><div class="k">최저가 사이트</div><div class="v" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${st.site ? esc(st.site.site) : '<span class="faint">–</span>'}</div></div>
       </div></div>`;
