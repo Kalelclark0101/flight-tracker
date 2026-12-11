@@ -810,6 +810,7 @@
      ]
     }
    ],
+   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAho_EgoyMDI3LTAzLTA2Ih8KA0lDThIKMjAyNy0wMy0wNhoDS0lYKgJMSjIDMzgzagcIARIDSUNOcgcIARIDS0lYGj8SCjIwMjctMDMtMDkiHwoDS0lYEgoyMDI3LTAzLTA5GgNJQ04qAkxKMgMzODRqBwgBEgNLSVhyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
    "ret": {
     "legs": [
      {
@@ -873,6 +874,7 @@
      ]
     }
    ],
+   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhpAEgoyMDI3LTAzLTA2IiAKA0lDThIKMjAyNy0wMy0wNhoDRlVLKgI3QzIEMTQwNWoHCAESA0lDTnIHCAESA0ZVSxpAEgoyMDI3LTAzLTA5IiAKA0ZVSxIKMjAyNy0wMy0wORoDSUNOKgI3QzIEMTQwMmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
    "ret": {
     "legs": [
      {
@@ -931,6 +933,7 @@
      "links": []
     }
    ],
+   "booking_page": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhpAEgoyMDI3LTAzLTA2IiAKA0lDThIKMjAyNy0wMy0wNhoDT0tBKgI3QzIEMTgwMWoHCAESA0lDTnIHCAESA09LQRo_EgoyMDI3LTAzLTA5Ih8KA09LQRIKMjAyNy0wMy0wORoDSUNOKgJMSjIDMzkyagcIARIDT0tBcgcIARIDSUNOQAFIAXABmAEB&tfu=EgIIAQ",
    "ret": {
     "legs": [
      {
@@ -951,7 +954,7 @@
   }
  ],
  "usage": {
-  "2026-12": 18
+  "2026-12": 27
  },
  "sets": [
   {
@@ -997,7 +1000,7 @@
    "key": "ICN-OKA-2027-03-04-2027-03-06-3-1-1"
   }
  ],
- "updated": "2026-12-11T07:50:12",
+ "updated": "2026-12-11T07:54:28",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
