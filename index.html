@@ -1035,12 +1035,15 @@ async function renderPush() {
   const sub = $("#pushSub"), body = $("#pushBody");
   if (!pushReady()) {
     sub.textContent = IOS && !STANDALONE()
-      ? "iPhone·iPad는 먼저 아래 '앱으로 설치'로 홈 화면에 추가한 뒤, 홈 화면의 앱을 열어 여기서 켜 주세요. (iOS 16.4 이상)"
+      ? (STANDALONE() ? "이 iPhone·iPad는 알림을 받을 수 없어요. 설정 → 일반 → 소프트웨어 업데이트에서 iOS 16.4 이상으로 올려 주세요."
+        : "iPhone·iPad는 Safari 공유 버튼 → '홈 화면에 추가'를 한 뒤, 홈 화면에 생긴 '항공권' 앱을 열어 여기서 '알림 받기'를 눌러 주세요. (iOS 16.4 이상)")
       : "이 브라우저에서는 알림을 받을 수 없어요. 크롬이나 삼성 인터넷으로 열어 주세요.";
     body.innerHTML = ""; return;
   }
   if (Notification.permission === "denied") {
-    sub.textContent = "알림이 막혀 있어요. 휴대폰 설정 → 앱(또는 브라우저) → 알림에서 이 앱을 허용한 뒤 다시 열어 주세요.";
+    sub.textContent = IOS
+      ? "알림이 꺼져 있어요. 휴대폰 설정 → 알림 → '항공권'에서 '알림 허용'을 켠 뒤 앱을 다시 열어 주세요."
+      : "알림이 꺼져 있어요. 휴대폰 설정 → 애플리케이션 → '항공권'(안 보이면 'Chrome') → 알림을 허용한 뒤 앱을 다시 열어 주세요.";
     body.innerHTML = ""; return;
   }
   const s = await currentSub().catch(() => null);
@@ -1051,7 +1054,7 @@ async function renderPush() {
     $("#pushTest").onclick = () => pushTest();
     $("#pushOff").onclick = () => pushOff(s);
   } else {
-    sub.textContent = "목표가 아래로 내려가면 휴대폰으로 알려드려요. 매일 아침 가격을 모은 뒤에 확인해요.";
+    sub.textContent = "목표가 아래로 내려가면 휴대폰으로 알려드려요. 아래 버튼을 누르고 뜨는 창에서 '허용'을 누르면 끝이에요. 휴대폰 설정에서 따로 찾을 필요 없어요.";
     body.innerHTML = `<button class="btn btn-brand" id="pushOn"><span data-ico="bell"></span>알림 받기</button>`;
     $("#pushOn").onclick = () => pushOn();
   }
