@@ -77,6 +77,11 @@ def worker(method, path, body=None):
 
 
 DEVICES = {}
+KST = dt.timezone(dt.timedelta(hours=9))
+
+
+def kst_now():
+    return dt.datetime.now(KST)
 
 
 def month_plan(sets, settings):
@@ -354,6 +359,14 @@ def collect_live(cfg, hist, today, key, sets):
                 "out": itinerary(f),
                 "booking": [],
             }
+            # 같은 날 같은 일정을 다시 모으면 바꿔 끼우되, 이미 받아 둔 사이트·오는 편 정보는 남긴다
+            old = next((r for r in hist["records"] if r["collected"] == rec["collected"]
+                        and r["set_id"] == rec["set_id"] and r["depart"] == rec["depart"] and not r.get("source")), None)
+            if old:
+                hist["records"].remove(old)
+                for k in ("booking", "ret", "booking_page"):
+                    if old.get(k) and not rec.get(k):
+                        rec[k] = old[k]
             hist["records"].append(rec)
             if pi.get("price_history"):   # Google이 알려주는 이 일정의 과거 가격 흐름
                 hist.setdefault("google_history", {})[f"{s['key']}|{depart.isoformat()}"] = pi["price_history"]
@@ -364,7 +377,9 @@ def collect_live(cfg, hist, today, key, sets):
         if booking_today(settings, today) and best_rec and spare >= need_booking:
             spare -= need_booking
             try:
-                best_rec["booking"], out_it, ret_it, page = fetch_booking(best_params, best_flight, key, window(s.get("ret_time")))
+                booking, out_it, ret_it, page = fetch_booking(best_params, best_flight, key, window(s.get("ret_time")))
+                if booking:
+                    best_rec["booking"] = booking
                 if page:
                     best_rec["booking_page"] = page
                 if out_it:
@@ -496,7 +511,7 @@ def main():
     hist = load_json(HISTORY, {"records": [], "usage": {}})
     ALERT.unlink(missing_ok=True)
     migrate_ids(cfg, hist)
-    today = dt.date.today()
+    today = kst_now().date()   # GitHub 서버는 세계 표준시라 한국 날짜로 바꿔서 센다
 
     if args.dry_run:
         for s in cfg["sets"]:
@@ -512,9 +527,8 @@ def main():
         key = os.environ.get("SERPAPI_KEY")
         if not key:
             sys.exit("SERPAPI_KEY 환경변수가 없습니다. 샘플로 보려면 --sample 을 쓰세요.")
-        # 샘플 기록과 오늘 이미 수집한 기록은 지우고 다시 수집 (중복 방지)
-        hist["records"] = [r for r in hist["records"]
-                           if not r.get("sample") and r["collected"] != today.isoformat()]
+        # 샘플 기록은 지운다. 오늘 이미 모은 기록은 다시 모을 때 하나씩 바꿔 끼운다 (사이트 정보는 유지)
+        hist["records"] = [r for r in hist["records"] if not r.get("sample")]
         sets = all_sets(cfg)
         hist["plan"] = month_plan(sets, cfg["settings"])
         collect_live(cfg, hist, today, key, sets)
@@ -522,7 +536,7 @@ def main():
 
     hist["sets"] = [dict(s, key=set_key(s)) for s in cfg["sets"]]
     hist["settings"] = cfg["settings"]
-    hist["updated"] = dt.datetime.now().isoformat(timespec="seconds")
+    hist["updated"] = kst_now().replace(tzinfo=None).isoformat(timespec="seconds")
     save_history(hist)
 
 
