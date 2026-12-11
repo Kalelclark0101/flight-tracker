@@ -277,7 +277,7 @@ def collect_live(cfg, hist, today, key, sets):
                 print(f"  ! 사이트별 가격 조회 실패: {e}")
                 calls += 1
     usage[month] = usage.get(month, 0) + calls
-    print(f"API 호출 {calls}회 (이번 달 누적 {usage[month]}/{quota})")
+    print(f"API 호출 {calls}회 (이번 달 누적 {usage[month]}/{settings.get('monthly_quota', 250)})")
 
 
 # ---------------------------------------------------------------- 목표가 알림
