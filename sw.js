@@ -1,5 +1,5 @@
 // 앱 설치용 서비스 워커: 화면 파일은 저장해 두고, 가격 데이터는 항상 새로 받아온다.
-const CACHE = "flight-tracker-v9";
+const CACHE = "flight-tracker-v10";
 const SHELL = ["./", "index.html", "manifest.json", "vendor/chart.umd.js", "vendor/icons.js", "vendor/airports.js",
   "vendor/fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png"];
 const FRESH = ["data/history.js", "routes.json"];
@@ -14,7 +14,7 @@ self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/api/")) return;
   const fresh = FRESH.some(f => url.pathname.endsWith(f)) || e.request.mode === "navigate";
   if (fresh) {   // 네트워크 먼저, 안 되면 저장본
-    e.respondWith(fetch(e.request).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
+    e.respondWith(fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
       .catch(() => caches.match(e.request).then(r => r || caches.match("index.html"))));
   } else {       // 저장본 먼저, 뒤에서 새로 받아 둠
     e.respondWith(caches.match(e.request).then(hit => {

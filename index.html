@@ -1030,8 +1030,12 @@ async function currentSub() {
   const reg = await navigator.serviceWorker.getRegistration();
   return reg ? reg.pushManager.getSubscription() : null;
 }
+let cardLogged = false;
 async function renderPush() {
   const sub = $("#pushSub"), body = $("#pushBody");
+  if (!cardLogged) { cardLogged = true; const st = !pushReady() ? "지원 안 됨" : Notification.permission;
+    const s = pushReady() ? await currentSub().catch(e => "오류 " + e.name) : null;
+    diag(`카드 열림: ${st}, 구독 ${s ? "있음" : "없음"}, push ${"PushManager" in window}, https ${location.protocol}`); }
   if (!pushReady()) {
     sub.textContent = IOS && !STANDALONE()
       ? (STANDALONE() ? "이 iPhone·iPad는 알림을 받을 수 없어요. 설정 → 일반 → 소프트웨어 업데이트에서 iOS 16.4 이상으로 올려 주세요."
@@ -1070,7 +1074,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v9" };
+    sw: !!navigator.serviceWorker?.controller, v: "v10" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
@@ -1194,7 +1198,11 @@ function splash() {
     if (r.ok) { const cfg = await r.json(); defaults = cfg.sets; if (!API) SETTINGS = cfg.settings; }
   } catch (e) { /* file:// 로 연 경우에는 수집 기록에 저장된 세트를 쓴다 */ }
   await loadMySets(defaults.map(({ id, key, ...s }) => s));
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    const hadSW = !!navigator.serviceWorker.controller;   // 새 버전이 올라오면 한 번 새로고침해서 바로 보이게
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !sessionStorage.getItem("swReload")) { sessionStorage.setItem("swReload", "1"); location.reload(); } });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+  }
   if (!SETTINGS.monthly_quota) SETTINGS = { currency: "KRW", hl: "ko", gl: "kr", dates_per_set: 1, fetch_booking: true, booking_every_days: 3, monthly_quota: 250, ...SETTINGS };
   const fromHash = () => { const v = location.hash.slice(1); return ["home", "trend", "depart", "settings"].includes(v) ? v : "home"; };
   addEventListener("hashchange", () => fromHash() !== current && go(fromHash()));
