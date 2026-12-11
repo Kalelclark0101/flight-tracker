@@ -4,7 +4,7 @@
 //   수집이 끝나면 받은 가격으로 각자의 목표가를 확인해 휴대폰 알림을 보낸다.
 // GitHub Actions만 /internal/* 을 쓸 수 있다 (GitHub이 서명한 OIDC 토큰으로 확인).
 
-const MAX_SETS = 5, MAX_DEVICES = 5, MAX_INBOX = 20;
+const MAX_SETS = 5, MAX_DEVICES = 5, MAX_INBOX = 20, ACTIVE_DAYS = 30;
 const ID_RE = /^[a-f0-9]{32}$/;
 
 export default {
@@ -30,13 +30,16 @@ async function route(req, env) {
     if (!ID_RE.test(id)) throw err(400, "기기 코드가 올바르지 않아요.");
     if (p.length === 2 && m === "GET") {
       const prof = await getProfile(env, id);
-      return prof ? json(publicProfile(prof)) : json({ error: "not found" }, 404);
+      if (!prof) return json({ error: "not found" }, 404);
+      if (prof.seen !== today()) { prof.seen = today(); await putProfile(env, id, prof); }   // 마지막으로 앱을 연 날 (하루 한 번만 기록)
+      return json(publicProfile(prof));
     }
     if (p.length === 2 && m === "PUT") {
       const body = await req.json();
       const prof = (await getProfile(env, id)) || { created: today(), subs: [], alerts: {} };
       prof.sets = cleanSets(body.sets);
       prof.updated = new Date().toISOString();
+      prof.seen = today();
       await putProfile(env, id, prof);
       return json(publicProfile(prof));
     }
@@ -86,10 +89,15 @@ async function route(req, env) {
   if (p[0] === "internal") {
     await verifyGitHub(req, env);
     if (p[1] === "sets" && m === "GET") {
-      const all = {};
-      for (const [, prof] of await allProfiles(env))
+      // 30일 넘게 앱을 열지 않은 기기의 세트는 빼서 조회 횟수를 아낀다 (다시 열면 다음 수집부터 포함)
+      const all = {}, cutoff = new Date(Date.now() - ACTIVE_DAYS * 864e5).toISOString().slice(0, 10);
+      let active = 0, idle = 0;
+      for (const [, prof] of await allProfiles(env)) {
+        if ((prof.seen || prof.updated || prof.created || "").slice(0, 10) < cutoff) { idle++; continue; }
+        active++;
         for (const s of prof.sets || []) all[setKey(s)] = { key: setKey(s), ...pick(s), users: (all[setKey(s)]?.users || 0) + 1 };
-      return json({ sets: Object.values(all) });
+      }
+      return json({ sets: Object.values(all), devices: active, idle });
     }
     if (p[1] === "notify" && m === "POST") {
       const { date, prices } = await req.json();

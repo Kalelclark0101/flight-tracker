@@ -82,9 +82,11 @@ def all_sets(cfg):
     for s in cfg["sets"]:
         out[set_key(s)] = dict(s, key=set_key(s))
     try:
-        for s in worker("GET", "/internal/sets")["sets"]:
+        res = worker("GET", "/internal/sets")
+        for s in res["sets"]:
             out.setdefault(s["key"], dict(s, name=s["key"]))
-        print(f"세트 {len(out)}개 (친구들 세트 포함)")
+        print(f"세트 {len(out)}개 (친구들 세트 포함) · 기기 {res.get('devices', '?')}대"
+              + (f", 30일 넘게 안 연 기기 {res['idle']}대는 뺌" if res.get("idle") else ""))
     except Exception as e:  # noqa: BLE001
         print(f"  ! 서버에서 세트를 못 받아 기본 세트만 모아요: {e}")
     return list(out.values())
