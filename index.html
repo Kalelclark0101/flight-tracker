@@ -260,6 +260,10 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
 @keyframes fly { from { transform:translate(-150px,40px); opacity:0; } 30% { opacity:1; } }
 #splash .t { font-size:26px; font-weight:300; line-height:1.4; }
 #splash .t em { font-style:normal; color:var(--coral-500); }
+#splash .maker { position:absolute; left:0; right:0; bottom:calc(32px + env(safe-area-inset-bottom)); text-align:center;
+  font-size:12px; letter-spacing:.08em; color:var(--text-faint); animation:scene-last 1s var(--ease) .4s both; }
+#splash .maker span { color:var(--text-muted); font-weight:500; }
+.credit { text-align:center; font-size:11px; letter-spacing:.06em; color:var(--text-faint); margin:8px 0 0; }
 #splash .skip { position:absolute; right:16px; top:calc(16px + env(safe-area-inset-top)); }
 
 @media (prefers-reduced-motion: reduce) {
@@ -280,6 +284,7 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
   <div class="scene s2"><div class="t">매일 항공권 가격을<br>모아서</div></div>
   <div class="scene s3"><div class="t">가장 <em>싼 때</em>를<br>알려드려요</div></div>
   <button class="btn btn-secondary btn-sm skip" id="skip">건너뛰기</button>
+  <div class="maker">Made by <span>KalEl</span></div>
 </div>
 
 <nav class="nav" aria-label="메뉴">
@@ -393,6 +398,7 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
         </div>
         <pre class="log" id="log" hidden></pre>
       </div>
+      <p class="credit">Made by KalEl</p>
     </div>
   </section>
 </main>
