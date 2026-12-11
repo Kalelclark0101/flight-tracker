@@ -1,0 +1,216 @@
+// 항공권 가격 추적 — Cloudflare Worker
+// - 사람마다(기기 코드마다) 자기 세트·목표가·알림 받을 기기를 저장한다.
+// - 매일 수집하는 GitHub Actions에 모든 사람의 세트를 알려주고(같은 세트는 하나로),
+//   수집이 끝나면 받은 가격으로 각자의 목표가를 확인해 휴대폰 알림을 보낸다.
+// GitHub Actions만 /internal/* 을 쓸 수 있다 (GitHub이 서명한 OIDC 토큰으로 확인).
+
+const MAX_SETS = 5, MAX_DEVICES = 5, MAX_INBOX = 20;
+const ID_RE = /^[a-f0-9]{32}$/;
+
+export default {
+  async fetch(req, env) {
+    const cors = corsHeaders(req, env);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    try {
+      const res = await route(req, env);
+      for (const [k, v] of Object.entries(cors)) res.headers.set(k, v);
+      return res;
+    } catch (e) {
+      const status = e.status || 500;
+      return json({ error: status === 500 ? "서버에 문제가 생겼어요. 잠시 뒤 다시 해 주세요." : e.message }, status, cors);
+    }
+  },
+};
+
+async function route(req, env) {
+  const url = new URL(req.url), p = url.pathname.split("/").filter(Boolean), m = req.method;
+
+  if (p[0] === "profile" && p[1]) {
+    const id = p[1];
+    if (!ID_RE.test(id)) throw err(400, "기기 코드가 올바르지 않아요.");
+    if (p.length === 2 && m === "GET") {
+      const prof = await getProfile(env, id);
+      return prof ? json(publicProfile(prof)) : json({ error: "not found" }, 404);
+    }
+    if (p.length === 2 && m === "PUT") {
+      const body = await req.json();
+      const prof = (await getProfile(env, id)) || { created: today(), subs: [], alerts: {} };
+      prof.sets = cleanSets(body.sets);
+      prof.updated = new Date().toISOString();
+      await putProfile(env, id, prof);
+      return json(publicProfile(prof));
+    }
+    if (p[2] === "push" && m === "PUT") {
+      const { subscription } = await req.json();
+      if (!subscription || !/^https:\/\//.test(subscription.endpoint || "")) throw err(400, "알림 정보가 올바르지 않아요.");
+      const prof = (await getProfile(env, id)) || { created: today(), sets: [], subs: [], alerts: {} };
+      prof.subs = [subscription.endpoint, ...(prof.subs || []).filter(e => e !== subscription.endpoint)].slice(0, MAX_DEVICES);
+      await putProfile(env, id, prof);
+      await env.KV.put("ep:" + await sha(subscription.endpoint), id);
+      return json({ ok: true, devices: prof.subs.length });
+    }
+    if (p[2] === "push" && m === "DELETE") {
+      const { endpoint } = await req.json();
+      const prof = await getProfile(env, id);
+      if (prof) { prof.subs = (prof.subs || []).filter(e => e !== endpoint); await putProfile(env, id, prof); }
+      if (endpoint) await env.KV.delete("ep:" + await sha(endpoint));
+      return json({ ok: true });
+    }
+    if (p[2] === "test" && m === "POST") {
+      const prof = await getProfile(env, id);
+      if (!prof || !(prof.subs || []).length) throw err(400, "먼저 '알림 받기'를 켜 주세요.");
+      const sent = await notify(env, id, prof, { title: "✈️ 알림이 잘 와요", body: "목표가 아래로 내려가면 이렇게 알려드릴게요.", url: "./#home" });
+      await putProfile(env, id, prof);
+      return json({ ok: sent > 0, sent });
+    }
+  }
+
+  // 서비스 워커가 알림을 받으면 내용을 가지러 온다 (알림 자체에는 내용을 싣지 않음)
+  if (p[0] === "inbox" && m === "GET") {
+    const ep = url.searchParams.get("endpoint") || "";
+    const id = ep && await env.KV.get("ep:" + await sha(ep));
+    if (!id) return json({ messages: [] });
+    const box = JSON.parse((await env.KV.get("inbox:" + id)) || "[]");
+    const fresh = box.filter(x => !x.read && Date.now() - x.at < 3 * 864e5);
+    if (fresh.length) await env.KV.put("inbox:" + id, JSON.stringify(box.map(x => ({ ...x, read: true }))));
+    return json({ messages: fresh });
+  }
+
+  if (p[0] === "internal") {
+    await verifyGitHub(req, env);
+    if (p[1] === "sets" && m === "GET") {
+      const all = {};
+      for (const [, prof] of await allProfiles(env))
+        for (const s of prof.sets || []) all[setKey(s)] = { key: setKey(s), ...pick(s), users: (all[setKey(s)]?.users || 0) + 1 };
+      return json({ sets: Object.values(all) });
+    }
+    if (p[1] === "notify" && m === "POST") {
+      const { date, prices } = await req.json();
+      let sent = 0, users = 0;
+      for (const [id, prof] of await allProfiles(env)) {
+        const lines = [], before = JSON.stringify(prof.alerts || {});
+        prof.alerts ||= {};
+        for (const s of prof.sets || []) {
+          const k = setKey(s), hit = prices[k], target = +s.target_price || 0, st = prof.alerts[k] || {};
+          if (!hit || !target) continue;
+          if (hit.price > target) { prof.alerts[k] = { ...st, below: false }; continue; }
+          if (st.below && hit.price > (st.price || 0) * 0.97) continue;   // 이미 알렸고 더 싸지지 않았으면 조용히
+          prof.alerts[k] = { below: true, price: hit.price, date };
+          lines.push(`${s.name} ${won(hit.price)} (목표 ${won(target)})`);
+        }
+        if (!lines.length) { if (JSON.stringify(prof.alerts) !== before) await putProfile(env, id, prof); continue; }
+        users++;
+        sent += await notify(env, id, prof, {
+          title: lines.length > 1 ? `🔔 목표가 도달 ${lines.length}건` : "🔔 목표가 도달",
+          body: lines.join("\n"), url: "./#home" });
+        await putProfile(env, id, prof);
+      }
+      return json({ ok: true, users, sent });
+    }
+  }
+  return json({ error: "not found" }, 404);
+}
+
+// ---------------------------------------------------------------- 저장
+async function getProfile(env, id) { const v = await env.KV.get("p:" + id); return v && JSON.parse(v); }
+async function putProfile(env, id, prof) { await env.KV.put("p:" + id, JSON.stringify(prof)); }
+async function allProfiles(env) {
+  const out = []; let cursor;
+  do {
+    const r = await env.KV.list({ prefix: "p:", cursor });
+    for (const k of r.keys) { const v = await env.KV.get(k.name); if (v) out.push([k.name.slice(2), JSON.parse(v)]); }
+    cursor = r.list_complete ? null : r.cursor;
+  } while (cursor);
+  return out;
+}
+const publicProfile = prof => ({ sets: prof.sets || [], devices: (prof.subs || []).length, updated: prof.updated });
+const FIELDS = ["origin", "destination", "depart_from", "depart_to", "trip_days", "travel_class", "adults"];
+const pick = s => Object.fromEntries(FIELDS.map(f => [f, s[f]]));
+// 같은 노선·날짜·좌석·인원이면 같은 세트 (수집은 한 번만)
+const setKey = s => FIELDS.map(f => s[f]).join("-");
+function cleanSets(sets) {
+  if (!Array.isArray(sets)) throw err(400, "세트 정보가 올바르지 않아요.");
+  if (sets.length > MAX_SETS) throw err(400, `세트는 한 사람당 ${MAX_SETS}개까지 만들 수 있어요.`);
+  return sets.map(s => {
+    const c = {
+      name: String(s.name || "").slice(0, 30),
+      origin: String(s.origin || "").toUpperCase(), destination: String(s.destination || "").toUpperCase(),
+      depart_from: String(s.depart_from || ""), depart_to: String(s.depart_to || s.depart_from || ""),
+      trip_days: Math.max(0, Math.min(60, parseInt(s.trip_days) || 0)),
+      travel_class: [1, 2, 3, 4].includes(+s.travel_class) ? +s.travel_class : 1,
+      adults: Math.max(1, Math.min(9, parseInt(s.adults) || 1)),
+      target_price: Math.max(0, parseInt(s.target_price) || 0),
+    };
+    if (!c.name || !/^[A-Z]{3}$/.test(c.origin) || !/^[A-Z]{3}$/.test(c.destination) || c.origin === c.destination)
+      throw err(400, "세트 이름과 출발·도착 도시를 확인해 주세요.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(c.depart_from) || !/^\d{4}-\d{2}-\d{2}$/.test(c.depart_to) || c.depart_to < c.depart_from)
+      throw err(400, "가는 날을 확인해 주세요.");
+    return c;
+  });
+}
+
+// ---------------------------------------------------------------- 휴대폰 알림 (Web Push, 내용 없이 깨우기만)
+async function notify(env, id, prof, msg) {
+  const box = JSON.parse((await env.KV.get("inbox:" + id)) || "[]");
+  box.unshift({ ...msg, at: Date.now(), read: false });
+  await env.KV.put("inbox:" + id, JSON.stringify(box.slice(0, MAX_INBOX)));
+  let sent = 0;
+  const keep = [];
+  for (const ep of prof.subs || []) {
+    const r = await sendPush(env, ep);
+    if (r.status === 404 || r.status === 410) { await env.KV.delete("ep:" + await sha(ep)); continue; }   // 알림을 끈 기기
+    keep.push(ep);
+    if (r.ok) sent++;
+  }
+  prof.subs = keep;
+  return sent;
+}
+async function sendPush(env, endpoint) {
+  const aud = new URL(endpoint).origin;
+  const jwt = await vapidJWT(env, aud);
+  return fetch(endpoint, { method: "POST", headers: {
+    TTL: "86400", Urgency: "high", "Content-Length": "0",
+    Authorization: `vapid t=${jwt}, k=${env.VAPID_PUBLIC}` } });
+}
+let vapidKey;
+async function vapidJWT(env, aud) {
+  vapidKey ||= await crypto.subtle.importKey("jwk", JSON.parse(env.VAPID_PRIVATE_JWK), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o)));
+  const data = enc({ typ: "JWT", alg: "ES256" }) + "." + enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: env.CONTACT });
+  const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, vapidKey, new TextEncoder().encode(data));
+  return data + "." + b64u(new Uint8Array(sig));
+}
+
+// ---------------------------------------------------------------- GitHub Actions 확인 (OIDC)
+let jwks, jwksAt = 0;
+async function verifyGitHub(req, env) {
+  const tok = (req.headers.get("Authorization") || "").replace(/^Bearer /, "");
+  const [h, pl, sg] = tok.split(".");
+  if (!sg) throw err(401, "unauthorized");
+  const head = JSON.parse(new TextDecoder().decode(unb64u(h))), body = JSON.parse(new TextDecoder().decode(unb64u(pl)));
+  if (!jwks || Date.now() - jwksAt > 3600e3) {
+    jwks = (await (await fetch("https://token.actions.githubusercontent.com/.well-known/jwks")).json()).keys; jwksAt = Date.now();
+  }
+  const jwk = jwks.find(k => k.kid === head.kid);
+  if (!jwk || head.alg !== "RS256") throw err(401, "unauthorized");
+  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, unb64u(sg), new TextEncoder().encode(h + "." + pl));
+  const now = Date.now() / 1000;
+  if (!ok || body.iss !== "https://token.actions.githubusercontent.com" || body.aud !== "flight-tracker"
+      || body.repository !== env.REPO || body.exp < now) throw err(401, "unauthorized");
+}
+
+// ---------------------------------------------------------------- 도우미
+function corsHeaders(req, env) {
+  const o = req.headers.get("Origin") || "";
+  const ok = env.ALLOWED_ORIGINS.split(",").includes(o) || /^http:\/\/localhost:\d+$/.test(o);
+  return { "Access-Control-Allow-Origin": ok ? o : env.ALLOWED_ORIGINS.split(",")[0],
+    "Access-Control-Allow-Methods": "GET,PUT,POST,DELETE,OPTIONS", "Access-Control-Allow-Headers": "Content-Type", Vary: "Origin" };
+}
+const json = (o, status = 200, headers = {}) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
+const err = (status, message) => Object.assign(new Error(message), { status });
+const today = () => new Date().toISOString().slice(0, 10);
+const won = n => Number(n).toLocaleString("ko-KR") + "원";
+const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function sha(s) { return b64u(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))); }

@@ -26,6 +26,74 @@ HISTORY_JS = ROOT / "data" / "history.js"
 ALERT = ROOT / "alert.md"          # 목표가 알림 내용 (GitHub Actions가 이슈로 올림, 저장소에는 커밋하지 않음)
 CLASSES = {1: "이코노미", 2: "프리미엄 이코노미", 3: "비즈니스", 4: "퍼스트"}
 API = "https://serpapi.com/search.json"
+WORKER = os.environ.get("WORKER_URL", "https://flight-tracker.kalel-flights.workers.dev")
+FIELDS = ["origin", "destination", "depart_from", "depart_to", "trip_days", "travel_class", "adults"]
+
+
+def set_key(s):
+    """같은 노선·날짜·좌석·인원이면 같은 세트. 앱·서버와 같은 규칙."""
+    s = dict(s, depart_to=s.get("depart_to") or s["depart_from"],
+             trip_days=int(s.get("trip_days") or 0), travel_class=int(s.get("travel_class") or 1),
+             adults=int(s.get("adults") or 1))
+    return "-".join(str(s[f]) for f in FIELDS)
+
+
+# ---------------------------------------------------------------- 서버(Cloudflare Worker)와 주고받기
+
+def github_oidc():
+    """GitHub Actions 안에서만: GitHub이 서명한 토큰으로 서버에 이 저장소임을 증명한다."""
+    url, tok = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"), os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN")
+    if not url or not tok:
+        return None
+    req = urllib.request.Request(url + "&audience=flight-tracker", headers={"Authorization": "Bearer " + tok})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())["value"]
+
+
+def worker(method, path, body=None):
+    tok = github_oidc()
+    if not tok:
+        raise RuntimeError("GitHub Actions 밖에서는 서버의 세트 목록을 받을 수 없어요")
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(WORKER + path, data=data, method=method, headers={
+        "Authorization": "Bearer " + tok, "Content-Type": "application/json", "User-Agent": "flight-tracker-collector"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())
+
+
+def all_sets(cfg):
+    """기본 세트(routes.json) + 모든 사람의 세트를 합쳐 중복 없이."""
+    out = {}
+    for s in cfg["sets"]:
+        out[set_key(s)] = dict(s, key=set_key(s))
+    try:
+        for s in worker("GET", "/internal/sets")["sets"]:
+            out.setdefault(s["key"], dict(s, name=s["key"]))
+        print(f"세트 {len(out)}개 (친구들 세트 포함)")
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 서버에서 세트를 못 받아 기본 세트만 모아요: {e}")
+    return list(out.values())
+
+
+def budget_sets(sets, settings, hist, today):
+    """SerpApi 월 한도를 넘지 않게: 오늘 쓸 수 있는 만큼만, 오래 안 모은 세트부터."""
+    month = today.strftime("%Y-%m")
+    used = hist.get("usage", {}).get(month, 0)
+    quota = settings.get("monthly_quota", 250)
+    next_month = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
+    days_left = (next_month - today).days
+    allow = max(0, (quota - used) // days_left)
+    per = max(1, settings.get("dates_per_set", 1))
+    if len(sets) * per <= allow:
+        return sets, allow - len(sets) * per
+    last = {}
+    for r in hist["records"]:
+        if r.get("source") != "google":
+            last[r["set_id"]] = max(last.get(r["set_id"], ""), r["collected"])
+    order = sorted(sets, key=lambda s: last.get(s["key"], ""))
+    chosen = order[: allow // per]
+    print(f"  · 이번 달 남은 한도 때문에 오늘은 {len(chosen)}/{len(sets)}개 세트만 모아요")
+    return chosen, 0
 
 
 def load_json(path, default):
@@ -153,14 +221,11 @@ def fetch_booking(params, best, key):
     return out
 
 
-def collect_live(cfg, hist, today, key):
-    settings, sets = cfg["settings"], cfg["sets"]
+def collect_live(cfg, hist, today, key, sets):
+    settings = cfg["settings"]
     month = today.strftime("%Y-%m")
     usage = hist.setdefault("usage", {})
-    need = calls_needed(settings, sets, today)
-    quota = settings.get("monthly_quota", 250)
-    if usage.get(month, 0) + need > quota:
-        sys.exit(f"이번 달 사용량 {usage.get(month, 0)}회 + 오늘 {need}회가 한도 {quota}회를 넘어 중단합니다.")
+    sets, spare = budget_sets(sets, settings, hist, today)
 
     calls = 0
     for s in sets:
@@ -182,7 +247,7 @@ def collect_live(cfg, hist, today, key):
             ret = return_date(s, depart)
             rec = {
                 "collected": today.isoformat(),
-                "set_id": s["id"],
+                "set_id": s["key"],
                 "depart": depart.isoformat(),
                 "return": ret.isoformat() if ret else None,
                 "price": f["price"],
@@ -195,11 +260,13 @@ def collect_live(cfg, hist, today, key):
             }
             hist["records"].append(rec)
             if pi.get("price_history"):   # Google이 알려주는 이 일정의 과거 가격 흐름
-                hist.setdefault("google_history", {})[f"{s['id']}|{depart.isoformat()}"] = pi["price_history"]
+                hist.setdefault("google_history", {})[f"{s['key']}|{depart.isoformat()}"] = pi["price_history"]
             print(f"  + {s['name']} {depart}: {f['price']:,} ({rec['airline']})")
             if best_rec is None or rec["price"] < best_rec["price"]:
                 best_rec, best_params, best_flight = rec, params, f
-        if booking_today(settings, today) and best_rec:
+        need_booking = 2 if int(s.get("trip_days") or 0) > 0 else 1
+        if booking_today(settings, today) and best_rec and spare >= need_booking:
+            spare -= need_booking
             try:
                 best_rec["booking"] = fetch_booking(best_params, best_flight, key)
                 calls += 2 if best_flight.get("departure_token") else 1
@@ -214,6 +281,21 @@ def collect_live(cfg, hist, today, key):
 
 
 # ---------------------------------------------------------------- 목표가 알림
+
+def send_prices(hist, today):
+    prices = {}
+    for r in hist["records"]:
+        if r["collected"] == today.isoformat() and r.get("source") != "google":
+            if r["set_id"] not in prices or r["price"] < prices[r["set_id"]]["price"]:
+                prices[r["set_id"]] = {"price": r["price"], "depart": r["depart"], "airline": r["airline"]}
+    if not prices:
+        return
+    try:
+        res = worker("POST", "/internal/notify", {"date": today.isoformat(), "prices": prices})
+        print(f"🔔 알림: {res.get('users', 0)}명에게 {res.get('sent', 0)}건 보냄")
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 알림을 보내지 못했어요: {e}")
+
 
 def check_alerts(cfg, hist, today, app_url=""):
     """오늘 최저가가 목표가 이하로 내려간 세트를 찾아 alert.md 로 남긴다.
@@ -288,6 +370,18 @@ def collect_sample(cfg, hist, today, days=60):
     print(f"샘플 데이터 {len(hist['records'])}건 생성")
 
 
+def migrate_ids(cfg, hist):
+    ids = {s["id"]: set_key(s) for s in cfg["sets"] if s.get("id")}
+    for r in hist["records"]:
+        if r["set_id"] in ids:
+            r["set_id"] = ids[r["set_id"]]
+    gh = hist.get("google_history", {})
+    for k in list(gh):
+        sid, _, d = k.partition("|")
+        if sid in ids:
+            gh[ids[sid] + "|" + d] = gh.pop(k)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true", help="샘플 데이터 생성")
@@ -299,6 +393,7 @@ def main():
         sys.exit("routes.json 이 없습니다.")
     hist = load_json(HISTORY, {"records": [], "usage": {}})
     ALERT.unlink(missing_ok=True)
+    migrate_ids(cfg, hist)
     today = dt.date.today()
 
     if args.dry_run:
@@ -318,10 +413,10 @@ def main():
         # 샘플 기록과 오늘 이미 수집한 기록은 지우고 다시 수집 (중복 방지)
         hist["records"] = [r for r in hist["records"]
                            if not r.get("sample") and r["collected"] != today.isoformat()]
-        collect_live(cfg, hist, today, key)
-        check_alerts(cfg, hist, today, os.environ.get("APP_URL", ""))
+        collect_live(cfg, hist, today, key, all_sets(cfg))
+        send_prices(hist, today)
 
-    hist["sets"] = cfg["sets"]
+    hist["sets"] = [dict(s, key=set_key(s)) for s in cfg["sets"]]
     hist["settings"] = cfg["settings"]
     hist["updated"] = dt.datetime.now().isoformat(timespec="seconds")
     save_history(hist)

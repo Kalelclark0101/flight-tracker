@@ -1,5 +1,5 @@
 // 앱 설치용 서비스 워커: 화면 파일은 저장해 두고, 가격 데이터는 항상 새로 받아온다.
-const CACHE = "flight-tracker-v4";
+const CACHE = "flight-tracker-v5";
 const SHELL = ["./", "index.html", "manifest.json", "vendor/chart.umd.js", "vendor/icons.js", "vendor/airports.js",
   "vendor/fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png"];
 const FRESH = ["data/history.js", "routes.json"];
@@ -22,4 +22,31 @@ self.addEventListener("fetch", e => {
       return hit || net;
     }));
   }
+});
+
+// ---------- 휴대폰 알림: 서버가 깨우면 받은편지함에서 내용을 가져와 보여 준다
+const WORKER = "https://flight-tracker.kalel-flights.workers.dev";
+self.addEventListener("push", e => {
+  e.waitUntil((async () => {
+    let msgs = [];
+    try {
+      const sub = await self.registration.pushManager.getSubscription();
+      const r = await fetch(`${WORKER}/inbox?endpoint=${encodeURIComponent(sub ? sub.endpoint : "")}`, { cache: "no-store" });
+      msgs = (await r.json()).messages || [];
+    } catch (err) { /* 내용을 못 가져와도 알림은 띄운다 */ }
+    if (!msgs.length) msgs = [{ title: "✈️ 항공권 가격 소식", body: "앱을 열어 오늘 가격을 확인해 보세요.", url: "./#home" }];
+    await Promise.all(msgs.slice(0, 3).map((m, i) => self.registration.showNotification(m.title, {
+      body: m.body, icon: "icons/icon-192.png", badge: "icons/favicon-32.png",
+      tag: "ft-" + (m.at || Date.now()) + "-" + i, data: { url: m.url || "./#home" },
+    })));
+  })());
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = new URL(e.notification.data?.url || "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    const win = list.find(c => c.url.startsWith(self.registration.scope));
+    if (win) return win.focus().then(w => w && w.navigate ? w.navigate(url) : w);
+    return self.clients.openWindow(url);
+  }));
 });
