@@ -148,6 +148,8 @@ function cleanSets(sets) {
       adults: Math.max(1, Math.min(9, parseInt(s.adults) || 1)),
       target_price: Math.max(0, parseInt(s.target_price) || 0),
     };
+    // 입력한 '가는 날'은 그대로 둔다 (비교 기간 안이어야 함)
+    c.go = /^\d{4}-\d{2}-\d{2}$/.test(s.go || "") && s.go >= c.depart_from && s.go <= c.depart_to ? s.go : c.depart_from;
     if (!c.name || !/^[A-Z]{3}$/.test(c.origin) || !/^[A-Z]{3}$/.test(c.destination) || c.origin === c.destination)
       throw err(400, "세트 이름과 출발·도착 도시를 확인해 주세요.");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(c.depart_from) || !/^\d{4}-\d{2}-\d{2}$/.test(c.depart_to) || c.depart_to < c.depart_from)
