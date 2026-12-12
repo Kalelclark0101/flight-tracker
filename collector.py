@@ -397,7 +397,7 @@ def collect_live(cfg, hist, today, key, sets):
     print(f"API 호출 {calls}회 (이번 달 누적 {usage[month]}/{settings.get('monthly_quota', 250)})")
 
 
-# ---------------------------------------------------------------- 목표가 알림
+# ---------------------------------------------------------------- 아침 요약 · 목표가 알림 (보내기는 Worker가 8시에)
 
 def send_prices(hist, today):
     prices = {}
@@ -407,9 +407,18 @@ def send_prices(hist, today):
                 prices[r["set_id"]] = {"price": r["price"], "depart": r["depart"], "airline": r["airline"]}
     if not prices:
         return
+    # 전날(오늘 전 가장 최근 조회일)의 최저가를 함께 보내 '어제보다 얼마' 를 알림에 쓴다
+    for sid, p in prices.items():
+        before = [r for r in hist["records"] if r["set_id"] == sid and r["collected"] < today.isoformat() and r.get("source") != "google"]
+        if before:
+            last = max(r["collected"] for r in before)
+            p["prev"] = min(r["price"] for r in before if r["collected"] == last)
     try:
         res = worker("POST", "/internal/notify", {"date": today.isoformat(), "prices": prices})
-        print(f"🔔 알림: {res.get('users', 0)}명에게 {res.get('sent', 0)}건 보냄")
+        if res.get("waiting"):
+            print("🔔 아침 요약 알림은 오전 8시에 보내요")
+        else:
+            print(f"🔔 알림: {res.get('users', 0)}명에게 {res.get('sent', 0)}건 보냄")
     except Exception as e:  # noqa: BLE001
         print(f"  ! 알림을 보내지 못했어요: {e}")
 

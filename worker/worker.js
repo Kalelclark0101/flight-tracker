@@ -1,7 +1,8 @@
 // 항공권 가격 추적 — Cloudflare Worker
 // - 사람마다(기기 코드마다) 자기 세트·목표가·알림 받을 기기를 저장한다.
 // - 매일 수집하는 GitHub Actions에 모든 사람의 세트를 알려주고(같은 세트는 하나로),
-//   수집이 끝나면 받은 가격으로 각자의 목표가를 확인해 휴대폰 알림을 보낸다.
+//   수집이 끝나면 받은 가격을 저장해 두고, 매일 아침 8시(한국 시간)에 세트별 시세 요약과
+//   목표가 도달 소식을 휴대폰 알림 하나로 보낸다. (수집이 8시보다 늦으면 끝나는 즉시 보냄)
 // GitHub Actions만 /internal/* 을 쓸 수 있다 (GitHub이 서명한 OIDC 토큰으로 확인).
 
 const MAX_SETS = 5, MAX_DEVICES = 5, MAX_INBOX = 20, ACTIVE_DAYS = 30;
@@ -20,6 +21,8 @@ export default {
       return json({ error: status === 500 ? "서버에 문제가 생겼어요. 잠시 뒤 다시 해 주세요." : e.message }, status, cors);
     }
   },
+  // 매일 23:00 UTC = 한국 시간 아침 8시
+  async scheduled(event, env, ctx) { ctx.waitUntil(sendDailyIfReady(env)); },
 };
 
 async function route(req, env) {
@@ -66,10 +69,18 @@ async function route(req, env) {
       await env.KV.put("diag:" + id, JSON.stringify(box.slice(0, 10)), { expirationTtl: 7 * 86400 });
       return json({ ok: true });
     }
+    if (p[2] === "daily" && m === "PUT") {   // 매일 아침 요약 알림 켜기/끄기 (목표가 알림은 그대로)
+      const { on } = await req.json();
+      const prof = await getProfile(env, id);
+      if (!prof) throw err(404, "기기 정보를 찾지 못했어요.");
+      prof.daily = !!on;
+      await putProfile(env, id, prof);
+      return json(publicProfile(prof));
+    }
     if (p[2] === "test" && m === "POST") {
       const prof = await getProfile(env, id);
       if (!prof || !(prof.subs || []).length) throw err(400, "먼저 '알림 받기'를 켜 주세요.");
-      const sent = await notify(env, id, prof, { title: "✈️ 알림이 잘 와요", body: "목표가 아래로 내려가면 이렇게 알려드릴게요.", url: "./#home" });
+      const sent = await notify(env, id, prof, { title: "✈️ 알림이 잘 와요", body: "매일 아침 8시에 오늘 시세를, 목표가 아래로 내려가면 그 소식도 이렇게 알려드릴게요.", url: "./#home" });
       await putProfile(env, id, prof);
       return json({ ok: sent > 0, sent });
     }
@@ -100,30 +111,65 @@ async function route(req, env) {
       return json({ sets: Object.values(all), devices: active, idle });
     }
     if (p[1] === "notify" && m === "POST") {
+      // 수집 결과를 저장만 하고, 아침 8시가 지났으면 바로 보낸다
       const { date, prices } = await req.json();
-      let sent = 0, users = 0;
-      for (const [id, prof] of await allProfiles(env)) {
-        const lines = [], before = JSON.stringify(prof.alerts || {});
-        prof.alerts ||= {};
-        for (const s of prof.sets || []) {
-          const k = setKey(s), hit = prices[k], target = +s.target_price || 0, st = prof.alerts[k] || {};
-          if (!hit || !target) continue;
-          if (hit.price > target) { prof.alerts[k] = { ...st, below: false }; continue; }
-          if (st.below && hit.price > (st.price || 0) * 0.97) continue;   // 이미 알렸고 더 싸지지 않았으면 조용히
-          prof.alerts[k] = { below: true, price: hit.price, date };
-          lines.push(`${s.name} ${won(hit.price)} (목표 ${won(target)})`);
-        }
-        if (!lines.length) { if (JSON.stringify(prof.alerts) !== before) await putProfile(env, id, prof); continue; }
-        users++;
-        sent += await notify(env, id, prof, {
-          title: lines.length > 1 ? `🔔 목표가 도달 ${lines.length}건` : "🔔 목표가 도달",
-          body: lines.join("\n"), url: "./#home" });
-        await putProfile(env, id, prof);
-      }
-      return json({ ok: true, users, sent });
+      const prevDaily = JSON.parse((await env.KV.get("daily")) || "null");
+      const sent = prevDaily && prevDaily.date === date && prevDaily.sent;
+      await env.KV.put("daily", JSON.stringify({ date, prices, sent: !!sent }));
+      if (sent) return json({ ok: true, waiting: false, users: 0, sent: 0, note: "오늘 요약은 이미 보냈어요" });
+      if (kstHour() >= 8 && date === kstToday()) return json({ ok: true, ...(await sendDailyIfReady(env)) });
+      return json({ ok: true, waiting: true, users: 0, sent: 0 });
     }
   }
   return json({ error: "not found" }, 404);
+}
+
+// ---------------------------------------------------------------- 매일 아침 요약 알림
+const kstNow = () => new Date(Date.now() + 9 * 3600e3);
+const kstToday = () => kstNow().toISOString().slice(0, 10);
+const kstHour = () => kstNow().getUTCHours();
+const man = n => (Math.round(n / 1000) / 10).toLocaleString("ko-KR") + "만원";
+function diffTxt(cur, prev) {
+  if (!prev) return "";
+  const d = cur - prev;
+  return d ? ` ${d > 0 ? "▲" : "▼"}${Math.abs(d).toLocaleString("ko-KR")}원` : " 그대로";
+}
+async function sendDailyIfReady(env) {
+  const daily = JSON.parse((await env.KV.get("daily")) || "null");
+  if (!daily || daily.sent || daily.date !== kstToday()) return { users: 0, sent: 0, waiting: !daily || daily.date !== kstToday() };
+  daily.sent = true;   // 두 번 보내지 않도록 먼저 표시
+  await env.KV.put("daily", JSON.stringify(daily));
+  const { date, prices } = daily;
+  let sent = 0, users = 0;
+  for (const [id, prof] of await allProfiles(env)) {
+    if (!(prof.subs || []).length) continue;
+    const before = JSON.stringify(prof.alerts || {});
+    prof.alerts ||= {};
+    const sum = [], hits = [];
+    for (const s of prof.sets || []) {
+      const k = setKey(s), hit = prices[k];
+      if (!hit) continue;
+      sum.push(`${s.name} ${man(hit.price)}${diffTxt(hit.price, hit.prev)}`);
+      const target = +s.target_price || 0, st = prof.alerts[k] || {};
+      if (!target) continue;
+      if (hit.price > target) { prof.alerts[k] = { ...st, below: false }; continue; }
+      if (st.below && hit.price > (st.price || 0) * 0.97) continue;   // 이미 알렸고 더 싸지지 않았으면 다시 강조하지 않음
+      prof.alerts[k] = { below: true, price: hit.price, date };
+      hits.push(`🎯 ${s.name} 목표가(${man(target)}) 도달!`);
+    }
+    const wantDaily = prof.daily !== false;
+    if (!hits.length && !(wantDaily && sum.length)) {
+      if (JSON.stringify(prof.alerts) !== before) await putProfile(env, id, prof);
+      continue;
+    }
+    users++;
+    const lines = wantDaily ? [...hits, ...sum] : hits;
+    sent += await notify(env, id, prof, {
+      title: hits.length ? `🔔 목표가 도달${hits.length > 1 ? ` ${hits.length}건` : ""}${wantDaily ? " · 오늘 시세" : ""}` : "✈️ 오늘 아침 항공권 시세",
+      body: lines.join("\n"), url: hits.length ? "./#home" : "./#trend" });
+    await putProfile(env, id, prof);
+  }
+  return { users, sent };
 }
 
 // ---------------------------------------------------------------- 저장
@@ -138,7 +184,7 @@ async function allProfiles(env) {
   } while (cursor);
   return out;
 }
-const publicProfile = prof => ({ sets: prof.sets || [], devices: (prof.subs || []).length, updated: prof.updated });
+const publicProfile = prof => ({ sets: prof.sets || [], devices: (prof.subs || []).length, updated: prof.updated, daily: prof.daily !== false });
 const FIELDS = ["origin", "destination", "depart_from", "depart_to", "trip_days", "travel_class", "adults"];
 // 출발 시간대 [시작시, 끝시] — 없으면 하루 종일
 const win = w => Array.isArray(w) && Number.isInteger(+w[0]) && Number.isInteger(+w[1]) && +w[0] >= 0 && +w[0] < +w[1] && +w[1] <= 24
