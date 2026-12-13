@@ -275,7 +275,7 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
 @keyframes rise { from { opacity:0; transform:translateY(12px); } }
 
 /* ---------- 오프닝 (4초 영상) */
-#splash { position:fixed; inset:0; z-index:100; background:var(--bg); transition:opacity 600ms var(--ease); }
+#splash { position:fixed; inset:0; z-index:100; background:var(--bg); transition:opacity 900ms var(--ease); }
 #splash[hidden] { display:none; }
 #splash.out { opacity:0; pointer-events:none; }
 #splash.gone { opacity:0; pointer-events:none; transition:none; }
@@ -1328,7 +1328,7 @@ let TRAIL = [];
 function diag(note) {   // 알림 켜기가 어디서 막히는지 서버에 남긴다 (기기 종류·단계·오류만)
   TRAIL.push(note);
   const info = { trail: TRAIL, ua: navigator.userAgent, standalone: !!STANDALONE(), perm: window.Notification && Notification.permission,
-    sw: !!navigator.serviceWorker?.controller, v: "v23" };
+    sw: !!navigator.serviceWorker?.controller, v: "v24" };
   fetch(`${WORKER}/profile/${MY_ID}/diag`, { method: "POST", body: JSON.stringify(info), keepalive: true }).catch(() => {});
 }
 const within = (p, ms, msg) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(msg)), ms))]);
@@ -1444,14 +1444,15 @@ function splash() {
     clearTimeout(waitStart); clearTimeout(waitEnd);
     v.pause();
     el.classList.add(fast ? "gone" : "out");
-    setTimeout(() => { el.hidden = true; v.removeAttribute("src"); v.load(); }, fast ? 0 : 600);
+    setTimeout(() => { el.hidden = true; v.removeAttribute("src"); v.load(); }, fast ? 0 : 900);
   };
   // 기기 종류가 아니라 지금 화면 비율로 하나만 고른다 (돌려도 바꾸지 않아 처음부터 다시 재생되지 않음)
   const portrait = innerHeight >= innerWidth;
   v.muted = true; v.defaultMuted = true; v.playsInline = true;
-  v.onended = () => end();
+  const HOLD = 1000;   // 끝난 뒤 마지막 장면을 1초 더 보여 주고 천천히 넘어간다 (여운)
+  v.onended = () => { clearTimeout(waitEnd); waitEnd = setTimeout(() => end(), HOLD); };
   v.onerror = () => end(true);
-  v.onplaying = () => { clearTimeout(waitStart); clearTimeout(waitEnd); waitEnd = setTimeout(() => end(), 5500); };   // 끝 신호가 안 와도 넘어감
+  v.onplaying = () => { clearTimeout(waitStart); clearTimeout(waitEnd); waitEnd = setTimeout(() => end(), 6500); };   // 끝 신호가 안 와도 넘어감
   waitStart = setTimeout(() => end(true), 3000);   // 3초 안에 재생이 시작되지 않으면 바로 메인
   $("#skip").onclick = () => end();
   v.src = `assets/flight-${portrait ? "mobile" : "wide"}-v2.mp4`;
