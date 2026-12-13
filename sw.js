@@ -1,5 +1,5 @@
 // 앱 설치용 서비스 워커: 화면 파일은 저장해 두고, 가격 데이터는 항상 새로 받아온다.
-const CACHE = "flight-tracker-v22";
+const CACHE = "flight-tracker-v23";
 const SHELL = ["./", "index.html", "manifest.json", "vendor/chart.umd.js", "vendor/icons.js", "vendor/airports.js",
   "vendor/fonts/fonts.css", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon-32.png"];
 const FRESH = ["data/history.js", "routes.json"];
@@ -12,6 +12,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.includes("/api/")) return;
+  if (url.pathname.endsWith(".mp4")) return;   // 오프닝 영상은 브라우저가 나눠 받으므로(Range) 저장하지 않고 그대로 받는다
   const fresh = FRESH.some(f => url.pathname.endsWith(f)) || e.request.mode === "navigate";
   if (fresh) {   // 네트워크 먼저, 안 되면 저장본
     e.respondWith(fetch(e.request.url, { cache: "no-cache", credentials: "same-origin" }).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return r; })
