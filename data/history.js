@@ -1578,10 +1578,150 @@ window.FLIGHT_HISTORY = {
     "total": 140,
     "layovers": []
    }
+  },
+  {
+   "collected": "2026-12-16",
+   "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 343100,
+   "airline": "제주항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA0tJWBoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA0tJWHIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 09:10",
+      "to": "KIX",
+      "to_name": "간사이 국제공항",
+      "arr": "2027-03-05 11:00",
+      "airline": "제주항공",
+      "no": "7C 1303",
+      "dur": 110
+     }
+    ],
+    "total": 110,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-16",
+   "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 469600,
+   "airline": "Trinity Airways",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA0ZVSxoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 10:10",
+      "to": "FUK",
+      "to_name": "후쿠오카 공항",
+      "arr": "2027-03-05 11:35",
+      "airline": "Trinity Airways",
+      "no": "TW 203",
+      "dur": 85
+     }
+    ],
+    "total": 85,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-16",
+   "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 401300,
+   "airline": "진에어",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA09LQRoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA09LQXIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 09:20",
+      "to": "OKA",
+      "to_name": "나하 공항",
+      "arr": "2027-03-05 11:40",
+      "airline": "진에어",
+      "no": "LJ 391",
+      "dur": 140
+     }
+    ],
+    "total": 140,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-16",
+   "set_id": "ICN-XIY-2026-12-18-2026-12-18-3-1-1",
+   "depart": "2026-12-18",
+   "return": "2026-12-21",
+   "price": 474500,
+   "airline": "산둥항공",
+   "stops": 1,
+   "price_level": "high",
+   "typical_range": [
+    300000,
+    405000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI2LTEyLTE4agcIARIDSUNOcgcIARIDWElZGh4SCjIwMjYtMTItMjFqBwgBEgNYSVlyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2026-12-18 08:45",
+      "to": "TNA",
+      "to_name": "지난 야오창 공항",
+      "arr": "2026-12-18 09:35",
+      "airline": "산둥항공",
+      "no": "SC 8014",
+      "dur": 110
+     },
+     {
+      "from": "TNA",
+      "from_name": "지난 야오창 공항",
+      "dep": "2026-12-18 11:55",
+      "to": "XIY",
+      "to_name": "시안 셴양 국제공항",
+      "arr": "2026-12-18 13:50",
+      "airline": "산둥항공",
+      "no": "SC 8735",
+      "dur": 115
+     }
+    ],
+    "total": 365,
+    "layovers": [
+     {
+      "name": "지난 야오창 공항",
+      "id": "TNA",
+      "dur": 140
+     }
+    ]
+   },
+   "booking": []
   }
  ],
  "usage": {
-  "2026-12": 64
+  "2026-12": 68
  },
  "sets": [
   {
@@ -1651,7 +1791,7 @@ window.FLIGHT_HISTORY = {
    "key": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19"
   }
  ],
- "updated": "2026-12-15T07:21:42",
+ "updated": "2026-12-16T07:28:06",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
@@ -2399,13 +2539,263 @@ window.FLIGHT_HISTORY = {
     1796914800,
     364674
    ]
+  ],
+  "ICN-XIY-2026-12-18-2026-12-18-3-1-1|2026-12-18": [
+   [
+    1792076400,
+    327100
+   ],
+   [
+    1792162800,
+    327100
+   ],
+   [
+    1792249200,
+    327300
+   ],
+   [
+    1792335600,
+    327300
+   ],
+   [
+    1792422000,
+    326400
+   ],
+   [
+    1792508400,
+    300500
+   ],
+   [
+    1792594800,
+    300000
+   ],
+   [
+    1792681200,
+    299800
+   ],
+   [
+    1792767600,
+    299800
+   ],
+   [
+    1792854000,
+    299800
+   ],
+   [
+    1792940400,
+    297500
+   ],
+   [
+    1793026800,
+    297500
+   ],
+   [
+    1793113200,
+    297300
+   ],
+   [
+    1793199600,
+    298000
+   ],
+   [
+    1793286000,
+    314600
+   ],
+   [
+    1793372400,
+    315900
+   ],
+   [
+    1793458800,
+    315900
+   ],
+   [
+    1793545200,
+    334700
+   ],
+   [
+    1793631600,
+    334300
+   ],
+   [
+    1793718000,
+    334300
+   ],
+   [
+    1793804400,
+    335600
+   ],
+   [
+    1793890800,
+    355100
+   ],
+   [
+    1793977200,
+    317900
+   ],
+   [
+    1794063600,
+    356400
+   ],
+   [
+    1794150000,
+    356400
+   ],
+   [
+    1794236400,
+    356400
+   ],
+   [
+    1794322800,
+    356600
+   ],
+   [
+    1794409200,
+    355400
+   ],
+   [
+    1794495600,
+    354700
+   ],
+   [
+    1794582000,
+    316400
+   ],
+   [
+    1794668400,
+    354300
+   ],
+   [
+    1794754800,
+    354300
+   ],
+   [
+    1794841200,
+    354300
+   ],
+   [
+    1794927600,
+    354500
+   ],
+   [
+    1795014000,
+    310100
+   ],
+   [
+    1795100400,
+    309200
+   ],
+   [
+    1795186800,
+    309000
+   ],
+   [
+    1795273200,
+    309000
+   ],
+   [
+    1795359600,
+    309000
+   ],
+   [
+    1795446000,
+    309000
+   ],
+   [
+    1795532400,
+    311200
+   ],
+   [
+    1795618800,
+    311200
+   ],
+   [
+    1795705200,
+    311200
+   ],
+   [
+    1795791600,
+    311200
+   ],
+   [
+    1795878000,
+    311200
+   ],
+   [
+    1795964400,
+    311200
+   ],
+   [
+    1796050800,
+    301700
+   ],
+   [
+    1796137200,
+    300800
+   ],
+   [
+    1796223600,
+    300400
+   ],
+   [
+    1796310000,
+    300400
+   ],
+   [
+    1796396400,
+    300600
+   ],
+   [
+    1796482800,
+    303700
+   ],
+   [
+    1796569200,
+    303700
+   ],
+   [
+    1796655600,
+    302800
+   ],
+   [
+    1796742000,
+    302400
+   ],
+   [
+    1796828400,
+    302400
+   ],
+   [
+    1796914800,
+    303100
+   ],
+   [
+    1797001200,
+    334300
+   ],
+   [
+    1797087600,
+    334300
+   ],
+   [
+    1797174000,
+    337000
+   ],
+   [
+    1797260400,
+    337000
+   ],
+   [
+    1797346800,
+    474500
+   ]
   ]
  },
  "alerts": {},
  "plan": {
-  "sets": 3,
-  "month": 150,
-  "devices": 17,
+  "sets": 4,
+  "month": 200,
+  "devices": 21,
   "idle": 0
  }
 };
