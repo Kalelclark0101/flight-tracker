@@ -1718,10 +1718,150 @@
     ]
    },
    "booking": []
+  },
+  {
+   "collected": "2026-12-17",
+   "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 328900,
+   "airline": "제주항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA0tJWBoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA0tJWHIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-06 10:15",
+      "to": "KIX",
+      "to_name": "간사이 국제공항",
+      "arr": "2027-03-06 12:05",
+      "airline": "제주항공",
+      "no": "7C 1315",
+      "dur": 110
+     }
+    ],
+    "total": 110,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-17",
+   "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 373229,
+   "airline": "이스타항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA0ZVSxoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-06 12:40",
+      "to": "FUK",
+      "to_name": "후쿠오카 공항",
+      "arr": "2027-03-06 14:00",
+      "airline": "이스타항공",
+      "no": "ZE 647",
+      "dur": 80
+     }
+    ],
+    "total": 80,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-17",
+   "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-06",
+   "return": "2027-03-09",
+   "price": 404400,
+   "airline": "이스타항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA09LQRoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA09LQXIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-06 11:25",
+      "to": "OKA",
+      "to_name": "나하 공항",
+      "arr": "2027-03-06 14:00",
+      "airline": "이스타항공",
+      "no": "ZE 631",
+      "dur": 155
+     }
+    ],
+    "total": 155,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-17",
+   "set_id": "ICN-XIY-2026-12-18-2026-12-18-3-1-1",
+   "depart": "2026-12-18",
+   "return": "2026-12-21",
+   "price": 494700,
+   "airline": "중국남방항공",
+   "stops": 1,
+   "price_level": "high",
+   "typical_range": [
+    300000,
+    405000
+   ],
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI2LTEyLTE4agcIARIDSUNOcgcIARIDWElZGh4SCjIwMjYtMTItMjFqBwgBEgNYSVlyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2026-12-18 11:45",
+      "to": "SHE",
+      "to_name": "선양 타오셴 국제공항",
+      "arr": "2026-12-18 12:45",
+      "airline": "중국남방항공",
+      "no": "CZ 652",
+      "dur": 120
+     },
+     {
+      "from": "SHE",
+      "from_name": "선양 타오셴 국제공항",
+      "dep": "2026-12-18 16:00",
+      "to": "XIY",
+      "to_name": "시안 셴양 국제공항",
+      "arr": "2026-12-18 19:30",
+      "airline": "중국남방항공",
+      "no": "CZ 6455",
+      "dur": 210
+     }
+    ],
+    "total": 525,
+    "layovers": [
+     {
+      "name": "선양 타오셴 국제공항",
+      "id": "SHE",
+      "dur": 195
+     }
+    ]
+   },
+   "booking": []
   }
  ],
  "usage": {
-  "2026-12": 68
+  "2026-12": 72
  },
  "sets": [
   {
@@ -1791,7 +1931,7 @@
    "key": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19"
   }
  ],
- "updated": "2026-12-16T07:28:06",
+ "updated": "2026-12-17T06:49:27",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
@@ -2542,10 +2682,6 @@
   ],
   "ICN-XIY-2026-12-18-2026-12-18-3-1-1|2026-12-18": [
    [
-    1792076400,
-    327100
-   ],
-   [
     1792162800,
     327100
    ],
@@ -2787,7 +2923,11 @@
    ],
    [
     1797346800,
-    474500
+    337400
+   ],
+   [
+    1797433200,
+    494700
    ]
   ]
  },
