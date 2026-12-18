@@ -2084,10 +2084,100 @@ window.FLIGHT_HISTORY = {
     "total": 140,
     "layovers": []
    }
+  },
+  {
+   "collected": "2026-12-19",
+   "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 321600,
+   "airline": "제주항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA0tJWBoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA0tJWHIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 09:10",
+      "to": "KIX",
+      "to_name": "간사이 국제공항",
+      "arr": "2027-03-05 11:00",
+      "airline": "제주항공",
+      "no": "7C 1303",
+      "dur": 110
+     }
+    ],
+    "total": 110,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-19",
+   "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 421833,
+   "airline": "이스타항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA0ZVSxoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 12:40",
+      "to": "FUK",
+      "to_name": "후쿠오카 공항",
+      "arr": "2027-03-05 14:00",
+      "airline": "이스타항공",
+      "no": "ZE 647",
+      "dur": 80
+     }
+    ],
+    "total": 80,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-19",
+   "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 358460,
+   "airline": "이스타항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA09LQRoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA09LQXIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 11:25",
+      "to": "OKA",
+      "to_name": "나하 공항",
+      "arr": "2027-03-05 14:00",
+      "airline": "이스타항공",
+      "no": "ZE 631",
+      "dur": 155
+     }
+    ],
+    "total": 155,
+    "layovers": []
+   },
+   "booking": []
   }
  ],
  "usage": {
-  "2026-12": 80
+  "2026-12": 83
  },
  "sets": [
   {
@@ -2157,7 +2247,7 @@ window.FLIGHT_HISTORY = {
    "key": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19"
   }
  ],
- "updated": "2026-12-18T06:49:01",
+ "updated": "2026-12-19T06:44:27",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
