@@ -291,9 +291,39 @@ select.input { appearance:none; -webkit-appearance:none; padding-right:40px; cur
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; }
 }
+/* 한잔노트의 오로라 배경. 카드와 차트 아래에 고정한다. */
+.fare-sky {
+  position:fixed; inset:0; overflow:hidden; z-index:-1; pointer-events:none;
+  --warm:#ff6044; --cold:#65e5ef; --dusk:#4448b3;
+}
+.fare-sky i { position:absolute; }
+.fare-sky i:nth-child(n){
+  inset:-30%;opacity:.46;
+  background:radial-gradient(ellipse 46% 36% at 38% 38%,var(--cold),transparent);
+  animation:fare-aurora 16s ease-in-out infinite alternate;
+}
+.fare-sky i:nth-child(2){
+  background:radial-gradient(ellipse 50% 30% at 61% 59%,var(--dusk),transparent);
+  animation-duration:21s;animation-delay:-10s;opacity:.25
+}
+.fare-sky i:nth-child(3){
+  background:radial-gradient(ellipse 49% 27% at 44% 72%,var(--warm) 4%,transparent);
+  animation-duration:13s;animation-delay:-4s;opacity:.48
+}
+@keyframes fare-aurora{
+  0%{transform:translate3d(-12%,4%,0) rotate(-22deg)}
+  50%{transform:translate3d(10%,-11%,0) rotate(28deg) scale(1.16)}
+  100%{transform:translate3d(-6%,7%,0) rotate(170deg)}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fare-sky i:nth-child(n) { animation:none; }
+}
+@media print { .fare-sky { display:none; } }
 </style>
 </head>
 <body>
+<div class="fare-sky" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div id="splash" hidden>
   <video id="splashVideo" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback
