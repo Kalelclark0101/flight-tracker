@@ -404,15 +404,18 @@ def send_prices(hist, today):
     for r in hist["records"]:
         if r["collected"] == today.isoformat() and r.get("source") != "google":
             if r["set_id"] not in prices or r["price"] < prices[r["set_id"]]["price"]:
-                prices[r["set_id"]] = {"price": r["price"], "depart": r["depart"], "airline": r["airline"]}
+                prices[r["set_id"]] = {"price": r["price"], "depart": r["depart"], "return": r.get("return"), "airline": r["airline"]}
     if not prices:
         return
-    # 전날(오늘 전 가장 최근 조회일)의 최저가를 함께 보내 '어제보다 얼마' 를 알림에 쓴다
+    # 동일 출발/귀국 여정의 직전 조회일 최저가만 비교한다.
     for sid, p in prices.items():
-        before = [r for r in hist["records"] if r["set_id"] == sid and r["collected"] < today.isoformat() and r.get("source") != "google"]
+        before = [r for r in hist["records"] if r["set_id"] == sid
+                  and r["depart"] == p["depart"] and r.get("return") == p["return"]
+                  and r["collected"] < today.isoformat() and r.get("source") != "google"]
         if before:
             last = max(r["collected"] for r in before)
             p["prev"] = min(r["price"] for r in before if r["collected"] == last)
+            p["prev_collected"] = last
     try:
         res = worker("POST", "/internal/notify", {"date": today.isoformat(), "prices": prices})
         if res.get("waiting"):

@@ -134,6 +134,13 @@ function diffTxt(cur, prev) {
   const d = cur - prev;
   return d ? ` ${d > 0 ? "▲" : "▼"}${Math.abs(d).toLocaleString("ko-KR")}원` : " 그대로";
 }
+const dateCaption = d => d ? `${+d.slice(5, 7)}/${+d.slice(8, 10)}` : "";
+function fareCaption(hit) {
+  const trip = hit.depart ? ` (${dateCaption(hit.depart)} 출발${hit.return ? `~${dateCaption(hit.return)} 귀국` : ""})` : "";
+  // 구버전 수집기가 보낸 날짜 미확인 prev는 사용하지 않는다.
+  const delta = hit.prev_collected && hit.prev ? `${diffTxt(hit.price, hit.prev)} (${dateCaption(hit.prev_collected)} 조회 대비)` : "";
+  return `${man(hit.price)}${trip}${delta}`;
+}
 async function sendDailyIfReady(env) {
   const daily = JSON.parse((await env.KV.get("daily")) || "null");
   if (!daily || daily.sent || daily.date !== kstToday()) return { users: 0, sent: 0, waiting: !daily || daily.date !== kstToday() };
@@ -149,13 +156,13 @@ async function sendDailyIfReady(env) {
     for (const s of prof.sets || []) {
       const k = setKey(s), hit = prices[k];
       if (!hit) continue;
-      sum.push(`${s.name} ${man(hit.price)}${diffTxt(hit.price, hit.prev)}`);
+      sum.push(`${s.name} ${fareCaption(hit)}`);
       const target = +s.target_price || 0, st = prof.alerts[k] || {};
       if (!target) continue;
       if (hit.price > target) { prof.alerts[k] = { ...st, below: false }; continue; }
       if (st.below && hit.price > (st.price || 0) * 0.97) continue;   // 이미 알렸고 더 싸지지 않았으면 다시 강조하지 않음
       prof.alerts[k] = { below: true, price: hit.price, date };
-      hits.push(`🎯 ${s.name} 목표가(${man(target)}) 도달!`);
+      hits.push(`🎯 ${s.name} 목표가(${man(target)}) 도달! ${fareCaption(hit)}`);
     }
     const wantDaily = prof.daily !== false;
     if (!hits.length && !(wantDaily && sum.length)) {
