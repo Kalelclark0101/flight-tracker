@@ -573,6 +573,12 @@ async function loadMySets(defaults) {
 const colorOf = id => VIZ[Math.max(0, SETS.findIndex(s => s.id === id)) % VIZ.length];
 const bySet = id => H.records.filter(r => r.set_id === id);
 function dailyMin(recs) { const m = {}; for (const r of recs) if (!m[r.collected] || r.price < m[r.collected].price) m[r.collected] = r; return m; }
+const sameTrip = (a, b) => a.set_id === b.set_id && a.depart === b.depart && (a.return || null) === (b.return || null);
+function priorFare(recs, current) {
+  const candidates = recs.filter(r => sameTrip(r, current) && r.collected < current.collected && (r.source || "") === (current.source || ""));
+  const dm = dailyMin(candidates), days = Object.keys(dm).sort();
+  return days.length ? dm[days.at(-1)] : null;
+}
 const latestBooking = recs => [...recs].filter(r => r.booking && r.booking.length).sort((a, b) => a.collected < b.collected ? 1 : -1)[0];
 const CLASSES = { 1: "이코노미", 2: "프리미엄 이코노미", 3: "비즈니스", 4: "퍼스트" };
 const AP = Object.fromEntries((window.AIRPORTS || []).map(a => [a.code, a]));
@@ -614,17 +620,18 @@ function dateLabel(s) {
 }
 
 function stats(s) {
-  const recs = bySet(s.id), dm = dailyMin(recs), days = Object.keys(dm).sort();
+  const allRecs = bySet(s.id), actual = allRecs.filter(r => r.source !== "google");
+  const recs = actual.length ? actual : allRecs, dm = dailyMin(recs), days = Object.keys(dm).sort();
   if (!days.length) return null;
-  const last = dm[days.at(-1)], prev = dm[days.at(-8)] || dm[days[0]];
+  const last = dm[days.at(-1)], prev = priorFare(recs, last);
   const p30 = days.slice(-30).map(d => dm[d].price), avg = p30.reduce((a, b) => a + b, 0) / p30.length;
   const lowest = recs.reduce((a, r) => r.price < a.price ? r : a);
   // 기록이 2주 넘게 쌓이기 전에는 Google이 알려주는 이 노선의 '보통 가격대'로 판단
   const g = { low: ["tag-success", "싼 편"], typical: ["", "보통"], high: ["tag-coral", "비싼 편"] }[last.price_level];
   const level = days.length < 14 && g ? g
     : last.price < avg * .95 ? ["tag-success", "싼 편"] : last.price > avg * 1.05 ? ["tag-coral", "비싼 편"] : ["", "보통"];
-  const lb = latestBooking(recs);
-  return { recs, dm, days, last, prev: days.length > 1 ? prev : null, avg, lowest, level, site: lb && lb.booking[0] };
+  const lb = last.booking?.length ? last : null;
+  return { recs, dm, days, last, prev, avg, lowest, level, site: lb && lb.booking[0], bookingRecord: lb };
 }
 function change(cur, prev) {
   const d = cur - prev, v = Math.abs(d / prev * 100), pct = v < .1 ? "0.1% 미만" : v.toFixed(1) + "%";
@@ -668,7 +675,7 @@ function renderHome() {
     <div class="row muted" style="font-size:12px">${icon("plane", 14)} 지금 가장 싼 세트</div>
     <div style="font-size:18px;margin-top:6px">${esc(best.s.name)} <span class="muted" style="font-size:14px">${routeLabel(best.s)} · ${tripLabel(best.s)} · ${CLASSES[best.s.travel_class || 1]}</span></div>
     <div class="hero-num num" data-count="${b.last.price}">${won(b.last.price)}</div>
-    <div class="muted num">${md(b.last.depart)}(${WD[new Date(b.last.depart).getDay()]}) 출발 · ${esc(b.last.airline)}${b.site ? ` · 최저가 사이트 ${esc(b.site.site)}` : ""}</div>
+    <div class="muted num">${md(b.last.depart)} 출발${b.last.return ? ` · ${md(b.last.return)} 귀국` : ""} · ${esc(b.last.airline)}${b.site ? ` · 최저가 사이트 ${esc(b.site.site)}` : ""}</div>
   </div><div class="grid-cards">`;
   all.forEach(({ s, st }, i) => {
     if (!st) { h += `<div class="card" ${rise(i + 1)}><h3>${esc(s.name)}</h3><p class="faint" style="margin:12px 0 0">입력 없음 — 다음 수집부터 채워져요</p></div>`; return; }
@@ -678,14 +685,15 @@ function renderHome() {
       <div class="row" style="margin:8px 0 12px"><span class="tag">${routeLabel(s)}</span><span class="tag num">${dateLabel(s)}</span>
         <span class="tag">${CLASSES[s.travel_class || 1]}${(s.adults || 1) > 1 ? ` · ${s.adults}명` : ""}</span>${timeLabel(s) ? `<span class="tag num">${icon("clock", 12)} ${timeLabel(s)}</span>` : ""}</div>
       <div class="big-num num" data-count="${st.last.price}">${won(st.last.price)}</div>
+      <div class="muted num" style="font-size:12px">${md(st.last.depart)} 출발${st.last.return ? ` · ${md(st.last.return)} 귀국` : ""} · ${md(st.last.collected)} 조회</div>
       <div class="row" style="font-size:12px;margin-top:4px">${st.prev
-        ? `${change(st.last.price, st.prev.price)} <span class="prev num">${st.days.length > 7 ? "7일 전" : md(st.prev.collected)} ${won(st.prev.price)}</span>`
-        : `<span class="muted">첫 수집이에요. 내일부터 변화가 보여요.</span>`}</div>
+        ? `${change(st.last.price, st.prev.price)} <span class="prev num">같은 여정 · ${md(st.prev.collected)} ${won(st.prev.price)}</span>`
+        : `<span class="muted">같은 여정의 이전 가격이 없어요.</span>`}</div>
       ${s.target_price ? (st.last.price <= s.target_price
         ? `<div class="row" style="margin-top:8px"><span class="tag tag-success">👍 목표가 도달</span><span class="muted num" style="font-size:12px">목표 ${won(s.target_price)}</span></div>`
         : `<div class="muted num" style="font-size:12px;margin-top:8px">목표가 ${won(s.target_price)}까지 ${man(st.last.price - s.target_price)}원 남았어요</div>`) : ""}
       <div class="kv">
-        <div class="box"><div class="k">${st.days.length >= 30 ? "30일 평균" : `${st.days.length}일 평균`}</div><div class="v num">${man(Math.round(st.avg / 1000) * 1000)}</div></div>
+        <div class="box"><div class="k">${st.days.length >= 30 ? "최근 30회 평균" : `최근 ${st.days.length}회 평균`}</div><div class="v num">${man(Math.round(st.avg / 1000) * 1000)}</div></div>
         <div class="box"><div class="k">추적 중 최저</div><div class="v num">${man(st.lowest.price)}</div></div>
         ${st.site ? `<button class="box box-btn" data-flight="${esc(s.id)}" aria-label="${esc(s.name)} 최저가 사이트 ${esc(st.site.site)} 항공편 시간과 예약 링크 보기">
           <div class="k">최저가 사이트 ›</div><div class="v" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--coral-600)">${esc(st.site.site)}</div></button>`
@@ -695,7 +703,7 @@ function renderHome() {
   body.innerHTML = h + "</div>";
   body.querySelectorAll("[data-count]").forEach(el => countUp(el, +el.dataset.count));
   body.querySelectorAll("[data-flight]").forEach(el => el.onclick = e => {
-    e.stopPropagation(); const lb = latestBooking(bySet(el.dataset.flight)); if (lb) openFlight(lb, 0);
+    e.stopPropagation(); const s = SHOWN.find(s => s.id === el.dataset.flight); const lb = s && stats(s)?.bookingRecord; if (lb) openFlight(lb, 0);
   });
   body.querySelectorAll("[data-goto]").forEach(el => {
     const open = () => { departSet = el.dataset.goto; go("depart"); };
@@ -775,20 +783,19 @@ function renderTrendSum() {
   const rows = SHOWN.map(s => {
     const st = stats(s);
     if (!st) return `<div class="tr"><span class="sw" style="background:${colorOf(s.id)}"></span><span class="nm">${esc(s.name)}</span><span class="faint">아직 없음</span></div>`;
-    const t = st.days.at(-1), y = st.days.at(-2), cur = st.dm[t].price;
-    const df = y ? st.dm[y].price : null;
+    const y = st.prev, cur = st.last.price;
+    const df = y ? y.price : null;
     return `<div class="tr" data-sum="${esc(s.id)}"><span class="sw" style="background:${colorOf(s.id)}"></span>
-      <span class="nm">${esc(s.name)}</span><span class="pr num">${won(cur)}</span>
-      <span class="df num">${y ? `${wonDiff(cur - df)}${cur !== df ? ` <span class="muted" style="font-size:11px">${pct(cur, df)}</span>` : ""}` : `<span class="muted">첫 수집</span>`}</span></div>`;
+      <span class="nm">${esc(s.name)} <small class="muted">${short(st.last.depart)}${st.last.return ? `~${short(st.last.return)}` : ""}</small></span><span class="pr num">${won(cur)}</span>
+      <span class="df num">${y ? `${wonDiff(cur - df)}${cur !== df ? ` <span class="muted" style="font-size:11px">${pct(cur, df)}</span>` : ""}` : `<span class="muted">이전 기록 없음</span>`}${y ? ` <small class="muted">(${short(y.collected)} 조회)</small>` : ""}</span></div>`;
   });
   const today = SHOWN.map(s => stats(s)?.days.at(-1)).filter(Boolean).sort().at(-1);
-  const ups = SHOWN.map(s => { const st = stats(s); if (!st || st.days.length < 2) return 0; return Math.sign(st.dm[st.days.at(-1)].price - st.dm[st.days.at(-2)].price); });
+  const ups = SHOWN.map(s => { const st = stats(s); return st?.prev ? Math.sign(st.last.price - st.prev.price) : null; });
   const up = ups.filter(x => x > 0).length, dn = ups.filter(x => x < 0).length;
-  const head = !today ? "" : up && !dn ? "어제보다 모두 올랐어요" : dn && !up ? "어제보다 모두 내렸어요"
-    : up || dn ? `어제보다 ${dn ? `${dn}개 내림` : ""}${up && dn ? " · " : ""}${up ? `${up}개 오름` : ""}` : "어제와 같아요";
+  const head = !today ? "" : up || dn ? `같은 여정 ${dn ? `${dn}개 내림` : ""}${up && dn ? " · " : ""}${up ? `${up}개 오름` : ""}` : ups.some(v => v === 0) ? "비교 가능한 여정은 그대로" : "같은 여정 이전 기록 없음";
   el.innerHTML = `<div class="between" style="margin-bottom:2px"><h3 style="font-size:14px">오늘 요약${today ? ` <span class="muted num" style="font-size:12px;font-weight:400">${md(today)}</span>` : ""}</h3>
       <span class="muted" style="font-size:12px">${head}</span></div>${rows.join("")}
-    <p class="foot">어제 대비는 그날 찾은 가장 싼 가격끼리 비교해요. 세트를 누르면 아래에 상세 분석이 나와요.</p>`;
+    <p class="foot">변동은 동일 출발일·귀국일의 이전 수집가와 비교해요. 그래프는 각 조회일의 수집 최저가이며 출발일이 서로 다를 수 있어요. 세트를 누르면 아래에 상세 분석이 나와요.</p>`;
   el.querySelectorAll("[data-sum]").forEach(r => { r.style.cursor = "pointer"; r.onclick = () => { focusId = r.dataset.sum; renderTrend(); $("#trendDetail").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); }; });
 }
 function streak(st) {   // 최근 연속 상승/하락 일수
@@ -808,15 +815,15 @@ function renderTrendDetail() {
   }
   const st = stats(s);
   if (!st) { el.innerHTML = `<h2>${esc(s.name)} 분석</h2><p class="faint" style="margin:8px 0 0">아직 모은 가격이 없어요. 다음 수집부터 채워져요.</p>`; return; }
-  const D = st.days, today = D.at(-1), cur = st.dm[today];
-  const prices = D.map(d => st.dm[d].price);
-  const hiDay = D.reduce((a, d) => st.dm[d].price > st.dm[a].price ? d : a, D[0]);
-  const loDay = D.reduce((a, d) => st.dm[d].price < st.dm[a].price ? d : a, D[0]);
-  const hi = st.dm[hiDay].price, lo = st.dm[loDay].price;
+  const cur = st.last, dm = dailyMin(st.recs.filter(r => sameTrip(r, cur) && (r.source || "") === (cur.source || ""))), D = Object.keys(dm).sort(), today = D.at(-1);
+  const prices = D.map(d => dm[d].price);
+  const hiDay = D.reduce((a, d) => dm[d].price > dm[a].price ? d : a, D[0]);
+  const loDay = D.reduce((a, d) => dm[d].price < dm[a].price ? d : a, D[0]);
+  const hi = dm[hiDay].price, lo = dm[loDay].price;
   const avg = prices.reduce((a, b) => a + b, 0) / prices.length;
   const y = D.at(-2), w = D.find(d => dayDiff(d, today) === 7) || null;
-  const sk = streak(st);
-  const moves = D.slice(1).map((d, i) => Math.abs(st.dm[d].price - st.dm[D[i]].price));
+  const sk = streak({ days: D, dm });
+  const moves = D.slice(1).map((d, i) => Math.abs(dm[d].price - dm[D[i]].price));
   const vol = moves.length ? moves.reduce((a, b) => a + b, 0) / moves.length : 0;
   const posPct = hi > lo ? Math.round((cur.price - lo) / (hi - lo) * 100) : 0;
   const pos = hi === lo ? "지금까지 가격이 같았어요" : posPct <= 20 ? "지금까지 본 가격 중 <b>싼 쪽</b>이에요"
@@ -824,9 +831,9 @@ function renderTrendDetail() {
 
   // 한 줄 해석
   const parts = [];
-  if (y) { const d = cur.price - st.dm[y].price;
+  if (y) { const d = cur.price - dm[y].price;
     parts.push(d ? `${dayName(y, today)}보다 <b>${Math.abs(d).toLocaleString("ko-KR")}원 ${d > 0 ? "올랐어요" : "내렸어요"}</b>` : `${dayName(y, today)}와 <b>같아요</b>`); }
-  if (sk.n >= 2) parts.push(`${sk.n}일 연속 ${sk.dir > 0 ? "오르는" : "내리는"} 중이에요`);
+  if (sk.n >= 2) parts.push(`${sk.n}회 연속 ${sk.dir > 0 ? "오르는" : "내리는"} 중이에요`);
   parts.push(pos);
   const avgTxt = cur.price < avg * .97 ? "평균보다 싸요" : cur.price > avg * 1.03 ? "평균보다 비싸요" : "평균과 비슷해요";
 
@@ -839,14 +846,14 @@ function renderTrendDetail() {
   const g = cur.price_level && { low: "싼 편", typical: "보통", high: "비싼 편" }[cur.price_level];
   const tr = cur.typical_range;
   const li = (k, v, sub) => `<li><span class="k">${k}</span><span class="v num">${v}${sub ? `<small>${sub}</small>` : ""}</span></li>`;
-  let list = li("오늘 최저가", won(cur.price), `${md(cur.depart)}(${WD[new Date(cur.depart).getDay()]}) 출발 · ${esc(cur.airline || "")}`);
-  if (y) list += li(`${dayName(y, today)} 대비`, wonDiff(cur.price - st.dm[y].price), cur.price !== st.dm[y].price ? pct(cur.price, st.dm[y].price) : "");
-  if (w) list += li("7일 전 대비", wonDiff(cur.price - st.dm[w].price), `${md(w)} ${won(st.dm[w].price)}`);
-  if (D.length > 2) list += li("처음 대비", wonDiff(cur.price - st.dm[D[0]].price), `${md(D[0])} ${won(st.dm[D[0]].price)}`);
+  let list = li("최근 조회 최저가", won(cur.price), `${md(cur.depart)}(${WD[new Date(cur.depart).getDay()]}) 출발${cur.return ? ` · ${md(cur.return)} 귀국` : ""} · ${esc(cur.airline || "")}`);
+  if (y) list += li(`${dayName(y, today)} 대비`, wonDiff(cur.price - dm[y].price), cur.price !== dm[y].price ? pct(cur.price, dm[y].price) : "");
+  if (w) list += li("7일 전 대비", wonDiff(cur.price - dm[w].price), `${md(w)} ${won(dm[w].price)}`);
+  if (D.length > 2) list += li("처음 대비", wonDiff(cur.price - dm[D[0]].price), `${md(D[0])} ${won(dm[D[0]].price)}`);
   list += li("추적 중 최저", won(lo), `${md(loDay)} 조회`);
   list += li("추적 중 최고", won(hi), `${md(hiDay)} 조회`);
-  list += li(`${D.length}일 평균`, won(Math.round(avg / 100) * 100), avgTxt);
-  if (moves.length) list += li("하루 평균 변동", `${Math.round(vol / 100) * 100 ? (Math.round(vol / 100) * 100).toLocaleString("ko-KR") + "원" : "거의 없음"}`, `${moves.length}번 비교`);
+  list += li(`${D.length}회 조회 평균`, won(Math.round(avg / 100) * 100), avgTxt);
+  if (moves.length) list += li("조회 간 평균 변동", `${Math.round(vol / 100) * 100 ? (Math.round(vol / 100) * 100).toLocaleString("ko-KR") + "원" : "거의 없음"}`, `${moves.length}번 비교`);
   if (bestDep) list += li("기간 중 가장 싼 출발일", `${md(bestDep.depart)}(${WD[new Date(bestDep.depart).getDay()]})`, `${won(bestDep.price)} · ${md(bestDep.collected)} 조회`);
   if (g) list += li("Google 판단", g, tr && tr.length === 2 ? `보통 ${man(tr[0])}~${man(tr[1])}` : "");
   if (s.target_price) list += li("목표가", won(s.target_price), cur.price <= s.target_price ? "👍 도달했어요" : `${(cur.price - s.target_price).toLocaleString("ko-KR")}원 남았어요`);
@@ -854,7 +861,7 @@ function renderTrendDetail() {
   const last7 = D.slice(-8);
   let rows = "";
   for (let i = last7.length - 1; i >= 1; i--) {
-    const r = st.dm[last7[i]], p = st.dm[last7[i - 1]];
+    const r = dm[last7[i]], p = dm[last7[i - 1]];
     rows += `<tr><td>${short(last7[i])}</td><td class="num">${won(r.price)}</td><td class="num">${change(r.price, p.price)}</td><td>${short(r.depart)} 출발</td></tr>`;
   }
   const twNote = timeLabel(s) && D[0] < TW_START
@@ -862,7 +869,7 @@ function renderTrendDetail() {
   el.innerHTML = `<div class="between"><div class="row"><span class="sw" style="background:${colorOf(s.id)}"></span><h2>${esc(s.name)} 상세 분석</h2></div><span class="tag ${st.level[0]}">${st.level[1]}</span></div>
     <div class="insight" style="margin:12px 0 0">${icon("trending-up", 18)}<div>${parts.join(". ")}. ${avgTxt}.</div></div>
     <ul class="ana">${list}</ul>
-    ${rows ? `<h3 style="font-size:14px;margin-top:18px">최근 7일</h3><table class="mini num"><tr><th>조회일</th><th>최저가</th><th>전날 대비</th><th>기준 출발일</th></tr>${rows}</table>` : ""}
+    ${rows ? `<h3 style="font-size:14px;margin-top:18px">최근 동일 여정 조회</h3><table class="mini num"><tr><th>조회일</th><th>최저가</th><th>직전 조회 대비</th><th>기준 출발일</th></tr>${rows}</table>` : ""}
     ${twNote}`;
 }
 
