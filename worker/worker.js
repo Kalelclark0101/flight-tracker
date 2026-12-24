@@ -139,7 +139,8 @@ function fareCaption(hit) {
   const trip = hit.depart ? ` (${dateCaption(hit.depart)} 출발${hit.return ? `~${dateCaption(hit.return)} 귀국` : ""})` : "";
   // 구버전 수집기가 보낸 날짜 미확인 prev는 사용하지 않는다.
   const delta = hit.prev_collected && hit.prev ? `${diffTxt(hit.price, hit.prev)} (${dateCaption(hit.prev_collected)} 조회 대비)` : "";
-  return `${man(hit.price)}${trip}${delta}`;
+  const source = hit.price_kind === "booking" ? ` · ${hit.site || "예약 사이트"}` : hit.price_kind === "google" ? " · Google 검색가" : "";
+  return `${man(hit.price)}${source}${trip}${delta}`;
 }
 async function sendDailyIfReady(env) {
   const daily = JSON.parse((await env.KV.get("daily")) || "null");
