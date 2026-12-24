@@ -324,7 +324,7 @@ def fetch_booking(params, best, key, ret_w=None):
         else:   # 가는 편·오는 편을 따로 사는 경우
             parts = [opt.get("departing") or {}, opt.get("returning") or {}]
             parts = [x for x in parts if x.get("price")]
-            if not parts:
+            if not parts or (params.get("return_date") and len(parts) != 2):
                 continue
             t = parts[0]
             price = sum(x["price"] for x in parts)
@@ -428,6 +428,16 @@ def collect_live(cfg, hist, today, key, sets):
 
 # ---------------------------------------------------------------- 아침 요약 · 목표가 알림 (보내기는 Worker가 8시에)
 
+def display_price(r):
+    """예약 옵션을 확인했으면 완전한 여정의 최저 예약가, 없으면 Google 검색가."""
+    options = [b for b in r.get("booking", []) if isinstance(b.get("price"), (int, float))
+               and b["price"] > 0 and (not b.get("separate") or not r.get("return") or len(b.get("links") or []) >= 2)]
+    if options:
+        b = min(options, key=lambda b: b["price"])
+        return b["price"], "booking", b.get("site")
+    return r["price"], "google", None
+
+
 def send_prices(hist, today, sets=None):
     """지정 가는 날의 요금만 전달 (날짜별 키 + 구버전 호환 키)."""
     if sets is None:  # 명시적으로 가는 날이 없는 로컬 테스트의 단일 여정
@@ -445,8 +455,9 @@ def send_prices(hist, today, sets=None):
                        and r["collected"] == today.isoformat() and r.get("source") != "google" and not r.get("sample")]
             if not options:
                 continue
-            r = min(options, key=lambda r: r["price"])
-            p = {"price": r["price"], "depart": r["depart"], "return": r.get("return"), "airline": r["airline"]}
+            r = min(options, key=lambda r: display_price(r)[0])
+            price, kind, site = display_price(r)
+            p = {"price": price, "price_kind": kind, "site": site, "google_price": r["price"], "depart": r["depart"], "return": r.get("return"), "airline": r["airline"]}
             prices[f"{sid}|{go}"] = p
             if len(dates) == 1: prices[sid] = p
     if not prices:
@@ -456,10 +467,11 @@ def send_prices(hist, today, sets=None):
         sid = price_key.split("|", 1)[0]
         before = [r for r in hist["records"] if r["set_id"] == sid
                   and r["depart"] == p["depart"] and r.get("return") == p["return"]
-                  and r["collected"] < today.isoformat() and r.get("source") != "google"]
+                  and r["collected"] < today.isoformat() and r.get("source") != "google"
+                  and not r.get("sample") and display_price(r)[1] == p["price_kind"]]
         if before:
             last = max(r["collected"] for r in before)
-            p["prev"] = min(r["price"] for r in before if r["collected"] == last)
+            p["prev"] = min(display_price(r)[0] for r in before if r["collected"] == last)
             p["prev_collected"] = last
     try:
         res = worker("POST", "/internal/notify", {"date": today.isoformat(), "prices": prices})
@@ -482,18 +494,19 @@ def check_alerts(cfg, hist, today, app_url=""):
         recs = [r for r in hist["records"] if r["set_id"] in (s["id"], set_key(s)) and r["collected"] == today.isoformat() and r["depart"] == primary_day(s)]
         if not target or not recs:
             continue
-        best = min(recs, key=lambda r: r["price"])
+        best = min(recs, key=lambda r: display_price(r)[0])
+        price, kind, site = display_price(best)
         prev = state.get(s["id"]) or {}
-        if best["price"] > target:
+        if price > target:
             state[s["id"]] = {**prev, "below": False}
             continue
-        if prev.get("below") and best["price"] > prev.get("price", 0) * 0.97:
+        if prev.get("below") and price > prev.get("price", 0) * 0.97:
             continue
-        state[s["id"]] = {"below": True, "price": best["price"], "date": today.isoformat()}
+        state[s["id"]] = {"below": True, "price": price, "date": today.isoformat()}
         ret = f" ~ {best['return']}" if best.get("return") else " (편도)"
         lines.append(
-            f"### ✈️ {s['name']} — {best['price']:,}원\n"
-            f"- 목표가 {target:,}원보다 **{target - best['price']:,}원** 싸요\n"
+            f"### ✈️ {s['name']} — {price:,}원 ({site or 'Google 검색가'})\n"
+            f"- 목표가 {target:,}원보다 **{target - price:,}원** 싸요\n"
             f"- {s['origin']} → {s['destination']} · {best['depart']}{ret} · "
             f"{CLASSES.get(int(s.get('travel_class') or 1), '')} · {s.get('adults', 1)}명 · {best['airline']}\n"
             + (f"- [Google Flights에서 보기]({best['google_url']})\n" if best.get("google_url") else ""))
