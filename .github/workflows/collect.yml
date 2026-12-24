@@ -1,10 +1,6 @@
 name: 매일 항공권 가격 수집
 
 on:
-  # 일회성 운영 수정 직후 재수집. 해당 병합 커밋에서만 실행.
-  push:
-    branches: [main]
-    paths: [collector.py, .github/workflows/collect.yml]
   schedule:
     - cron: "13 21 * * *"   # 매일 한국시간 오전 6:13
   workflow_dispatch:         # Actions 탭에서 수동 실행
@@ -20,7 +16,6 @@ permissions:
 
 jobs:
   collect:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh-20261225-primary]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,7 +25,7 @@ jobs:
       - name: 가격 수집
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-          FORCE_BOOKING: ${{ (github.event_name == 'push' || inputs.booking) && '1' || '' }}
+          FORCE_BOOKING: ${{ inputs.booking && '1' || '' }}
         run: python collector.py
       - name: 결과 커밋
         run: |
