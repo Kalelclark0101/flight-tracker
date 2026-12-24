@@ -106,7 +106,7 @@ async function route(req, env) {
       for (const [, prof] of await allProfiles(env)) {
         if ((prof.seen || prof.updated || prof.created || "").slice(0, 10) < cutoff) { idle++; continue; }
         active++;
-        for (const s of prof.sets || []) all[setKey(s)] = { key: setKey(s), ...pick(s), users: (all[setKey(s)]?.users || 0) + 1 };
+        for (const s of prof.sets || []) { const k = `${setKey(s)}|${goDate(s)}`; all[k] = { key: setKey(s), ...pick(s), users: (all[k]?.users || 0) + 1 }; }
       }
       return json({ sets: Object.values(all), devices: active, idle });
     }
@@ -154,8 +154,8 @@ async function sendDailyIfReady(env) {
     prof.alerts ||= {};
     const sum = [], hits = [];
     for (const s of prof.sets || []) {
-      const k = setKey(s), hit = prices[k];
-      if (!hit) continue;
+      const k = setKey(s), go = goDate(s), hit = prices[`${k}|${go}`] || prices[k];
+      if (!hit || hit.depart !== go) continue;
       sum.push(`${s.name} ${fareCaption(hit)}`);
       const target = +s.target_price || 0, st = prof.alerts[k] || {};
       if (!target) continue;
@@ -198,7 +198,8 @@ const win = w => Array.isArray(w) && Number.isInteger(+w[0]) && Number.isInteger
   && !(+w[0] === 0 && +w[1] === 24) ? [+w[0], +w[1]] : null;
 const timeSuffix = s => { const o = win(s.out_time), r = +s.trip_days ? win(s.ret_time) : null;
   return (o ? `-o${o[0]}.${o[1]}` : "") + (r ? `-r${r[0]}.${r[1]}` : ""); };
-const pick = s => ({ ...Object.fromEntries(FIELDS.map(f => [f, s[f]])), out_time: win(s.out_time), ret_time: +s.trip_days ? win(s.ret_time) : null });
+const goDate = s => s.go && s.go >= s.depart_from && s.go <= (s.depart_to || s.depart_from) ? s.go : s.depart_from;
+const pick = s => ({ ...Object.fromEntries(FIELDS.map(f => [f, s[f]])), go: goDate(s), out_time: win(s.out_time), ret_time: +s.trip_days ? win(s.ret_time) : null });
 // 같은 노선·날짜·좌석·인원이면 같은 세트 (수집은 한 번만)
 const setKey = s => FIELDS.map(f => s[f]).join("-") + timeSuffix(s);
 function cleanSets(sets) {
