@@ -3419,10 +3419,100 @@ window.FLIGHT_HISTORY = {
     "total": 140,
     "layovers": []
    }
+  },
+  {
+   "collected": "2026-12-25",
+   "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 303236,
+   "airline": "이스타항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA0tJWBoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA0tJWHIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 09:55",
+      "to": "KIX",
+      "to_name": "간사이 국제공항",
+      "arr": "2027-03-05 11:55",
+      "airline": "이스타항공",
+      "no": "ZE 615",
+      "dur": 120
+     }
+    ],
+    "total": 120,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-25",
+   "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 423000,
+   "airline": "이스타항공",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA0ZVSxoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 12:40",
+      "to": "FUK",
+      "to_name": "후쿠오카 공항",
+      "arr": "2027-03-05 14:00",
+      "airline": "이스타항공",
+      "no": "ZE 647",
+      "dur": 80
+     }
+    ],
+    "total": 80,
+    "layovers": []
+   },
+   "booking": []
+  },
+  {
+   "collected": "2026-12-25",
+   "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
+   "depart": "2027-03-05",
+   "return": "2027-03-08",
+   "price": 413200,
+   "airline": "진에어",
+   "stops": 0,
+   "price_level": null,
+   "typical_range": null,
+   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA1QAlIDGoHCAESA0lDTnIHCAESA09LQRoiEgoyMDI3LTAzLTA4QAtIEmoHCAESA09LQXIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "out": {
+    "legs": [
+     {
+      "from": "ICN",
+      "from_name": "인천국제공항",
+      "dep": "2027-03-05 10:10",
+      "to": "OKA",
+      "to_name": "나하 공항",
+      "arr": "2027-03-05 12:35",
+      "airline": "진에어",
+      "no": "LJ 395",
+      "dur": 145
+     }
+    ],
+    "total": 145,
+    "layovers": []
+   },
+   "booking": []
   }
  ],
  "usage": {
-  "2026-12": 110
+  "2026-12": 113
  },
  "sets": [
   {
@@ -3492,7 +3582,7 @@ window.FLIGHT_HISTORY = {
    "key": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19"
   }
  ],
- "updated": "2026-12-24T06:48:57",
+ "updated": "2026-12-25T06:47:12",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
