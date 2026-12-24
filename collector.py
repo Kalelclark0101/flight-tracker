@@ -87,9 +87,10 @@ def kst_now():
 def month_plan(sets, settings):
     """모두의 세트(중복 없이) 기준 한 달 예상 조회 횟수. 앱의 '이번 달 사용량' 칸에 보여 준다."""
     per = max(1, int(settings.get("dates_per_set", 1)))
+    comparisons = sum(min(per, max(0, (parse_date(s["depart_to"]) - parse_date(s["depart_from"])).days)) for s in sets)
     every = max(1, int(settings.get("booking_every_days", 1)))
     booking = sum(2 if int(s.get("trip_days") or 0) > 0 else 1 for s in sets) / every if settings.get("fetch_booking") else 0
-    return {"sets": len(sets), "month": round((len(sets) * per + booking) * 30),
+    return {"sets": len(sets), "month": round((len(sets) + comparisons + booking) * 30),
             "devices": DEVICES.get("devices"), "idle": DEVICES.get("idle", 0)}
 
 
@@ -97,12 +98,18 @@ def all_sets(cfg):
     """기본 세트(routes.json) + 모든 사람의 세트를 합쳐 중복 없이."""
     out = {}
     for s in cfg["sets"]:
-        out[set_key(s)] = dict(s, key=set_key(s))
+        out[(set_key(s), primary_day(s))] = dict(s, key=set_key(s))
     try:
         res = worker("GET", "/internal/sets")
         DEVICES.update(devices=res.get("devices"), idle=res.get("idle", 0))
         for s in res["sets"]:
-            out.setdefault(s["key"], dict(s, name=s["key"]))
+            if not s.get("go") and s["depart_from"] != s["depart_to"]:
+                # 구버전 Worker가 가는 날을 전달하지 않으면 추정하지 않는다.
+                if any(k[0] == s["key"] for k in out):
+                    continue
+                print(f"  ! 가는 날 미확인: {s['key']} — Worker 업데이트 필요")
+                continue
+            out.setdefault((s["key"], primary_day(s)), dict(s, name=s["key"]))
         print(f"세트 {len(out)}개 (친구들 세트 포함) · 기기 {res.get('devices', '?')}대"
               + (f", 30일 넘게 안 연 기기 {res['idle']}대는 뺌" if res.get("idle") else ""))
     except Exception as e:  # noqa: BLE001
@@ -118,14 +125,16 @@ def budget_sets(sets, settings, hist, today):
     next_month = (today.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
     days_left = (next_month - today).days
     allow = max(0, (quota - used) // days_left)
-    per = max(1, settings.get("dates_per_set", 1))
+    sets = [s for s in sets if primary_day(s) and parse_date(primary_day(s)) > today]
+    per = 1  # 가는 날 본조회가 먼저, 넓혀보기/예약 옵션은 잔여 한도만 사용
     if len(sets) * per <= allow:
         return sets, allow - len(sets) * per
     last = {}
     for r in hist["records"]:
-        if r.get("source") != "google":
-            last[r["set_id"]] = max(last.get(r["set_id"], ""), r["collected"])
-    order = sorted(sets, key=lambda s: last.get(s["key"], ""))
+        if r.get("source") != "google" and not r.get("sample"):
+            k = (r["set_id"], r["depart"])
+            last[k] = max(last.get(k, ""), r["collected"])
+    order = sorted(sets, key=lambda s: last.get((s["key"], primary_day(s)), ""))
     chosen = order[: allow // per]
     print(f"  · 이번 달 남은 한도 때문에 오늘은 {len(chosen)}/{len(sets)}개 세트만 모아요")
     return chosen, 0
@@ -149,18 +158,28 @@ def parse_date(s):
     return dt.date.fromisoformat(s)
 
 
+def primary_day(s):
+    """가는 날은 비교 범위와 별개로 보존. 단일 날짜의 구버전도 지원."""
+    start, end, go = s.get("depart_from"), s.get("depart_to") or s.get("depart_from"), s.get("go")
+    if go and start <= go <= end:
+        return go
+    return start if start == end else None
+
+
 def pick_dates(s, n, today):
-    """출발일 범위에서 n개 날짜를 고르되, 매일 조금씩 밀어서 며칠이면 범위 전체를 훑도록 한다."""
+    """첫 날짜는 항상 가는 날. 나머지는 넓혀보기만 위한 순환 표본."""
+    main = primary_day(s)
+    if not main or parse_date(main) <= today:
+        return []
+    main = parse_date(main)
     start = max(parse_date(s["depart_from"]), today + dt.timedelta(days=1))
     end = parse_date(s["depart_to"])
-    span = (end - start).days + 1
-    if span <= 0:
-        return []
-    n = max(1, min(n, span))
-    step = span / n
-    rot = today.toordinal() % max(1, math.ceil(step))
-    days = sorted({int(k * step + rot) % span for k in range(n)})
-    return [start + dt.timedelta(days=d) for d in days]
+    others = [start + dt.timedelta(days=i) for i in range(max(0, (end-start).days+1)) if start + dt.timedelta(days=i) != main]
+    if not others:
+        return [main]
+    count = min(max(0, int(n)), len(others))
+    rot = today.toordinal() % len(others)
+    return [main] + [others[(rot+i) % len(others)] for i in range(count)]
 
 
 def return_date(s, depart):
@@ -326,89 +345,115 @@ def collect_live(cfg, hist, today, key, sets):
     month = today.strftime("%Y-%m")
     usage = hist.setdefault("usage", {})
     sets, spare = budget_sets(sets, settings, hist, today)
-
     calls = 0
+    queued = []
+    fetched = {}
+
+    def fetch_one(s, depart):
+        nonlocal calls
+        cache_key = (s["key"], depart)
+        if cache_key in fetched:
+            return fetched[cache_key]
+        params = base_params(s, settings, depart)
+        calls += 1
+        try:
+            data = serp(params, key)
+        except Exception as e:
+            print(f"  ! {s['name']} {depart}: {e}")
+            fetched[cache_key] = (None, None, None)
+            return fetched[cache_key]
+        f = cheapest(data, window(s.get("out_time")))
+        if not f:
+            print(f"  - {s['name']} {depart}: 결과 없음")
+            fetched[cache_key] = (None, None, None)
+            return fetched[cache_key]
+        pi = data.get("price_insights") or {}
+        ret = return_date(s, depart)
+        rec = {
+            "collected": today.isoformat(), "set_id": s["key"], "depart": depart.isoformat(),
+            "return": ret.isoformat() if ret else None, "price": f["price"], "airline": airline_of(f),
+            "stops": max(0, len(f.get("flights") or []) - 1), "price_level": pi.get("price_level"),
+            "typical_range": pi.get("typical_price_range"),
+            "google_url": (data.get("search_metadata") or {}).get("google_flights_url", ""),
+            "out": itinerary(f), "booking": [],
+        }
+        # 같은 날 재수집하면 이전 조회값 및 이전 예약 옵션을 섞지 않는다.
+        hist["records"][:] = [r for r in hist["records"] if not (
+            r["collected"] == rec["collected"] and r["set_id"] == rec["set_id"]
+            and r["depart"] == rec["depart"] and not r.get("source"))]
+        hist["records"].append(rec)
+        if pi.get("price_history"):
+            hist.setdefault("google_history", {})[f"{s['key']}|{depart.isoformat()}"] = pi["price_history"]
+        print(f"  + {s['name']} {depart}: {f['price']:,} ({rec['airline']})")
+        fetched[cache_key] = (rec, params, f)
+        return fetched[cache_key]
+
+    # 모든 가는 날을 먼저 조회. 넓혀보기 표본과 예약 조회는 후순위.
     for s in sets:
-        best_rec, best_params, best_flight = None, None, None
-        for depart in pick_dates(s, settings.get("dates_per_set", 2), today):
-            params = base_params(s, settings, depart)
-            try:
-                data = serp(params, key)
-            except Exception as e:  # noqa: BLE001
-                print(f"  ! {s['name']} {depart}: {e}")
-                calls += 1
-                continue
-            calls += 1
-            f = cheapest(data, window(s.get("out_time")))
-            pi = data.get("price_insights") or {}
-            if not f:
-                print(f"  - {s['name']} {depart}: 결과 없음")
-                continue
-            ret = return_date(s, depart)
-            rec = {
-                "collected": today.isoformat(),
-                "set_id": s["key"],
-                "depart": depart.isoformat(),
-                "return": ret.isoformat() if ret else None,
-                "price": f["price"],
-                "airline": airline_of(f),
-                "stops": max(0, len(f.get("flights") or []) - 1),
-                "price_level": pi.get("price_level"),
-                "typical_range": pi.get("typical_price_range"),
-                "google_url": (data.get("search_metadata") or {}).get("google_flights_url", ""),
-                "out": itinerary(f),
-                "booking": [],
-            }
-            # 같은 날 같은 일정을 다시 모으면 바꿔 끼우되, 이미 받아 둔 사이트·오는 편 정보는 남긴다
-            old = next((r for r in hist["records"] if r["collected"] == rec["collected"]
-                        and r["set_id"] == rec["set_id"] and r["depart"] == rec["depart"] and not r.get("source")), None)
-            if old:
-                hist["records"].remove(old)
-                for k in ("booking", "ret", "booking_page"):
-                    if old.get(k) and not rec.get(k):
-                        rec[k] = old[k]
-            hist["records"].append(rec)
-            if pi.get("price_history"):   # Google이 알려주는 이 일정의 과거 가격 흐름
-                hist.setdefault("google_history", {})[f"{s['key']}|{depart.isoformat()}"] = pi["price_history"]
-            print(f"  + {s['name']} {depart}: {f['price']:,} ({rec['airline']})")
-            if best_rec is None or rec["price"] < best_rec["price"]:
-                best_rec, best_params, best_flight = rec, params, f
-        need_booking = 2 if int(s.get("trip_days") or 0) > 0 else 1
-        if booking_today(settings, today) and best_rec and spare >= need_booking:
-            spare -= need_booking
-            try:
-                booking, out_it, ret_it, page = fetch_booking(best_params, best_flight, key, window(s.get("ret_time")))
-                if booking:
-                    best_rec["booking"] = booking
-                if page:
-                    best_rec["booking_page"] = page
-                if out_it:
-                    best_rec["out"] = out_it
-                if ret_it:
-                    best_rec["ret"] = ret_it
-                calls += 2 if best_flight.get("departure_token") else 1
-                if best_rec["booking"]:
-                    b = best_rec["booking"][0]
-                    print(f"    최저가 사이트: {b['site']} {b['price']:,}")
-            except Exception as e:  # noqa: BLE001
-                print(f"  ! 사이트별 가격 조회 실패: {e}")
-                calls += 1
+        dates = pick_dates(s, settings.get("dates_per_set", 1), today)
+        if not dates:
+            continue
+        rec, params, f = fetch_one(s, dates[0])
+        queued.append((s, dates, rec, params, f))
+
+    # 사이트별 조회는 가는 날에만 수행한다. 원래 주기와 월 한도 유지.
+    for s, dates, rec, params, f in queued:
+        need = 2 if int(s.get("trip_days") or 0) > 0 else 1
+        if not (booking_today(settings, today) and rec and not rec.get("booking") and spare >= need):
+            continue
+        spare -= need
+        calls += need  # 상한으로 차감해 실패나 부분 성공도 월 쿼터를 초과하지 않게 함
+        try:
+            booking, out_it, ret_it, page = fetch_booking(params, f, key, window(s.get("ret_time")))
+            if booking:
+                rec["booking"] = booking
+                print(f"    최저가 사이트: {booking[0]['site']} {booking[0]['price']:,}")
+            if page: rec["booking_page"] = page
+            if out_it: rec["out"] = out_it
+            if ret_it: rec["ret"] = ret_it
+        except Exception as e:
+            print(f"  ! 사이트별 가격 조회 실패: {e}")
+
+    # 넓혀보기는 남은 호출 한도 안에서만 별도 표본으로 채운다.
+    for s, dates, _, _, _ in queued:
+        for depart in dates[1:]:
+            if (s["key"], depart) not in fetched:
+                if spare < 1: continue
+                spare -= 1
+            fetch_one(s, depart)
+
     usage[month] = usage.get(month, 0) + calls
-    print(f"API 호출 {calls}회 (이번 달 누적 {usage[month]}/{settings.get('monthly_quota', 250)})")
+    print(f"API 호출 최대 {calls}회 (이번 달 누적 {usage[month]}/{settings.get('monthly_quota', 250)})")
 
 
 # ---------------------------------------------------------------- 아침 요약 · 목표가 알림 (보내기는 Worker가 8시에)
 
-def send_prices(hist, today):
+def send_prices(hist, today, sets=None):
+    """지정 가는 날의 요금만 전달 (날짜별 키 + 구버전 호환 키)."""
+    if sets is None:  # 명시적으로 가는 날이 없는 로컬 테스트의 단일 여정
+        sets = [{"key": r["set_id"], "depart_from": r["depart"], "depart_to": r["depart"]}
+                for r in hist["records"] if r["collected"] == today.isoformat() and not r.get("source")]
     prices = {}
-    for r in hist["records"]:
-        if r["collected"] == today.isoformat() and r.get("source") != "google":
-            if r["set_id"] not in prices or r["price"] < prices[r["set_id"]]["price"]:
-                prices[r["set_id"]] = {"price": r["price"], "depart": r["depart"], "return": r.get("return"), "airline": r["airline"]}
+    anchors = {}
+    for s in sets:
+        go = primary_day(s)
+        if go:
+            anchors.setdefault(s["key"], set()).add(go)
+    for sid, dates in anchors.items():
+        for go in dates:
+            options = [r for r in hist["records"] if r["set_id"] == sid and r["depart"] == go
+                       and r["collected"] == today.isoformat() and r.get("source") != "google" and not r.get("sample")]
+            if not options:
+                continue
+            r = min(options, key=lambda r: r["price"])
+            p = {"price": r["price"], "depart": r["depart"], "return": r.get("return"), "airline": r["airline"]}
+            prices[f"{sid}|{go}"] = p
+            if len(dates) == 1: prices[sid] = p
     if not prices:
         return
     # 동일 출발/귀국 여정의 직전 조회일 최저가만 비교한다.
-    for sid, p in prices.items():
+    for price_key, p in prices.items():
+        sid = price_key.split("|", 1)[0]
         before = [r for r in hist["records"] if r["set_id"] == sid
                   and r["depart"] == p["depart"] and r.get("return") == p["return"]
                   and r["collected"] < today.isoformat() and r.get("source") != "google"]
@@ -434,7 +479,7 @@ def check_alerts(cfg, hist, today, app_url=""):
     lines = []
     for s in cfg["sets"]:
         target = int(s.get("target_price") or 0)
-        recs = [r for r in hist["records"] if r["set_id"] == s["id"] and r["collected"] == today.isoformat()]
+        recs = [r for r in hist["records"] if r["set_id"] in (s["id"], set_key(s)) and r["collected"] == today.isoformat() and r["depart"] == primary_day(s)]
         if not target or not recs:
             continue
         best = min(recs, key=lambda r: r["price"])
@@ -544,7 +589,7 @@ def main():
         sets = all_sets(cfg)
         hist["plan"] = month_plan(sets, cfg["settings"])
         collect_live(cfg, hist, today, key, sets)
-        send_prices(hist, today)
+        send_prices(hist, today, sets)
 
     hist["sets"] = [dict(s, key=set_key(s)) for s in cfg["sets"]]
     hist["settings"] = cfg["settings"]
