@@ -27,3 +27,13 @@ class BookingPriceTests(unittest.TestCase):
         self.assertEqual(collector.display_price(r),(346800,"google",None))
     def test_no_site_quote_is_explicitly_google(self):
         self.assertEqual(collector.display_price(self.record("2026-12-25",346800)),(346800,"google",None))
+
+    def test_google_fallback_uses_last_saved_google_search_even_with_booking(self):
+        records=[self.record("2026-12-26",330000),self.record("2026-12-25",346800,[dict(site="Booking.com",price=318049)]),self.record("2026-12-23",334800)]
+        sets=[dict(key="route",go="2027-03-06",depart_from="2027-03-04",depart_to="2027-03-06")]
+        with patch.object(collector,"worker",return_value={}) as send:
+            collector.send_prices({"records":records},dt.date(2026,12,26),sets)
+        fare=send.call_args.args[2]["prices"]["route"]
+        self.assertEqual(fare["price_kind"],"google")
+        self.assertEqual(fare["prev"],346800)
+        self.assertEqual(fare["prev_collected"],"2026-12-25")
