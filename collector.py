@@ -468,10 +468,11 @@ def send_prices(hist, today, sets=None):
         before = [r for r in hist["records"] if r["set_id"] == sid
                   and r["depart"] == p["depart"] and r.get("return") == p["return"]
                   and r["collected"] < today.isoformat() and r.get("source") != "google"
-                  and not r.get("sample") and display_price(r)[1] == p["price_kind"]]
+                  and not r.get("sample") and (p["price_kind"] == "google" or display_price(r)[1] == "booking")]
         if before:
             last = max(r["collected"] for r in before)
-            p["prev"] = min(display_price(r)[0] for r in before if r["collected"] == last)
+            p["prev"] = min((r["price"] if p["price_kind"] == "google" else display_price(r)[0])
+                            for r in before if r["collected"] == last)
             p["prev_collected"] = last
     try:
         res = worker("POST", "/internal/notify", {"date": today.isoformat(), "prices": prices})
