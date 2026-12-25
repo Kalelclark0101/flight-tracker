@@ -592,9 +592,10 @@ function displayFare(r) {
 }
 function priorDisplayFare(recs, r) {
   const cur = displayFare(r);
-  const old = recs.filter(x => sameTrip(x, r) && x.collected < r.collected && displayFare(x).kind === cur.kind);
+  const old = recs.filter(x => sameTrip(x, r) && x.collected < r.collected && (cur.kind === "google" || displayFare(x).kind === "booking"));
   const d = old.map(x => x.collected).sort().at(-1);
-  return d ? old.filter(x => x.collected === d).map(displayFare).sort((a,b) => a.price-b.price)[0] : null;
+  const quote = x => cur.kind === "google" ? { price: x.price, kind: "google", collected: x.collected } : displayFare(x);
+  return d ? old.filter(x => x.collected === d).map(quote).sort((a,b) => a.price-b.price)[0] : null;
 }
 const latestBooking = recs => [...recs].filter(r => r.booking && r.booking.length).sort((a, b) => a.collected < b.collected ? 1 : -1)[0];
 const CLASSES = { 1: "이코노미", 2: "프리미엄 이코노미", 3: "비즈니스", 4: "퍼스트" };
