@@ -595,6 +595,12 @@ function trendPoint(d, r) {
   const offer = displayFare(r);
   return { x: d, y: offer.price, r, kind: offer.kind, site: offer.site?.site || "Google 검색가" };
 }
+function priorShownFare(dm, r) {
+  const d = Object.keys(dm).filter(x => x < r.collected).sort().at(-1);
+  return d ? displayFare(dm[d]) : null;
+}
+function fareKindName(f) { return f.kind === "booking" ? "예약 사이트 최저가" : "Google 검색가"; }
+function priceBasisChanged(cur, prev) { return !!prev && cur.kind !== prev.kind; }
 function priorDisplayFare(recs, r) {
   const cur = displayFare(r);
   const old = recs.filter(x => sameTrip(x, r) && x.collected < r.collected && (cur.kind === "google" || displayFare(x).kind === "booking"));
@@ -651,8 +657,8 @@ function stats(s) {
   const g = { low: ["tag-success", "싼 편"], typical: ["", "보통"], high: ["tag-coral", "비싼 편"] }[last.price_level];
   const level = days.length < 14 && g ? g
     : last.price < avg * .95 ? ["tag-success", "싼 편"] : last.price > avg * 1.05 ? ["tag-coral", "비싼 편"] : ["", "보통"];
-  const offer = displayFare(last), priorOffer = priorDisplayFare(recs, last), lb = offer.site ? last : null;
-  return { recs, dm, days, last, prev, avg, lowest, level, offer, priorOffer, site: offer.site, bookingRecord: lb };
+  const offer = displayFare(last), priorShown = priorShownFare(dm, last), priorOffer = priorDisplayFare(recs, last), lb = offer.site ? last : null;
+  return { recs, dm, days, last, prev, avg, lowest, level, offer, priorShown, priorOffer, site: offer.site, bookingRecord: lb };
 }
 function change(cur, prev) {
   const d = cur - prev, v = Math.abs(d / prev * 100), pct = v < .1 ? "0.1% 미만" : v.toFixed(1) + "%";
@@ -716,9 +722,10 @@ function renderHome() {
       <div class="big-num num" data-count="${st.offer.price}">${won(st.offer.price)}</div>
       ${st.site ? `<div class="muted num" style="font-size:12px">Google 최초 검색가 ${won(st.last.price)}</div>` : ""}
       <div class="muted num" style="font-size:12px">${md(st.last.depart)} 출발${st.last.return ? ` · ${md(st.last.return)} 귀국` : ""} · ${md(st.last.collected)} 조회</div>
-      <div class="row" style="font-size:12px;margin-top:4px">${st.priorOffer
-        ? `${change(st.offer.price, st.priorOffer.price)} <span class="prev num">${st.site ? "예약 사이트 최저가" : "Google 검색가"} 비교 · ${md(st.priorOffer.collected)} ${won(st.priorOffer.price)}</span>`
-        : `<span class="muted">동일 기준의 이전 가격이 없어요.</span>`}</div>
+      <div class="row" style="font-size:12px;margin-top:4px">${st.priorShown
+        ? `${change(st.offer.price, st.priorShown.price)} <span class="prev num">표시 최저가 비교 · ${md(st.priorShown.collected)} ${won(st.priorShown.price)}${priceBasisChanged(st.offer, st.priorShown) ? " (조회 기준 변경)" : ""}</span>`
+        : `<span class="muted">이전 표시 가격이 없어요.</span>`}</div>
+      ${priceBasisChanged(st.offer, st.priorShown) ? `<div class="muted num" style="font-size:12px;margin-top:4px">${fareKindName(st.priorShown)} → ${fareKindName(st.offer)} · 실제 예약가 등락 미확인${st.priorOffer ? `<br>동일 기준 비교: ${change(st.offer.price, st.priorOffer.price)} (${md(st.priorOffer.collected)} 조회)` : ""}</div>` : ""}
       ${s.target_price ? (st.offer.price <= s.target_price
         ? `<div class="row" style="margin-top:8px"><span class="tag tag-success">👍 목표가 도달</span><span class="muted num" style="font-size:12px">목표 ${won(s.target_price)}</span></div>`
         : `<div class="muted num" style="font-size:12px;margin-top:8px">목표가 ${won(s.target_price)}까지 ${man(st.offer.price - s.target_price)}원 남았어요</div>`) : ""}
@@ -822,18 +829,19 @@ function renderTrendSum() {
     const st = stats(s);
     if (!st) return `<div class="tr"><span class="sw" style="background:${colorOf(s.id)}"></span><span class="nm">${esc(s.name)}</span><span class="faint">아직 없음</span></div>`;
     if (!isTodayFare(st.last, today)) return `<div class="tr"><span class="sw" style="background:${colorOf(s.id)}"></span><span class="nm">${esc(s.name)}</span><span class="faint">오늘 미수집</span></div>`;
-    const y = st.priorOffer, cur = st.offer.price;
+    const y = st.priorShown, cur = st.offer.price;
     const df = y ? y.price : null;
     return `<div class="tr" data-sum="${esc(s.id)}"><span class="sw" style="background:${colorOf(s.id)}"></span>
       <span class="nm">${esc(s.name)} <small class="muted">${short(st.last.depart)}${st.last.return ? `~${short(st.last.return)}` : ""}</small></span><span class="pr num">${won(cur)}<br><small class="muted">${st.site ? esc(st.site.site) : "Google 검색"}</small></span>
-      <span class="df num">${y ? `${wonDiff(cur - df)}${cur !== df ? ` <span class="muted" style="font-size:11px">${pct(cur, df)}</span>` : ""}` : `<span class="muted">이전 기록 없음</span>`}${y ? ` <small class="muted">(${short(y.collected)} 조회)</small>` : ""}</span></div>`;
+      <span class="df num">${y ? `${wonDiff(cur - df)}${cur !== df ? ` <span class="muted" style="font-size:11px">${pct(cur, df)}</span>` : ""}` : `<span class="muted">이전 기록 없음</span>`}${y ? ` <small class="muted">(${short(y.collected)} 조회)</small>` : ""}${priceBasisChanged(st.offer,y) ? `<br><small class="muted">조회 기준 변경${st.priorOffer ? ` · 동일 기준 ${change(cur,st.priorOffer.price)}` : ""}</small>` : ""}</span></div>`;
   });
-  const ups = SHOWN.map(s => { const st = stats(s); return st?.priorOffer && isTodayFare(st.last, today) ? Math.sign(st.offer.price - st.priorOffer.price) : null; });
+  const ups = SHOWN.map(s => { const st = stats(s); return st?.priorShown && isTodayFare(st.last, today) ? Math.sign(st.offer.price - st.priorShown.price) : null; });
   const up = ups.filter(x => x > 0).length, dn = ups.filter(x => x < 0).length;
-  const head = !today ? "" : up || dn ? `같은 노선·날짜 ${dn ? `${dn}개 내림` : ""}${up && dn ? " · " : ""}${up ? `${up}개 오름` : ""}` : ups.some(v => v === 0) ? "비교 가능한 가격은 그대로" : "동일 기준 이전 기록 없음";
+  const basisChanged = SHOWN.filter(s => { const st = stats(s); return st && isTodayFare(st.last,today) && priceBasisChanged(st.offer,st.priorShown); }).length;
+  const head = (up || dn ? `표시 최저가 ${dn ? `${dn}개 내림` : ""}${up && dn ? " · " : ""}${up ? `${up}개 오름` : ""}` : ups.some(v => v === 0) ? "표시 최저가 변화 없음" : "이전 기록 없음") + (basisChanged ? ` · 기준 변경 ${basisChanged}개` : "");
   el.innerHTML = `<div class="between" style="margin-bottom:2px"><h3 style="font-size:14px">오늘 요약${today ? ` <span class="muted num" style="font-size:12px;font-weight:400">${md(today)}</span>` : ""}</h3>
       <span class="muted" style="font-size:12px">${head}</span></div>${rows.join("")}
-    <p class="foot">오늘 요약은 한국시간 오늘 실제 수집한 가격만 표시해요. 변동은 동일 여정·동일 가격 기준(예약 사이트 최저가끼리 또는 Google 검색가끼리)으로 비교해요. 그래프는 홈 최저가와 같은 가격을 표시해요. 예약 사이트 미조회 시 Google 검색가(▲)를 표시하며, 점선은 가격 기준이 바뀌었거나 미조회 기간이 있음을 뜻해요. 세트를 누르면 아래에 상세 분석이 나와요.</p>`;
+    <p class="foot">오늘 요약은 한국시간 오늘 실제 수집한 가격만 표시해요. 등락은 홈·그래프에 표시한 이전 조회 가격 대비예요. 조회 기준이 바뀐 경우 표시가 차이일 뿐 실제 예약가 등락은 미확인이며, 같은 기준의 가격 비교는 따로 표시해요. 그래프는 홈 최저가와 같은 가격을 표시해요. 예약 사이트 미조회 시 Google 검색가(▲)를 표시하며, 점선은 가격 기준이 바뀌었거나 미조회 기간이 있음을 뜻해요. 세트를 누르면 아래에 상세 분석이 나와요.</p>`;
   el.querySelectorAll("[data-sum]").forEach(r => { r.style.cursor = "pointer"; r.onclick = () => { focusId = r.dataset.sum; renderTrend(); $("#trendDetail").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" }); }; });
 }
 function streak(st) {   // 최근 연속 상승/하락 일수
@@ -885,6 +893,7 @@ function renderTrendDetail() {
   const tr = cur.typical_range;
   const li = (k, v, sub) => `<li><span class="k">${k}</span><span class="v num">${v}${sub ? `<small>${sub}</small>` : ""}</span></li>`;
   let list = li(isTodayFare(cur) ? "오늘 최저가" : "이전 최저가(참고)", won(st.offer.price), st.site ? esc(st.site.site) : "Google 검색가(예약 사이트 미조회)");
+  if (st.priorShown) list += li("표시 최저가 이전 조회 대비", wonDiff(st.offer.price - st.priorShown.price), `${md(st.priorShown.collected)} ${won(st.priorShown.price)}${priceBasisChanged(st.offer,st.priorShown) ? " · 조회 기준 변경 (실제 예약가 등락 미확인)" : ""}`);
   if (st.priorOffer) list += li("동일 가격 기준 이전 조회 대비", wonDiff(st.offer.price - st.priorOffer.price), `${md(st.priorOffer.collected)} ${won(st.priorOffer.price)}`);
   if (st.site) list += li("Google 검색가(참고)", won(cur.price), `${md(cur.depart)}(${WD[new Date(cur.depart).getDay()]}) 출발${cur.return ? ` · ${md(cur.return)} 귀국` : ""} · ${esc(cur.airline || "")}`);
   if (y) list += li(`Google ${dayName(y, today)} 대비`, wonDiff(cur.price - dm[y].price), cur.price !== dm[y].price ? pct(cur.price, dm[y].price) : "");
@@ -902,15 +911,15 @@ function renderTrendDetail() {
   const last7 = Array.from({ length: 7 }, (_, i) => addDays(kstDate(), -i));
   let rows = "";
   for (const d of last7) {
-    const r = st.dm[d], offer = r && displayFare(r), p = r && priorDisplayFare(st.recs, r);
-    rows += `<tr><td>${short(d)}</td><td class="num">${offer ? `${won(offer.price)}<br><small>${offer.site ? esc(offer.site.site) : "Google 검색가"}</small>` : '<span class="faint">미조회</span>'}${p ? `<br><small>${change(offer.price, p.price)} (${short(p.collected)})</small>` : ""}</td><td class="num">${r ? won(r.price) : "–"}</td></tr>`;
+    const r = st.dm[d], offer = r && displayFare(r), p = r && priorShownFare(st.dm, r);
+    rows += `<tr><td>${short(d)}</td><td class="num">${offer ? `${won(offer.price)}<br><small>${offer.site ? esc(offer.site.site) : "Google 검색가"}</small>` : '<span class="faint">미조회</span>'}${p ? `<br><small>${change(offer.price, p.price)} (${short(p.collected)})${priceBasisChanged(offer,p) ? " · 기준 변경" : ""}</small>` : ""}</td><td class="num">${r ? won(r.price) : "–"}</td></tr>`;
   }
   const twNote = timeLabel(s) && D[0] < TW_START
     ? `<p class="note muted" style="font-size:12px;margin:12px 0 0;line-height:1.6">${md(TW_START)}부터는 설정한 시간대(${timeLabel(s)}) 안에서만 최저가를 찾아요. 그 전 가격은 모든 시간대 기준이라 조금 더 쌀 수 있어요.</p>` : "";
   el.innerHTML = `<div class="between"><div class="row"><span class="sw" style="background:${colorOf(s.id)}"></span><h2>${esc(s.name)} 상세 분석</h2></div><span class="tag ${st.level[0]}">${st.level[1]}</span></div>
     <div class="insight" style="margin:12px 0 0">${icon("trending-up", 18)}<div>Google 검색가 기준: ${parts.join(". ")}. ${avgTxt}.</div></div>
     <ul class="ana">${list}</ul>
-    <h3 style="font-size:14px;margin-top:18px">최근 7일 · ${md(goOf(s))} 출발${+s.trip_days ? `~${md(addDays(goOf(s), +s.trip_days))} 귀국` : ""}</h3><p class="hint">홈·그래프와 같은 최저가를 표시해요. 등락은 같은 가격 기준의 이전 조회와 비교해요.</p><table class="mini num"><tr><th>조회일</th><th>표시 최저가</th><th>Google 검색가(참고)</th></tr>${rows}</table>
+    <h3 style="font-size:14px;margin-top:18px">최근 7일 · ${md(goOf(s))} 출발${+s.trip_days ? `~${md(addDays(goOf(s), +s.trip_days))} 귀국` : ""}</h3><p class="hint">홈·그래프와 같은 표시 최저가의 등락이에요. 조회 기준이 바뀐 날은 표시가 차이이며 실제 예약가 등락은 미확인입니다.</p><table class="mini num"><tr><th>조회일</th><th>표시 최저가</th><th>Google 검색가(참고)</th></tr>${rows}</table>
     ${twNote}`;
 }
 
