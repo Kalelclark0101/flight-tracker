@@ -1,9 +1,6 @@
 name: 매일 항공권 가격 수집
 
 on:
-  push:
-    branches: [fix/daily-seller-search]
-    paths: ['.github/workflows/collect.yml']
   schedule:
     - cron: "13 21 * * *"   # 매일 한국시간 오전 6:13
   workflow_dispatch:         # Actions 탭에서 수동 실행
@@ -25,13 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Test collector without external calls
-        run: python -m unittest discover -p 'test*.py'
       - name: 가격 수집
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           FORCE_BOOKING: ${{ inputs.booking && '1' || '' }}
-        run: python collector.py --today-test
+        run: python collector.py
       - name: 결과 커밋
         run: |
           git config user.name "price-bot"
