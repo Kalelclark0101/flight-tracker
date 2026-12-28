@@ -5,8 +5,9 @@
     "gl": "kr",
     "dates_per_set": 1,
     "fetch_booking": true,
-    "booking_every_days": 3,
-    "monthly_quota": 250
+    "booking_every_days": 1,
+    "monthly_quota": 250,
+    "provider": "skyscanner"
   },
   "sets": [
     {
@@ -17,8 +18,14 @@
       "go": "2027-03-06",
       "depart_from": "2027-03-04",
       "depart_to": "2027-03-06",
-      "out_time": [9, 13],
-      "ret_time": [11, 19],
+      "out_time": [
+        9,
+        13
+      ],
+      "ret_time": [
+        11,
+        19
+      ],
       "trip_days": 3,
       "travel_class": 1,
       "adults": 1,
@@ -32,8 +39,14 @@
       "go": "2027-03-06",
       "depart_from": "2027-03-04",
       "depart_to": "2027-03-06",
-      "out_time": [9, 13],
-      "ret_time": [11, 19],
+      "out_time": [
+        9,
+        13
+      ],
+      "ret_time": [
+        11,
+        19
+      ],
       "trip_days": 3,
       "travel_class": 1,
       "adults": 1,
@@ -47,8 +60,14 @@
       "go": "2027-03-06",
       "depart_from": "2027-03-04",
       "depart_to": "2027-03-06",
-      "out_time": [9, 13],
-      "ret_time": [11, 19],
+      "out_time": [
+        9,
+        13
+      ],
+      "ret_time": [
+        11,
+        19
+      ],
       "trip_days": 3,
       "travel_class": 1,
       "adults": 1,
