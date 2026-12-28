@@ -4674,20 +4674,22 @@ window.FLIGHT_HISTORY = {
    "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
    "depart": "2027-03-06",
    "return": "2027-03-09",
-   "price": 334800,
-   "airline": "피치항공",
+   "price": 312600,
+   "provider": "skyscanner",
+   "airline": "피치항공, 제주항공",
    "stops": 0,
    "price_level": null,
    "typical_range": null,
-   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA0tJWBoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA0tJWHIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "google_url": "",
+   "search_url": "https://www.skyscanner.com/transport/flights/icn/kix/270306/270309/?adultsv2=1&cabinclass=economy&rtn=1",
    "out": {
     "legs": [
      {
       "from": "ICN",
-      "from_name": "인천국제공항",
+      "from_name": "인천 국제",
       "dep": "2027-03-06 10:35",
       "to": "KIX",
-      "to_name": "간사이 국제공항",
+      "to_name": "간사이 국제(오사카)",
       "arr": "2027-03-06 12:20",
       "airline": "피치항공",
       "no": "MM 714",
@@ -4697,27 +4699,107 @@ window.FLIGHT_HISTORY = {
     "total": 105,
     "layovers": []
    },
-   "booking": []
+   "ret": {
+    "legs": [
+     {
+      "from": "KIX",
+      "from_name": "간사이 국제(오사카)",
+      "dep": "2027-03-09 12:00",
+      "to": "ICN",
+      "to_name": "인천 국제",
+      "arr": "2027-03-09 14:05",
+      "airline": "제주항공",
+      "no": "7C 1304",
+      "dur": 125
+     }
+    ],
+    "total": 125,
+    "layovers": []
+   },
+   "booking": [
+    {
+     "site": "트래블로카",
+     "price": 312600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/trkr/2/12409.13068.2027-03-06,13068.12409.2027-03-09/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-06T10:35|13068|2027-03-06T12:20|105|-|-|-,flight|-32179|1304|13068|2027-03-09T12:00|12409|2027-03-09T14:05|125|-|-|-&carriers=-31974,-32179&operators=-31974,-32179&passengers=1&channel=website&cabin_class=economy&fps_session_id=47d65496-da8d-4341-b352-8c382310de4c&ticket_price=312600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=521190db-f1a3-41c3-b5b6-dbcce27cc075&q_ids=H4sIAAAAAAAA_-My5WIpKcouEuLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQMHPtHTaNhqa9d9iMmBQYAS0X9QY3AAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3ODAyB-sDCQkxMjg2Njc4MDIIOTU2NzM2NTkC|2798465354786412213|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:05:47&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Booking.com",
+     "price": 331280,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/bcdk/2/12409.13068.2027-03-06,13068.12409.2027-03-09/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-06T10:35|13068|2027-03-06T12:20|105|-|-|-,flight|-32179|1304|13068|2027-03-09T12:00|12409|2027-03-09T14:05|125|-|-|-&carriers=-31974,-32179&operators=-31974,-32179&passengers=1&channel=website&cabin_class=economy&fps_session_id=47d65496-da8d-4341-b352-8c382310de4c&ticket_price=331280.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=521190db-f1a3-41c3-b5b6-dbcce27cc075&q_ids=H4sIAAAAAAAA_-Oy4mJJSk7JFuLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQMHPtHTaNhqa9d9iMmBQYq5i9g8IB8n512TwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3ODAyB-sDCQkxMjg2Njc4MDIIOTU2NzM2NTkC|-961139046007570743|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:50:11&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "TeaFlight",
+     "price": 331800,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/quna/2/12409.13068.2027-03-06,13068.12409.2027-03-09/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-06T10:35|13068|2027-03-06T12:20|105|-|-|-,flight|-32179|1304|13068|2027-03-09T12:00|12409|2027-03-09T14:05|125|-|-|-&carriers=-31974,-32179&operators=-31974,-32179&passengers=1&channel=website&cabin_class=economy&fps_session_id=47d65496-da8d-4341-b352-8c382310de4c&ticket_price=331800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=521190db-f1a3-41c3-b5b6-dbcce27cc075&q_ids=H4sIAAAAAAAA_-Ny5WIpLM1LFOLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQMHPtHTaNhqa9d9iMmBQYs5i8g4pYs_N1vYOqmL2DwgFSv0gpRwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3ODAyB-sDCQkxMjg2Njc4MDIIOTU2NzM2NTkC|8308496716289781076|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:50:19&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Trip.com (트립닷컴)",
+     "price": 332600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ctkr/2/12409.13068.2027-03-06,13068.12409.2027-03-09/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-06T10:35|13068|2027-03-06T12:20|105|-|-|-,flight|-32179|1304|13068|2027-03-09T12:00|12409|2027-03-09T14:05|125|-|-|-&carriers=-31974,-32179&operators=-31974,-32179&passengers=1&channel=website&cabin_class=economy&fps_session_id=47d65496-da8d-4341-b352-8c382310de4c&ticket_price=332600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=521190db-f1a3-41c3-b5b6-dbcce27cc075&q_ids=H4sIAAAAAAAA_-Ny5GJJLskuEuLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQMHPtHTaNhqa9d9iMmBQYi1iz83W9g6qYvYPCAavIg7dDAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3ODAyB-sDCQkxMjg2Njc4MDIIOTU2NzM2NTkC|3662609354482040964|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:50:19&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Agoda (아고다)",
+     "price": 361167,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/agod/2/12409.13068.2027-03-06,13068.12409.2027-03-09/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-06T10:35|13068|2027-03-06T12:20|105|-|-|-,flight|-32179|1304|13068|2027-03-09T12:00|12409|2027-03-09T14:05|125|-|-|-&carriers=-31974,-32179&operators=-31974,-32179&passengers=1&channel=website&cabin_class=economy&fps_session_id=47d65496-da8d-4341-b352-8c382310de4c&ticket_price=361167.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=521190db-f1a3-41c3-b5b6-dbcce27cc075&q_ids=H4sIAAAAAAAA_-My5WJJTM9PEeLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQMHPtHTaNhqa9d9iMmBQYASX8xyA3AAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3ODAyB-sDCQkxMjg2Njc4MDIIOTU2NzM2NTkC|-2244576571146615470|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:05:39&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "collected": "2026-12-28",
    "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
    "depart": "2027-03-06",
    "return": "2027-03-09",
-   "price": 384600,
+   "price": 366700,
+   "provider": "skyscanner",
    "airline": "이스타항공",
    "stops": 0,
    "price_level": null,
    "typical_range": null,
-   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA0ZVSxoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "google_url": "",
+   "search_url": "https://www.skyscanner.com/transport/flights/icn/fuk/270306/270309/?adultsv2=1&cabinclass=economy&rtn=1",
    "out": {
     "legs": [
      {
       "from": "ICN",
-      "from_name": "인천국제공항",
+      "from_name": "인천 국제",
       "dep": "2027-03-06 12:40",
       "to": "FUK",
-      "to_name": "후쿠오카 공항",
+      "to_name": "후쿠오카",
       "arr": "2027-03-06 14:00",
       "airline": "이스타항공",
       "no": "ZE 647",
@@ -4727,131 +4809,1009 @@ window.FLIGHT_HISTORY = {
     "total": 80,
     "layovers": []
    },
-   "booking": []
+   "ret": {
+    "legs": [
+     {
+      "from": "FUK",
+      "from_name": "후쿠오카",
+      "dep": "2027-03-09 13:55",
+      "to": "ICN",
+      "to_name": "인천 국제",
+      "arr": "2027-03-09 15:25",
+      "airline": "이스타항공",
+      "no": "ZE 644",
+      "dur": 90
+     }
+    ],
+    "total": 90,
+    "layovers": []
+   },
+   "booking": [
+    {
+     "site": "와이페이모어",
+     "price": 366700,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wpm_/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=366700.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WIpL8iNF-Ll-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgDnZXm6NwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|-4915071457201939718|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:50:45&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "마이리얼트립",
+     "price": 367500,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mrlt/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=367500.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WLJLcopEeLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgBXy13wNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|8950425130307634207|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:28:52&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "NOL",
+     "price": 367960,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/noli/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=367960.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WLJy8_JFOLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgBJO__INwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|5831092897715771202|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:24:03&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "모두투어",
+     "price": 368300,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mdtr/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|NOWGN|N|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|QOWGN|Q|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=368300.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WLJTSkpEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgAF-snENwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|-7808846115883958062|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:06:05&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "하나투어",
+     "price": 374400,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/hana/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|N|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|Q|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=374400.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WLJSMxLFOLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgCMoj--NwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|-8215599734367284515|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T04:33:06&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "투어비스",
+     "price": 375960,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/tvis/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=375960.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WIpKcssFuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgBtyDzaNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|-4915071457201939718|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:06:03&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Booking.com",
+     "price": 376272,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/bcdk/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=376272.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-Oy4mJJSk7JFuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwVjF7B4UDAMWH37k8AAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|6777282655535437685|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T21:33:33&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Trip.com (트립닷컴)",
+     "price": 382900,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ctkr/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=382900.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-Ny5GJJLskuEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwFrFm5-t6B1UxeweFAwCSa2vpQwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|4924408624769367237|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:06:07&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "이스타항공",
+     "price": 385100,
+     "airline_direct": true,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/easr/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/airli/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|NOW|N|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|QOW|Q|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=385100.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-PS52JJTSwuEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2xGTAqMALJ3UiUxAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBgkxMjg2Njc5NTcIOTU2NzM2NTkB|-2795610101863051101|1,H4sIAAAAAAAA_-PS52JJTSwuEuLjmBStxGloZGFmZm5pai7Fy_EzQYnD0tTM3NjM1FKhoWnvHTYjJgVGAA5CZTExAAAA|AAIBAgEAAgfrAwcIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkB|-6919973920638660937|1&q_sources=JACQUARD,JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:23:53&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "웹투어",
+     "price": 394700,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wbtr/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=394700.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WIpTyopEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgDgwTfXNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|-4915071457201939718|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:06:06&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "온라인투어",
+     "price": 394700,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/oltr/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|NOWGN|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|QOWGN|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=394700.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-My5WLJzykpEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwAgBswWtxNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|2190565921230621314|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:06:06&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "TeaFlight",
+     "price": 397200,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/quna/2/12409.11666.2027-03-06,11666.12409.2027-03-09/air/trava/flights?itinerary=flight|-32361|647|12409|2027-03-06T12:40|11666|2027-03-06T14:00|80|-|-|-,flight|-32361|644|11666|2027-03-09T13:55|12409|2027-03-09T15:25|90|-|-|-&carriers=-32361&operators=-32361,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=58890723-9f18-4a4e-b7eb-6439766d3920&ticket_price=397200.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=7582aa02-3031-4ea1-ac50-23551e598e17&q_ids=H4sIAAAAAAAA_-Ny5WIpLM1LFOLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1FyhYebaO2waDU1777AZMSkwZjF5BxWxZufregdVMXsHhQMAV-4hZUcAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY3OTU3B-sDCQkxMjg2Njc5NTcIOTU2NzM2NTkC|9122068917289125996|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:06:03&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "collected": "2026-12-28",
    "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
    "depart": "2027-03-06",
    "return": "2027-03-09",
-   "price": 411278,
-   "airline": "이스타항공",
+   "price": 390200,
+   "provider": "skyscanner",
+   "airline": "진에어",
    "stops": 0,
    "price_level": null,
    "typical_range": null,
-   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA2QAlIDGoHCAESA0lDTnIHCAESA09LQRoiEgoyMDI3LTAzLTA5QAtIEmoHCAESA09LQXIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "google_url": "",
+   "search_url": "https://www.skyscanner.com/transport/flights/icn/oka/270306/270309/?adultsv2=1&cabinclass=economy&rtn=1",
    "out": {
     "legs": [
      {
       "from": "ICN",
-      "from_name": "인천국제공항",
-      "dep": "2027-03-06 11:25",
+      "from_name": "인천 국제",
+      "dep": "2027-03-06 09:20",
       "to": "OKA",
-      "to_name": "나하 공항",
-      "arr": "2027-03-06 14:00",
-      "airline": "이스타항공",
-      "no": "ZE 631",
-      "dur": 155
+      "to_name": "오키나와 나하",
+      "arr": "2027-03-06 11:40",
+      "airline": "진에어",
+      "no": "LJ 391",
+      "dur": 140
      }
     ],
-    "total": 155,
+    "total": 140,
     "layovers": []
    },
-   "booking": []
+   "ret": {
+    "legs": [
+     {
+      "from": "OKA",
+      "from_name": "오키나와 나하",
+      "dep": "2027-03-09 13:35",
+      "to": "ICN",
+      "to_name": "인천 국제",
+      "arr": "2027-03-09 15:55",
+      "airline": "진에어",
+      "no": "LJ 396",
+      "dur": 140
+     }
+    ],
+    "total": 140,
+    "layovers": []
+   },
+   "booking": [
+    {
+     "site": "NOL",
+     "price": 390200,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/noli/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=390200.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WLJy8_JFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgAVOykNNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|5217845231212260888|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:42:22&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "와이페이모어",
+     "price": 397500,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wpm_/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=397500.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WIpL8iNF-Ll-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgC7Za9_NwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|3769156933197861447|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:19:47&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "트래블로카",
+     "price": 400800,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/trkr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=400800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WIpKcouEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgCNEc2aNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|7581314479519737923|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:19:51&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "마이리얼트립",
+     "price": 407800,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mrlt/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=407800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WLJLcopEeLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgALy4s1NwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|-541176143890734092|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T08:18:24&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Agoda (아고다)",
+     "price": 410368,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/agod/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=410368.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WJJTM9PEeLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgCF-v-8NwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|3156064857396677773|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:19:50&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "하나투어",
+     "price": 410700,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/hana/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|Z|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|A|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=410700.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WLJSMxLFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgDQoul7NwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|1787550108061486771|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-26T22:06:07&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "참좋은여행",
+     "price": 410800,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/vgtr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|ZKRT|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|AKRT|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=410800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WIpSy8pEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgDZRrkhNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|-1258007854101337972|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:07:51&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "온라인투어",
+     "price": 412800,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/oltr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|ZKRT|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|AKRT|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=412800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WLJzykpEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgAwwb20NwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|-1258007854101337972|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:07:51&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "투어비스",
+     "price": 412900,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/tvis/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=412900.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WIpKcssFuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgAxyOofNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|3769156933197861447|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:19:48&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "노랑풍선",
+     "price": 413900,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ybtr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=413900.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WKpTCopEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgDIYbYkNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|969191601858140090|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T11:25:38&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Trip.com (트립닷컴)",
+     "price": 415300,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ctkr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=415300.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-Ny5GJJLskuEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwFrFm5-t6B1UxeweFAwAWxUVwQwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|5984236081562452865|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:19:50&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Gotogate",
+     "price": 417413,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/gtkr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=417413.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-Oy4mJJL8kuEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwVjF7B4UDANODMwQ8AAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|-1902265837470877018|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:07:53&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Booking.com",
+     "price": 417600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/bcdk/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=417600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-Oy4mJJSk7JFuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwVjF7B4UDAIbPtXs8AAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|-1902265837470877018|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T15:21:45&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "진에어",
+     "price": 417800,
+     "airline_direct": true,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/jina/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/airli/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|ZKRT|Z|JFLEXK,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|AKRT|A|JLOWK&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=417800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5mLJysxLFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2xGTAqMTkwCjADCJAnPNQAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkB|3195965088341758672|3,H4sIAAAAAAAA_-My5mLJysxLFOLj-FKixGloZGFmZmFpYCLFy_EzQYnD0tTM3NjM1FKhoWnvHTYjJgVGJyYORgBIIvBlNQAAAA|AAIBAgEAAgfrAwUIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkB|-6510696875812205752|3&q_sources=JACQUARD,JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:07:48&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "웹투어",
+     "price": 427600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wbtr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=427600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WIpTyopEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgC8weESNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|3769156933197861447|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T22:07:49&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "모두투어",
+     "price": 427600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mdtr/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|ZKRT|Z|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|AKRT|A|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=427600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-My5WLJTSkpEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwAgBZ-h8BNwAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|739102509875200555|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T15:47:19&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "TeaFlight",
+     "price": 459500,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/quna/2/12409.14964.2027-03-06,14964.12409.2027-03-09/air/trava/flights?itinerary=flight|-32161|391|12409|2027-03-06T09:20|14964|2027-03-06T11:40|140|-|-|-,flight|-32161|396|14964|2027-03-09T13:35|12409|2027-03-09T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=e4e9c47f-6a45-49c2-9201-b891bdb331d6&ticket_price=459500.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=cbbedc07-efba-403a-9bc0-e56a55f29ebe&q_ids=H4sIAAAAAAAA_-Ny5WIpLM1LFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwEShYebaO2waDU1777AZMSkwZjF5BxWxZufregdVMXsHhQMAnZ0oVkcAAAA|AAIBAgEAAgfrAwYIOTU2NzM2NTkJMTI4NjY4OTA0B-sDCQkxMjg2Njg5MDQIOTU2NzM2NTkC|692206775884747866|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:19:52&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "collected": "2026-12-28",
    "set_id": "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
    "depart": "2027-03-04",
    "return": "2027-03-07",
-   "price": 346200,
-   "airline": "이스타항공",
+   "price": 324000,
+   "provider": "skyscanner",
+   "airline": "피치항공, 이스타항공",
    "stops": 0,
    "price_level": null,
    "typical_range": null,
-   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA0QAlIDGoHCAESA0lDTnIHCAESA0tJWBoiEgoyMDI3LTAzLTA3QAtIEmoHCAESA0tJWHIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "google_url": "",
+   "search_url": "https://www.skyscanner.com/transport/flights/icn/kix/270304/270307/?adultsv2=1&cabinclass=economy&rtn=1",
    "out": {
     "legs": [
      {
       "from": "ICN",
-      "from_name": "인천국제공항",
-      "dep": "2027-03-04 09:55",
+      "from_name": "인천 국제",
+      "dep": "2027-03-04 10:35",
       "to": "KIX",
-      "to_name": "간사이 국제공항",
-      "arr": "2027-03-04 11:55",
+      "to_name": "간사이 국제(오사카)",
+      "arr": "2027-03-04 12:20",
+      "airline": "피치항공",
+      "no": "MM 714",
+      "dur": 105
+     }
+    ],
+    "total": 105,
+    "layovers": []
+   },
+   "ret": {
+    "legs": [
+     {
+      "from": "KIX",
+      "from_name": "간사이 국제(오사카)",
+      "dep": "2027-03-07 11:50",
+      "to": "ICN",
+      "to_name": "인천 국제",
+      "arr": "2027-03-07 13:50",
       "airline": "이스타항공",
-      "no": "ZE 615",
+      "no": "ZE 612",
       "dur": 120
      }
     ],
     "total": 120,
     "layovers": []
    },
-   "booking": []
+   "booking": [
+    {
+     "site": "트래블로카",
+     "price": 324000,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/trkr/2/12409.13068.2027-03-04,13068.12409.2027-03-07/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-04T10:35|13068|2027-03-04T12:20|105|-|-|-,flight|-32361|612|13068|2027-03-07T11:50|12409|2027-03-07T13:50|120|-|-|-&carriers=-31974,-32361&operators=-31974,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=9dfc897b-b238-46cc-9637-79f91a8fabc4&ticket_price=324000.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=fba432dc-7322-4512-b46a-328c10f922e2&q_ids=H4sIAAAAAAAA_-My5WIpKcouEuLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQcHnRHTaNhj2b7rAZMSkwAgDU3gTUNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3ODAyB-sDBwkxMjg2Njc4MDIIOTU2NzM2NTkC|4266342898618315428|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:06:52&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Booking.com",
+     "price": 329979,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/bcdk/2/12409.13068.2027-03-04,13068.12409.2027-03-07/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-04T10:35|13068|2027-03-04T12:20|105|-|-|-,flight|-32361|612|13068|2027-03-07T11:50|12409|2027-03-07T13:50|120|-|-|-&carriers=-31974,-32361&operators=-31974,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=9dfc897b-b238-46cc-9637-79f91a8fabc4&ticket_price=329979.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=fba432dc-7322-4512-b46a-328c10f922e2&q_ids=H4sIAAAAAAAA_-Oy4mJJSk7JFuLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQcHnRHTaNhj2b7rAZMSkwVjF7B4UDAChTHJA8AAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3ODAyB-sDBwkxMjg2Njc4MDIIOTU2NzM2NTkC|-5321892200937656528|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:12:34&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Trip.com (트립닷컴)",
+     "price": 337300,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ctkr/2/12409.13068.2027-03-04,13068.12409.2027-03-07/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-04T10:35|13068|2027-03-04T12:20|105|-|-|-,flight|-32361|612|13068|2027-03-07T11:50|12409|2027-03-07T13:50|120|-|-|-&carriers=-31974,-32361&operators=-31974,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=9dfc897b-b238-46cc-9637-79f91a8fabc4&ticket_price=337300.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=fba432dc-7322-4512-b46a-328c10f922e2&q_ids=H4sIAAAAAAAA_-Ny5GJJLskuEuLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQcHnRHTaNhj2b7rAZMSkwFrFm5-t6B1UxeweFAwDDgDxxQwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3ODAyB-sDBwkxMjg2Njc4MDIIOTU2NzM2NTkC|-5810915150951174621|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:06:52&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "TeaFlight",
+     "price": 343000,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/quna/2/12409.13068.2027-03-04,13068.12409.2027-03-07/air/trava/flights?itinerary=flight|-31974|714|12409|2027-03-04T10:35|13068|2027-03-04T12:20|105|-|-|-,flight|-32361|612|13068|2027-03-07T11:50|12409|2027-03-07T13:50|120|-|-|-&carriers=-31974,-32361&operators=-31974,-32361&passengers=1&channel=website&cabin_class=economy&fps_session_id=9dfc897b-b238-46cc-9637-79f91a8fabc4&ticket_price=343000.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=fba432dc-7322-4512-b46a-328c10f922e2&q_ids=H4sIAAAAAAAA_-Ny5WIpLM1LFOLl-JmgxGFpamZubGZqKcXH0ZOmxGloZGFmZm5hYKTQcHnRHTaNhj2b7rAZMSkwZjF5BxWxZufregdVMXsHhQMANGkJuEcAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3ODAyB-sDBwkxMjg2Njc4MDIIOTU2NzM2NTkC|-8560779745894096919|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:53:35&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "collected": "2026-12-28",
    "set_id": "ICN-FUK-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
    "depart": "2027-03-04",
    "return": "2027-03-07",
-   "price": 420290,
-   "airline": "이스타항공",
+   "price": 408700,
+   "provider": "skyscanner",
+   "airline": "진에어",
    "stops": 0,
    "price_level": null,
    "typical_range": null,
-   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA0QAlIDGoHCAESA0lDTnIHCAESA0ZVSxoiEgoyMDI3LTAzLTA3QAtIEmoHCAESA0ZVS3IHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "google_url": "",
+   "search_url": "https://www.skyscanner.com/transport/flights/icn/fuk/270304/270307/?adultsv2=1&cabinclass=economy&rtn=1",
    "out": {
     "legs": [
      {
       "from": "ICN",
-      "from_name": "인천국제공항",
-      "dep": "2027-03-04 12:40",
+      "from_name": "인천 국제",
+      "dep": "2027-03-04 12:00",
       "to": "FUK",
-      "to_name": "후쿠오카 공항",
-      "arr": "2027-03-04 14:00",
-      "airline": "이스타항공",
-      "no": "ZE 647",
-      "dur": 80
+      "to_name": "후쿠오카",
+      "arr": "2027-03-04 13:30",
+      "airline": "진에어",
+      "no": "LJ 455",
+      "dur": 90
      }
     ],
-    "total": 80,
+    "total": 90,
     "layovers": []
    },
-   "booking": []
+   "ret": {
+    "legs": [
+     {
+      "from": "FUK",
+      "from_name": "후쿠오카",
+      "dep": "2027-03-07 11:20",
+      "to": "ICN",
+      "to_name": "인천 국제",
+      "arr": "2027-03-07 12:55",
+      "airline": "진에어",
+      "no": "LJ 448",
+      "dur": 95
+     }
+    ],
+    "total": 95,
+    "layovers": []
+   },
+   "booking": [
+    {
+     "site": "마이리얼트립",
+     "price": 408700,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mrlt/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=408700.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WLJLcopEeLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBACuAqwiNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|2572419002098078915|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:27:53&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "와이페이모어",
+     "price": 418300,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wpm_/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=418300.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WIpL8iNF-Ll-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBAAerIhoNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|-7508872198531378524|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:53:55&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "NOL",
+     "price": 420000,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/noli/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=420000.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WLJy8_JFOLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBACw8g4aNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|-1563531175611814382|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:27:53&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "하나투어",
+     "price": 427500,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/hana/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|B|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|E|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=427500.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WLJSMxLFOLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBAB1a85sNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|5960577093615934033|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:27:54&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "참좋은여행",
+     "price": 430500,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/vgtr/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|BKRT|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|EKRT|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=430500.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WIpSy8pEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBAB8j542NwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|628876298406290765|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:27:56&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "노랑풍선",
+     "price": 433400,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ybtr/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=433400.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WKpTCopEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBABtqJEzNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|8194113352341650222|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:26:56&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "투어비스",
+     "price": 434400,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/tvis/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=434400.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WIpKcssFuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBACUAc0INwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|-7508872198531378524|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:07&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "온라인투어",
+     "price": 435100,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/oltr/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|BKRT|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|EKRT|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=435100.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WLJzykpEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBACVCJqjNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|628876298406290765|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:27:54&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Trip.com (트립닷컴)",
+     "price": 438200,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ctkr/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=438200.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-Ny5GJJLskuEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgLGLNztf1Dqpi9g4KBwD6I9QvQwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|-659949419957463973|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:54:03&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Gotogate",
+     "price": 449792,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/gtkr/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=449792.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-Oy4mJJL8kuEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgrGL2DgoHAErmMI88AAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|-807826794129804695|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:44:11&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "모두투어",
+     "price": 450700,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mdtr/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|BKRT|B|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|EKRT|E|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=450700.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WLJTSkpEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBAD8MzgWNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|1738552616321974582|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:27:53&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "웹투어",
+     "price": 450700,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wbtr/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=450700.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WIpTyopEuLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBAAZCMYFNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|-7508872198531378524|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:27:54&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Agoda (아고다)",
+     "price": 451334,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/agod/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=451334.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5WJJTM9PEeLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgBAAgM9irNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|-869667737133560319|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:09&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "TeaFlight",
+     "price": 459100,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/quna/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|-|-|-,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=459100.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-Ny5WIpLM1LFOLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2waDXs23WEzYlJgzGLyDipizc7X9Q6qYvYOCgcAMThg9EcAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBwkxMjg2Njc5NTcIOTU2NzM2NTkC|8677563425676036708|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:54:08&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "진에어",
+     "price": 500899,
+     "airline_direct": true,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/jina/2/12409.11666.2027-03-04,11666.12409.2027-03-07/air/airli/flights?itinerary=flight|-32161|455|12409|2027-03-04T12:00|11666|2027-03-04T13:30|90|BKRT|B|JFLEXK,flight|-32161|448|11666|2027-03-07T11:20|12409|2027-03-07T12:55|95|BCRT|B|FLEX6W&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=1c347092-dc1d-4e51-95f6-c0b49427f9ea&ticket_price=500899.12&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=049ff916-3375-487e-a677-7327dbc10ba8&q_ids=H4sIAAAAAAAA_-My5mLJysxLFOLl-JmgxGFpamZubGZqKcXHMSlaidPQyMLMzNzS1Fyh4fKiO2xGTAqMTkwCjADB2tK7NQAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY3OTU3B-sDBAkxMjg2Njc5NTcIOTU2NzM2NTkB|3868995177030812802|3,H4sIAAAAAAAA_-My5mLJysxLFOLjmBStxGloZGFmZm5pai7Fy_EzQYnD0tTM3NjM1FKhYc-mO2xGTAqMTkwcjAADWlzhNQAAAA|AAIBAgEAAgfrAwMJMTI4NjY3MDU0CTEyODY2Nzk1NwfrAwcJMTI4NjY3OTU3CTEyODY2NzA1NAE|-8960970766979909293|3&q_sources=JACQUARD,JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:28:02&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    }
+   ]
   },
   {
    "collected": "2026-12-28",
    "set_id": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19",
    "depart": "2027-03-04",
    "return": "2027-03-07",
-   "price": 470900,
-   "airline": "이스타항공",
+   "price": 432400,
+   "provider": "skyscanner",
+   "airline": "진에어",
    "stops": 0,
    "price_level": null,
    "typical_range": null,
-   "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoiEgoyMDI3LTAzLTA0QAlIDGoHCAESA0lDTnIHCAESA09LQRoiEgoyMDI3LTAzLTA3QAtIEmoHCAESA09LQXIHCAESA0lDTkABSAFwAZgBAQ&tfu=EgIIAQ",
+   "google_url": "",
+   "search_url": "https://www.skyscanner.com/transport/flights/icn/oka/270304/270307/?adultsv2=1&cabinclass=economy&rtn=1",
    "out": {
     "legs": [
      {
       "from": "ICN",
-      "from_name": "인천국제공항",
-      "dep": "2027-03-04 11:25",
+      "from_name": "인천 국제",
+      "dep": "2027-03-04 10:10",
       "to": "OKA",
-      "to_name": "나하 공항",
-      "arr": "2027-03-04 14:00",
-      "airline": "이스타항공",
-      "no": "ZE 631",
-      "dur": 155
+      "to_name": "오키나와 나하",
+      "arr": "2027-03-04 12:35",
+      "airline": "진에어",
+      "no": "LJ 395",
+      "dur": 145
      }
     ],
-    "total": 155,
+    "total": 145,
     "layovers": []
    },
-   "booking": []
+   "ret": {
+    "legs": [
+     {
+      "from": "OKA",
+      "from_name": "오키나와 나하",
+      "dep": "2027-03-07 13:35",
+      "to": "ICN",
+      "to_name": "인천 국제",
+      "arr": "2027-03-07 15:55",
+      "airline": "진에어",
+      "no": "LJ 396",
+      "dur": 140
+     }
+    ],
+    "total": 140,
+    "layovers": []
+   },
+   "booking": [
+    {
+     "site": "NOL",
+     "price": 432400,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/noli/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=432400.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WLJy8_JFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBADs8tjfNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-3902965804722035799|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:21&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "마이리얼트립",
+     "price": 444100,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mrlt/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=444100.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WLJLcopEeLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBADyAnrnNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-2106111197983314132|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:35:09&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "트래블로카",
+     "price": 447400,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/trkr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=447400.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WIpKcouEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBAB02DxINwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|7554309104917284624|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:25&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "와이페이모어",
+     "price": 450200,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wpm_/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=450200.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WIpL8iNF-Ll-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBABCrF6tNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-1158235698500273031|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:19&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "하나투어",
+     "price": 461500,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/hana/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|Z|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|B|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=461500.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WLJSMxLFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBAApaxipNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|2516807396171514142|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T16:57:09&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "참좋은여행",
+     "price": 461600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/vgtr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|ZKRT|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|BKRT|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=461600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WIpSy8pEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBAAgj0jzNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-6627643070426292824|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:35:10&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Agoda (아고다)",
+     "price": 463544,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/agod/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=463544.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WJJTM9PEeLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBAB8Mw5uNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-4978989740880054093|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:23&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "노랑풍선",
+     "price": 465500,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ybtr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=465500.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WKpTCopEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBAAxqEf2NwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|6247389891678433635|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:35:11&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "투어비스",
+     "price": 466300,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/tvis/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=466300.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WIpKcssFuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBADIARvNNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-1158235698500273031|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:20&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "온라인투어",
+     "price": 466800,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/oltr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|ZKRT|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|BKRT|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=466800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WLJzykpEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBADJCExmNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-6627643070426292824|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:35:10&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Trip.com (트립닷컴)",
+     "price": 471300,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/ctkr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=471300.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-Ny5GJJLskuEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgLGLNztf1Dqpi9g4KBwB-jfq2QwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|2257767462887562187|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:25&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Booking.com",
+     "price": 472600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/bcdk/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=472600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-Oy4mJJSk7JFuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgrGL2DgoHAFzi3DI8AAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-5178169168661777224|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:35:12&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "Gotogate",
+     "price": 472741,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/gtkr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=472741.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-Oy4mJJL8kuEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgrGL2DgoHAAmuWk08AAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-5178169168661777224|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:35:12&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "진에어",
+     "price": 472800,
+     "airline_direct": true,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/jina/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/airli/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|ZKRT|Z|JFLEXK,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|BKRT|B|JFLEXK&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=472800.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5mLJysxLFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2xGTAqMTkwCjACVj6WGNQAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkB|7974710500438956569|3,H4sIAAAAAAAA_-My5mLJysxLFOLj-FKixGloZGFmZmFpYCLFy_EzQYnD0tTM3NjM1FKhYc-mO2xGTAqMTkwcjACUMxALNQAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkB|746256564717722311|3&q_sources=JACQUARD,JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T00:44:18&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "TeaFlight",
+     "price": 479200,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/quna/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=479200.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-Ny5WIpLM1LFOLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgzGLyDipizc7X9Q6qYvYOCgcA-0tpx0cAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-1273789508471895886|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-28T01:07:27&pqid=true&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "모두투어",
+     "price": 482600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/mdtr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|ZKRT|Z|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|BKRT|B|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=482600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WLJTSkpEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBACgM-7TNwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-1900142374386969923|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T23:14:10&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    },
+    {
+     "site": "웹투어",
+     "price": 482600,
+     "airline_direct": false,
+     "separate": false,
+     "links": [
+      {
+       "url": "https://www.skyscanner.com/transport_deeplink/4.0/KR/ko-KR/KRW/wbtr/2/12409.14964.2027-03-04,14964.12409.2027-03-07/air/trava/flights?itinerary=flight|-32161|395|12409|2027-03-04T10:10|14964|2027-03-04T12:35|145|-|-|-,flight|-32161|396|14964|2027-03-07T13:35|12409|2027-03-07T15:55|140|-|-|-&carriers=-32161&operators=-32161,-32161&passengers=1&channel=website&cabin_class=economy&fps_session_id=7365421f-0ba9-4d0e-aca5-230503c3ca16&ticket_price=482600.00&is_npt=false&is_multipart=false&client_id=skyscanner_website&request_id=9875c0e8-5a94-4f5b-b1e0-e2fa3c6b41b4&q_ids=H4sIAAAAAAAA_-My5WIpTyopEuLl-JmgxGFpamZubGZqKcXH8aVEidPQyMLMzMLSwESh4fKiO2waDXs23WEzYlJgBABFCBDANwAAAA|AAIBAgEAAgfrAwQIOTU2NzM2NTkJMTI4NjY4OTA0B-sDBwkxMjg2Njg5MDQIOTU2NzM2NTkC|-1158235698500273031|2&q_sources=JACQUARD&commercial_filters=false&q_datetime_utc=2026-12-27T18:35:11&pqid=false&fare_type=base_fare",
+       "post": ""
+      }
+     ]
+    }
+   ]
   }
  ],
  "usage": {
-  "2026-12": 149
+  "2026-12": 159
  },
  "sets": [
   {
@@ -4921,15 +5881,16 @@ window.FLIGHT_HISTORY = {
    "key": "ICN-OKA-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19"
   }
  ],
- "updated": "2026-12-28T06:42:22",
+ "updated": "2026-12-28T10:07:30",
  "settings": {
   "currency": "KRW",
   "hl": "ko",
   "gl": "kr",
   "dates_per_set": 1,
   "fetch_booking": true,
-  "booking_every_days": 3,
-  "monthly_quota": 250
+  "booking_every_days": 1,
+  "monthly_quota": 250,
+  "provider": "skyscanner"
  },
  "google_history": {
   "ICN-KIX-2027-03-04-2027-03-06-3-1-1-o9.13-r11.19|2027-03-06": [
@@ -5924,8 +6885,14 @@ window.FLIGHT_HISTORY = {
  "alerts": {},
  "plan": {
   "sets": 4,
-  "month": 290,
+  "month": 240,
   "devices": 23,
   "idle": 0
+ },
+ "skyscanner_airports": {
+  "ICN": "95673659",
+  "KIX": "128667802",
+  "FUK": "128667957",
+  "OKA": "128668904"
  }
 };
