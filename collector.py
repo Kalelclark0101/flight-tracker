@@ -89,7 +89,7 @@ def month_plan(sets, settings):
     per = max(1, int(settings.get("dates_per_set", 1)))
     comparisons = sum(min(per, max(0, (parse_date(s["depart_to"]) - parse_date(s["depart_from"])).days)) for s in sets)
     every = max(1, int(settings.get("booking_every_days", 1)))
-    booking = sum(2 if int(s.get("trip_days") or 0) > 0 else 1 for s in sets) / every if settings.get("fetch_booking") else 0
+    booking = 0 if settings.get("provider") == "skyscanner" else (sum(2 if int(s.get("trip_days") or 0) > 0 else 1 for s in sets) / every if settings.get("fetch_booking") else 0)
     return {"sets": len(sets), "month": round((len(sets) + comparisons + booking) * 30),
             "devices": DEVICES.get("devices"), "idle": DEVICES.get("idle", 0)}
 
@@ -200,7 +200,7 @@ def calls_needed(settings, sets, today):
     for s in sets:
         dates = pick_dates(s, settings.get("dates_per_set", 2), today)
         total += len(dates)
-        if booking_today(settings, today) and dates:
+        if settings.get("provider") != "skyscanner" and booking_today(settings, today) and dates:
             total += 2 if int(s.get("trip_days") or 0) > 0 else 1
     return total
 
@@ -208,7 +208,8 @@ def calls_needed(settings, sets, today):
 # ---------------------------------------------------------------- SerpApi
 
 def serp(params, key):
-    q = dict(params, engine="google_flights", api_key=key)
+    q = dict(params, api_key=key)
+    q.setdefault("engine", "google_flights")
     url = API + "?" + urllib.parse.urlencode(q)
     with urllib.request.urlopen(url, timeout=60) as r:
         data = json.loads(r.read().decode("utf-8"))
@@ -342,6 +343,9 @@ def fetch_booking(params, best, key, ret_w=None):
 
 def collect_live(cfg, hist, today, key, sets):
     settings = cfg["settings"]
+    if settings.get("provider") == "skyscanner":
+        from skycollector import collect
+        return collect(cfg, hist, today, key, sets, serp, primary_day, pick_dates, return_date, window, itinerary)
     month = today.strftime("%Y-%m")
     usage = hist.setdefault("usage", {})
     sets, spare = budget_sets(sets, settings, hist, today)
@@ -574,6 +578,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true", help="샘플 데이터 생성")
     ap.add_argument("--dry-run", action="store_true", help="조회 계획만 출력")
+    ap.add_argument("--today-test", action="store_true", help="기본 세트만 실제 수집, 알림 없음")
     args = ap.parse_args()
 
     cfg = load_json(ROUTES, None)
@@ -600,10 +605,17 @@ def main():
             sys.exit("SERPAPI_KEY 환경변수가 없습니다. 샘플로 보려면 --sample 을 쓰세요.")
         # 샘플 기록은 지운다. 오늘 이미 모은 기록은 다시 모을 때 하나씩 바꿔 끼운다 (사이트 정보는 유지)
         hist["records"] = [r for r in hist["records"] if not r.get("sample")]
-        sets = all_sets(cfg)
-        hist["plan"] = month_plan(sets, cfg["settings"])
+        sets = [dict(s, key=set_key(s)) for s in cfg["sets"]] if args.today_test else all_sets(cfg)
+        if not args.today_test:
+            hist["plan"] = month_plan(sets, cfg["settings"])
+        else:
+            # Keep shared-device count; estimate update for known default sets only.
+            known = hist.get("plan", {})
+            if known:
+                hist["plan"] = dict(known, month=max(month_plan(sets, cfg["settings"])["month"], (known.get("sets", len(sets)) * 2 * 30)))
         collect_live(cfg, hist, today, key, sets)
-        send_prices(hist, today, sets)
+        if not args.today_test:
+            send_prices(hist, today, sets)
 
     hist["sets"] = [dict(s, key=set_key(s)) for s in cfg["sets"]]
     hist["settings"] = cfg["settings"]
