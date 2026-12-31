@@ -574,6 +574,21 @@ def migrate_ids(cfg, hist):
             gh[ids[sid] + "|" + d] = gh.pop(k)
 
 
+def pending_routes(hist, today, sets):
+    done = {(r["set_id"], r["depart"], r.get("return") or None)
+            for r in hist["records"] if r["collected"] == today.isoformat()
+            and r.get("provider") == "skyscanner" and r.get("booking")
+            and r.get("price") and not r.get("source") and not r.get("sample")}
+    pending = []
+    for s in sets:
+        go = primary_day(s)
+        if go and parse_date(go) > today:
+            ret = return_date(s, parse_date(go))
+            if (s["key"], go, ret.isoformat() if ret else None) not in done:
+                pending.append(s)
+    return pending
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true", help="샘플 데이터 생성")
@@ -613,7 +628,25 @@ def main():
             known = hist.get("plan", {})
             if known:
                 hist["plan"] = dict(known, month=max(month_plan(sets, cfg["settings"])["month"], (known.get("sets", len(sets)) * 2 * 30)))
-        collect_live(cfg, hist, today, key, sets)
+        guarded = (os.getenv("DAILY_GUARD") == "1" and not args.today_test
+                   and cfg["settings"].get("provider") == "skyscanner")
+        if guarded:
+            pending = pending_routes(hist, today, sets)
+            if not pending:
+                print("오늘 지정일 조회 완료 또는 유효 노선 없음. 추가 호출 생략")
+                return
+            # Only the first pass samples flexible dates.
+            retry = hist.get("attempt_day") == today.isoformat() or any(
+                r["collected"] == today.isoformat() for r in hist["records"])
+            hist["attempt_day"] = today.isoformat()
+            run_cfg = dict(cfg, settings=dict(cfg["settings"], dates_per_set=0)) if retry else cfg
+            collect_live(run_cfg, hist, today, key, pending)
+            missing = pending_routes(hist, today, pending)
+            if len(missing) == len(pending):
+                save_history(hist)  # retain usage, don't advance last successful update
+                sys.exit("지정일 예약가 조회 실패 또는 잔여 한도 부족")
+        else:
+            collect_live(cfg, hist, today, key, sets)
         if not args.today_test:
             send_prices(hist, today, sets)
 
@@ -621,6 +654,8 @@ def main():
     hist["settings"] = cfg["settings"]
     hist["updated"] = kst_now().replace(tzinfo=None).isoformat(timespec="seconds")
     save_history(hist)
+    if not args.sample and guarded and missing:
+        sys.exit(f"지정일 예약가 {len(missing)}건 미수집")
 
 
 if __name__ == "__main__":
